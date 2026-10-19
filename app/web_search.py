@@ -153,9 +153,8 @@ class WebSearch:
         self._backend = self._detect_backend()
 
         print(
-            f"[OPENROUTER DEBUG] WEB key_loaded={bool(self.openrouter_key)} "
-            f"length={len(self.openrouter_key)} "
-            f"prefix={self.openrouter_key[:10]}",
+            f"[SEARCH CONFIG] backend={self._backend} "
+            f"openrouter_web_enabled={bool(self.openrouter_key and ENABLE_OPENROUTER_WEB_SEARCH)}",
             flush=True,
         )
     # ------------------------------------------------------------------ #
@@ -723,19 +722,15 @@ class WebSearch:
             if self.serpapi_key:
                 backends.append("serpapi")
 
-                # Remove duplicates
-                backends = list(
-                    dict.fromkeys(backends)
-                )
-
-                if not backends:
-
-                    return [
-                        self._error_result(
-                            search_query,
-                            "No web-search backend is configured or available.",
-                        )
-                    ]
+            # Remove duplicates and report a clear result if no provider exists.
+            backends = list(dict.fromkeys(backends))
+            if not backends:
+                return [
+                    self._error_result(
+                        search_query,
+                        "No web-search backend is configured or available.",
+                    )
+                ]
 
         # -------------------------------------------------------------- #
         # Try configured providers
@@ -952,6 +947,15 @@ class WebSearch:
                     f"{self._provider_error_label(exc)}"
                 )
 
+        # All configured providers failed, returned no results, or were
+        # filtered as irrelevant. Always return the documented list shape.
+        detail = (
+            errors[0][:220]
+            if errors
+            else "No relevant web results were returned."
+        )
+        return [self._error_result(search_query, detail)]
+
     # ------------------------------------------------------------------
     # Provider failure classification
     # ------------------------------------------------------------------
@@ -1016,22 +1020,6 @@ class WebSearch:
         )
 
         return any(marker in error_text for marker in failure_markers)
-        # -------------------------------------------------------------- #
-        # Nothing worked
-        # -------------------------------------------------------------- #
-
-        detail = (
-            errors[0][:220]
-            if errors
-            else "No relevant web results were returned."
-        )
-
-        return [
-            self._error_result(
-                search_query,
-                detail,
-            )
-        ]
 
     # ------------------------------------------------------------------ #
     # Error result

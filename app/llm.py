@@ -36,10 +36,9 @@ class LLMEngine:
         self.openai_api_key = os.getenv("OPENAI_API_KEY", "").strip()
         self.mode = self._detect_mode()
 
+        # Never print API-key fragments or lengths to application logs.
         print(
-            f"[OPENROUTER DEBUG] LLM key_loaded={bool(self.openrouter_api_key)} "
-            f"length={len(self.openrouter_api_key)} "
-            f"prefix={self.openrouter_api_key[:10]}",
+            f"[OPENROUTER] API key configured={bool(self.openrouter_api_key)}",
             flush=True,
         )
 

@@ -833,6 +833,49 @@ class MathEngine:
         q = re.sub(r"\s+", " ", question).strip()
         q_lower = q.lower()
 
+        # Natural-language differentiation, including common variants such as
+        # derive, derivate, differentiate, and derivative of.
+        # For f(x)=..., differentiate the right-hand side with respect to x.
+        derivative_request = re.match(
+            r"^(?:differentiate the function|find the derivative of|"
+            r"differentiate|derive|derivate|derivative of)\s+(.+?)"
+            r"(?:\s+with respect to\s+([a-zA-Z][a-zA-Z0-9_]*))?$",
+            q,
+            re.IGNORECASE,
+        )
+        if derivative_request:
+            derivative_expression = derivative_request.group(1).strip()
+            derivative_variable = derivative_request.group(2)
+            function_definition = re.match(
+                r"^[a-zA-Z][a-zA-Z0-9_]*\s*\(\s*([a-zA-Z][a-zA-Z0-9_]*)\s*\)\s*=\s*(.+)$",
+                derivative_expression,
+            )
+            if function_definition:
+                function_variable, derivative_expression = function_definition.groups()
+                derivative_variable = derivative_variable or function_variable
+            return ParsedProblem(
+                operation="differentiate",
+                expression=derivative_expression.strip(),
+                variable=derivative_variable,
+            )
+
+        # Accept a simple function definition such as f(x)=x(x^2+2).
+        # The function name is notation, not an unsupported free symbol; for
+        # this bare definition, simplify the right-hand expression rather than
+        # trying to solve f(x)=... as an algebraic equation.
+        function_definition = re.match(
+            r"^([a-zA-Z][a-zA-Z0-9_]*)\s*\(\s*([a-zA-Z][a-zA-Z0-9_]*)\s*\)\s*=\s*(.+)$",
+            q,
+        )
+        if function_definition:
+            function_name, function_variable, rhs = function_definition.groups()
+            if function_name.lower() not in _ALLOWED_FUNCTIONS:
+                return ParsedProblem(
+                    operation="evaluate",
+                    expression=rhs.strip(),
+                    variable=function_variable,
+                )
+
         # Unit conversion gets its own route before generic arithmetic.
         # Support both explicit wording ("convert 250 km/h to m/s") and the
         # compact calculator style ("250 km/h to m/s").

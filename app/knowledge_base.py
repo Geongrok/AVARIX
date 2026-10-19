@@ -2179,59 +2179,71 @@ class KnowledgeBase:
     def _chunk(
         text: str,
     ) -> List[str]:
+        """Split extracted text while retaining paragraph and line structure.
 
-        text = re.sub(
-            r"\s+",
-            " ",
-            text,
-        ).strip()
-
+        PDF extraction often uses line breaks to represent equations, lists, or
+        table rows. Flattening every whitespace character into a single space
+        destroys those boundaries, so this normalizes each line separately and
+        prefers paragraph/sentence boundaries when making chunks.
+        """
         if not text:
-
             return []
 
-        if len(text) <= CHUNK_SIZE:
+        text = text.replace("\r\n", "\n").replace("\r", "\n")
+        normalized_lines = []
+        for line in text.split("\n"):
+            # Collapse horizontal whitespace without removing line breaks.
+            line = re.sub(r"[\t\f\v ]+", " ", line).strip()
+            normalized_lines.append(line)
 
-            return [
-                text
-            ]
+        # Keep blank lines as paragraph separators, but remove runs of more
+        # than two blank lines.
+        text = "\n".join(normalized_lines)
+        text = re.sub(r"\n{3,}", "\n\n", text).strip()
+        if not text:
+            return []
 
-        chunks = []
+        paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
+        chunks: List[str] = []
+        current = ""
 
-        start = 0
+        def split_long_block(block: str) -> List[str]:
+            pieces: List[str] = []
+            remaining = block.strip()
+            while len(remaining) > CHUNK_SIZE:
+                limit = remaining[:CHUNK_SIZE]
+                # Prefer a sentence boundary, then a line boundary, then a word.
+                cut_candidates = [
+                    limit.rfind(". "), limit.rfind("? "), limit.rfind("! "),
+                    limit.rfind("\n"), limit.rfind(" "),
+                ]
+                cut = next((pos + 1 for pos in cut_candidates if pos >= CHUNK_SIZE // 2), -1)
+                if cut <= 0:
+                    cut = CHUNK_SIZE
+                piece = remaining[:cut].strip()
+                if piece:
+                    pieces.append(piece)
+                # Retain a small overlap for retrieval continuity.
+                next_start = max(cut - CHUNK_OVERLAP, 1)
+                remaining = remaining[next_start:].strip()
+            if remaining:
+                pieces.append(remaining)
+            return pieces
 
-        while start < len(text):
+        for paragraph in paragraphs:
+            # Very long paragraphs are split internally; normal paragraphs are
+            # kept intact whenever possible.
+            blocks = split_long_block(paragraph) if len(paragraph) > CHUNK_SIZE else [paragraph]
+            for block in blocks:
+                candidate = f"{current}\n\n{block}".strip() if current else block
+                if len(candidate) <= CHUNK_SIZE:
+                    current = candidate
+                else:
+                    if current:
+                        chunks.append(current)
+                    current = block
 
-            end = (
-                start
-                + CHUNK_SIZE
-            )
+        if current:
+            chunks.append(current)
 
-            if end < len(text):
-
-                cut = text.rfind(
-                    " ",
-                    start,
-                    end,
-                )
-
-                if (
-                    cut
-                    > start
-                    + CHUNK_SIZE // 2
-                ):
-
-                    end = cut
-
-            chunks.append(
-                text[
-                    start:end
-                ].strip()
-            )
-
-            start = max(
-                end - CHUNK_OVERLAP,
-                start + 1,
-            )
-
-        return chunks
+        return [chunk for chunk in chunks if chunk.strip()]

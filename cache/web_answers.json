@@ -1519,6 +1519,694 @@
           "snippet": "CAE Services\n\nWith a simple input, the beam formulas can be calculated.  \nMaximum deflection, maximum bending stress, maximum bending moment, section secondary moment, and section modulus are calculated.  \nThis calculation is based on the assumption that the body is elastic, and the results may differ from the actual results. If you would like a more detailed strength calculation or have any questions or concerns about the simulation, please feel free to contact us."
         }
       ]
+    },
+    {
+      "key": "the rocket equation",
+      "question": "What is the rocket equation?",
+      "answer": "Equation 14.1 is known as The Rocket Equation.\n\n• If we set $ u_e = \\textrm{constant}$ , assume that at $ t=0$ , $ u=0$ , neglect drag, and set $ \\theta = 0$ , then we can simplify the rocket equation to | | | --- | | $\\displaystyle du = -u_e \\frac{dm_v}{m_v} - gdt,$ | | which can be integrated to give | | | --- | | $\\displaystyle u = -u_e\\ln\\left(\\frac{m_v}{m_{v_0}}\\right) - gt,$ | | [...] Equation 14.1 is known as The Rocket Equation.\n• If we set $ u_e = \\textrm{constant}$ , assume that at $ t=0$ , $ u=0$ , neglect drag, and set $ \\theta = 0$ , then we can simplify the rocket equation to | | | --- | | $\\displaystyle du = -u_e \\frac{dm_v}{m_v} - gdt,$ | | which can be integrated to give | | | --- | | $\\displaystyle u = -u_e\\ln\\left(\\frac{m_v}{m_{v_0}}\\right) - gt,$ | |",
+      "structured": null,
+      "visuals": [
+        {
+          "title": "Tsiolkovsky Rocket Equation.png",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Tsiolkovsky_Rocket_Equation.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumbnail_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Tsiolkovsky_Rocket_Equation.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ATsiolkovsky_Rocket_Equation.png"
+        },
+        {
+          "title": "Tsiolkovsky rocket equation-ru.svg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Tsiolkovsky_rocket_equation-ru.svg/960px-Tsiolkovsky_rocket_equation-ru.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Tsiolkovsky_rocket_equation-ru.svg/960px-Tsiolkovsky_rocket_equation-ru.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ATsiolkovsky_rocket_equation-ru.svg"
+        },
+        {
+          "title": "Tsiolkovsky rocket equation.svg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Tsiolkovsky_rocket_equation.svg/960px-Tsiolkovsky_rocket_equation.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Tsiolkovsky_rocket_equation.svg/960px-Tsiolkovsky_rocket_equation.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ATsiolkovsky_rocket_equation.svg"
+        },
+        {
+          "title": "Sänger - Rocket flight engineering.pdf",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/S%C3%A4nger_-_Rocket_flight_engineering.pdf/page1-960px-S%C3%A4nger_-_Rocket_flight_engineering.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/S%C3%A4nger_-_Rocket_flight_engineering.pdf/page1-960px-S%C3%A4nger_-_Rocket_flight_engineering.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3AS%C3%A4nger_-_Rocket_flight_engineering.pdf"
+        }
+      ],
+      "web_results": [
+        {
+          "title": "14.2 The Rocket Equation",
+          "url": "https://web.mit.edu/16.unified/www/SPRING/propulsion/notes/node103.html",
+          "snippet": "Equation 14.1 is known as The Rocket Equation. It can be\nintegrated as a function of time to determine the velocity of the\nrocket.\n\nIf we set \n$ u_e = \\textrm{constant}$\n, assume that at $ t=0$\n, $ u=0$\n,\nneglect drag, and set \n$ \\theta = 0$\n, then we can simplify the rocket\nequation to\n\n|  |  |\n --- |\n| $\\displaystyle du = -u_e \\frac{dm_v}{m_v} - gdt,$ |  |\n\n  \nwhich can be integrated to give\n\n|  |  |\n --- |\n| $\\displaystyle u = -u_e\\ln\\left(\\frac{m_v}{m_{v_0}}\\right) - gt,$ |  | [...] Equation 14.1 is known as The Rocket Equation. It can be\nintegrated as a function of time to determine the velocity of the\nrocket.\n\nIf we set \n$ u_e = \\textrm{constant}$\n, assume that at $ t=0$\n, $ u=0$\n,\nneglect drag, and set \n$ \\theta = 0$\n, then we can simplify the rocket\nequation to\n\n|  |  |\n --- |\n| $\\displaystyle du = -u_e \\frac{dm_v}{m_v} - gdt,$ |  |\n\n  \nwhich can be integrated to give\n\n|  |  |\n --- |\n| $\\displaystyle u = -u_e\\ln\\left(\\frac{m_v}{m_{v_0}}\\right) - gt,$ |  | [...] Equation 14.1 is known as The Rocket Equation. It can be\nintegrated as a function of time to determine the velocity of the\nrocket.\n\nIf we set \n$ u_e = \\textrm{constant}$\n, assume that at $ t=0$\n, $ u=0$\n,\nneglect dra"
+        },
+        {
+          "title": "Ideal Rocket Equation | Glenn Research Center | NASA",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation",
+          "snippet": "This equation is called the ideal rocket equation. There are several additional forms of this equation which we list here:\n\nUsing the definition of the propellant mass ratio MR\n\n\\(\\LARGE \\mathit{MR}=\\frac{m\\_{f}}{m\\_{e}}\\)\n\n\\(\\LARGE \\Delta u=V\\_{eq}\\ln(\\mathit{MR})\\)\n\nVeq is related to the specific impulse Isp:\n\n\\(\\LARGE V\\_{eq}=\\mathit{Isp}\\cdot g\\_{0}\\)\n\nwhere g0 is the gravitational constant. So the change in velocity can be written in terms of the specific impulse of the engine: [...] \\(\\LARGE M(t)=m\\_{e}+m\\_{p}(t)\\)\n\nInitially, the full mass of the rocket mf contains the empty mass and all of the propellant at lift off. At the end of the burn, the mass of the rocket contains only the empty mass:\n\n\\(\\LARGE M\\_{initial}=m\\_{f}=m\\_{e}+m\\_{p}\\)\n\n\\(\\LARGE M\\_{final}=m\\_{e}\\)\n\nSubstituting for these values we obtain:\n\n\\(\\LARGE \\Delta u=V\\_{eq}\\ln(\\frac{m\\_{f}}{m\\_{e}})\\) [...] The \\(\\bf \\dot{m}\\text{d}t\\) is the amount of change of the instantaneous mass of the rocket. The sign of this term is negative because the rocket is losing mass as the propellants are exhausted.\n\n\\(\\LARGE \\dot{m}\\text{d}t=-\\text{d}M\\)\n\nSubstituting into the momentum equation:\n\n\\(\\LARGE M\\text{d}u=-V\\_{eq}\\tex"
+        },
+        {
+          "title": "Tsiolkovsky rocket equation - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tsiolkovsky_rocket_equation",
+          "snippet": "The rocket equation captures the essentials of rocket flight physics in a single short equation. It also holds true for rocket-like reaction vehicles whenever the effective exhaust velocity is constant, and can be summed or integrated when the effective exhaust velocity varies. The rocket equation only accounts for the reaction force from the rocket engine; it does not include other forces that may act on a rocket, such as aerodynamic or gravitational forces. As such, when using it to calculate [...] The rocket equation can be applied to orbital maneuvers in order to determine how much propellant is needed to change to a particular new orbit, or to find the new orbit as the result of a particular propellant burn. When applying to orbital maneuvers, one assumes an impulsive maneuver, in which the propellant is discharged and delta-v applied instantaneously. This assumption is relatively accurate for short-duration burns such as for mid-course corrections and orbital insertion maneuvers. As [...] {\\displaystyle \\Delta V} (delta-v) is the integration over time of the magnitude of the acceleration produced by using the rocket engine (what would be the actual acceleration if external fo"
+        },
+        {
+          "title": "Tsiolkovsky Rocket Optimization",
+          "url": "https://apmonitor.com/me575/index.php/Main/RocketLaunch",
+          "snippet": "The Tsiolkovsky rocket equation was developed by Russian scientist and pioneer of space exploration, Konstantin Tsiolkovsky. It is a mathematical equation that describes the motion of a rocket in a vacuum and is used to calculate the velocity, acceleration, and thrust of the rocket. The equation is used to determine the optimal design parameters for a rocket and is an important tool for the design of space flight systems. [...] \"Quiz me with 4 questions, one at a time, on the Tsiolkovsky rocket optimization: what the rocket equation delta-v = v0 ln(m0/mf) implies about the diminishing return of adding propellant, why the problem maximizes profit rather than delta-v and how each cost term (fuel, dry mass, exhaust velocity) pushes the design, why the constraint m0 at least 2 mf exists and what breaks physically without it, and why higher exhaust velocity is not free even though it improves the logarithm's leverage."
+        },
+        {
+          "title": "Rocket equation (Tsiolkovsky or delta-v equation)",
+          "url": "https://www.youtube.com/watch?v=Ht8qEKwfcb8",
+          "snippet": "[10:39] let's call the first mass m0 or m initial of the rocket and the second mass the final\n[10:47] mass of the rocket after the fuel has been burned so now we have this equation that relates the change of velocity of the\n[10:55] rocket to the difference in mass or basically the difference of the fuel that has been burned between these two points\n[11:05] and this is a rocket equation we see that it relates the change in velocity necessary for some maneuver [...] [11:12] to the change in fuel or the amount of fuel that we need in order to accomplish that this change in velocities or delta v\n[11:20] is a very important parameter to consider for planning a space mission because if we miscalculate delta v\n[11:28] then we miscalculate the amount of fuel that we need and in that case we can't reach the destination\n[11:35] which can turn into a disaster if we have people on board so i hope this video gave you a good understanding of how a rocket equation [...] In this video we are describing the fundamental equation for the motion of a rocket, which is called Tsiolkovsky equation, or Delta-v equation, or rocket equation.\n0:00 Intro\n0:42 Origins of the equation and why it's called Tsiolk"
+        }
+      ]
+    },
+    {
+      "key": "the tsiolkovsky rocket equation",
+      "question": "Explain the Tsiolkovsky rocket equation",
+      "answer": "The key formula, Tsiolkovsky's rocket equation (V - V₀ = U ln(M₀/M)), relates the rocket's final and initial velocities to the exhaust velocity and the ratio of initial to final mass, highlighting the efficiency of fuel use and propulsion.\n\n• The Tsiolkovsky rocket equation was developed by Russian scientist and pioneer of space exploration, Konstantin Tsiolkovsky.\n• This short animation breaks down the Tsiolkovsky Rocket Equation, the fundamental principle of aerospace engineering.",
+      "structured": null,
+      "visuals": [
+        {
+          "title": "Tsiolkovsky Rocket Equation.png",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Tsiolkovsky_Rocket_Equation.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumbnail_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Tsiolkovsky_Rocket_Equation.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ATsiolkovsky_Rocket_Equation.png"
+        },
+        {
+          "title": "Tsiolkovsky rocket equation-ru.svg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Tsiolkovsky_rocket_equation-ru.svg/960px-Tsiolkovsky_rocket_equation-ru.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Tsiolkovsky_rocket_equation-ru.svg/960px-Tsiolkovsky_rocket_equation-ru.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ATsiolkovsky_rocket_equation-ru.svg"
+        },
+        {
+          "title": "Tsiolkovsky rocket equation.svg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Tsiolkovsky_rocket_equation.svg/960px-Tsiolkovsky_rocket_equation.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Tsiolkovsky_rocket_equation.svg/960px-Tsiolkovsky_rocket_equation.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ATsiolkovsky_rocket_equation.svg"
+        },
+        {
+          "title": "Tsiolkovsky's Theoretical Rocket Diagram.png",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Tsiolkovsky%27s_Theoretical_Rocket_Diagram.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumbnail_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Tsiolkovsky%27s_Theoretical_Rocket_Diagram.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ATsiolkovsky%27s_Theoretical_Rocket_Diagram.png"
+        }
+      ],
+      "web_results": [
+        {
+          "title": "Tsiolkovsky Rocket Equation (Rocket Equation Derivation)",
+          "url": "https://www.youtube.com/watch?v=9ssXdaLC7hE",
+          "snippet": "The rocket equation explains how rockets achieve thrust through the expulsion of exhaust gases, utilizing Newton's third law of motion. Conservation of linear momentum is crucial, as it shows how the rocket's velocity changes with decreasing mass. The key formula, Tsiolkovsky's rocket equation (V - V₀ = U  ln(M₀/M)), relates the rocket's final and initial velocities to the exhaust velocity and the ratio of initial to final mass, highlighting the efficiency of fuel use and propulsion. [...] Therefore, the velocity of the exhaust gases with respect to an observer on Earth is v-u\n    \nTo illustrate this with an example :\n\nImagine you are on a train (rocket) moving at 50 km/h (v) relative to the ground (Earth).\nIf you throw a ball (exhaust gases) backward at 10 km/h (u) relative to the train, the speed of the ball relative to the ground would be the speed of the train minus the speed at which you threw the ball:\n50 km/h - 10 km/h = 40 km/h [...] 1. Relative Velocity Concept : The relative velocity of the exhaust gases u is given with respect to the rocket. This means that if you were sitting on the rocket, you would observe the exhaust gases moving away from you at speed u\n2. Rocket’s "
+        },
+        {
+          "title": "Tsiolkovsky Rocket Optimization",
+          "url": "https://apmonitor.com/me575/index.php/Main/RocketLaunch",
+          "snippet": "The Tsiolkovsky rocket equation was developed by Russian scientist and pioneer of space exploration, Konstantin Tsiolkovsky. It is a mathematical equation that describes the motion of a rocket in a vacuum and is used to calculate the velocity, acceleration, and thrust of the rocket. The equation is used to determine the optimal design parameters for a rocket and is an important tool for the design of space flight systems. [...] The Tsiolkovsky rocket  has a direct correlation between the change of velocity `(\\Delta v)` of a rocket, wet mass `(m\\_0)`, dry mass `(m\\_f)`, and exhaust velocity `(v\\_0)` as shown in:\n\n$$\\Delta v = v\\_0\\log{\\frac{m\\_0}{m\\_f}}$$ [...] The rocket must have a dry mass of at least 20,000 kilograms and the change in velocity should be between 9,400 meters per second and 20,200 meters per second. Varying designs allow for exhaust velocities ranging from 2,500 m/s to 4,500 m/s . An appropriate guess value for the wet mass is 150,650 kilograms.\n\nThe overall profit from the rocket is:\n\n$$Profit = R - C\\_f - C\\_d - C\\_e$$\n\nwhere `C\\_{f}` is the cost of fuel, given by:\n\n$$C\\_{f} = 4.154(m\\_0 - m\\_f)$$"
+        },
+        {
+          "title": "Instagram",
+          "url": "https://www.instagram.com/reel/DTpMc0hk7Ez",
+          "snippet": "This Equation Explains All Space Travel! #RocketScience #Physics #Space #Aerospace #NASA #Rocket Ever wondered how massive rockets reach orbital speeds? This short animation breaks down the Tsiolkovsky Rocket Equation, the fundamental principle of aerospace engineering. We visualize how a rocket must shed fuel mass to increase its velocity (Delta-v). By understanding the relationship between exhaust velocity, initial mass, and final mass, you can see why rockets are mostly fuel."
+        },
+        {
+          "title": "Tsiolkovsky rocket equation - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tsiolkovsky_rocket_equation",
+          "snippet": "If there are no external forces then {\\textstyle \\sum _{i}F_{i}=0} (conservation of linear momentum) and {\\displaystyle -m{\\frac {dV}{dt}}=v_{\\text{e}}{\\frac {dm}{dt}}}\n\nAssuming that {\\displaystyle v_{\\text{e}}} is constant (known as Tsiolkovsky's hypothesis\")), so it is not subject to integration, then the above equation may be integrated as follows: {\\displaystyle -\\int _{V}^{V+\\Delta V}\\,dV={v_{e}}\\int _{m_{0}}^{m_{f}}{\\frac {dm}{m}}} [...] Single-stage-to-orbit rocket: {\\displaystyle 1-e^{-9.7/4.5}} = 0.884, therefore 88.4% of the initial total mass has to be propellant. The remaining 11.6% is for the engines, the tank, and the payload. [...] In aerospace engineering, the propellant mass fraction is the portion of a vehicle's mass which does not reach the destination and is instead burned as propellant, usually used as a measure of the vehicle's performance. In other words, the propellant mass fraction is the ratio between the propellant mass and the initial mass of the vehicle. In a spacecraft, the destination is usually an orbit, while for aircraft it is their landing location. A higher mass fraction represents less weight in a"
+        },
+        {
+          "title": "Quantum Physics - The Tsiolkovsky rocket equation shows...",
+          "url": "https://www.facebook.com/itsquantumphysics/posts/the-tsiolkovsky-rocket-equation-shows-how-expelling-propellant-backward-accelera/1422451899999561",
+          "snippet": "The Tsiolkovsky rocket equation captures a fundamental reality of spaceflight: a rocket’s ability to change velocity is governed not simply by how much propellant it carries, but by how efficiently it uses that propellant and how little mass remains afterward. Because velocity change grows with the logarithm of the initial-to-final mass ratio, every kilogram removed from dry mass can significantly increase performance, making lightweight structures, engines, tanks, and payload systems crucial [...] ## Quantum Physics's Post\n\n### Quantum Physics\n\nCommission eligible  · September 15 at 9:24 PM  ·\n\nThe Tsiolkovsky rocket equation shows how expelling propellant backward accelerates a rocket forward. Its total velocity change depends on exhaust velocity and the logarithm of the initial-to-final mass ratio, which is why reducing dry mass matters so much."
+        }
+      ]
+    },
+    {
+      "key": "derive the rocket equation",
+      "question": "Derive the rocket equation",
+      "answer": "Now consider the forces acting on the system which is composed of the masses $ m$ (the rocket), and $ dm$ [...] = -\\frac{dm_v}{dt} dt,$ | | where $ \\dot{m}$ is the propellant mass flow rate, we have | | | --- | | $\\displaystyle m_v du = [(p_e - p_0)A_e + \\dot{m}u_e - D - m_v g \\cos\\theta]dt,$ | | or, for $ p_e = p_0$ , | | | --- | | $\\displaystyle du = -\\frac{u_e dm_v}{m_v} - \\frac{D}{m_v} dt - g \\cos \\theta dt.$ | (14..1) | Equation 14.1 is known as The Rocket Equation.\n\n• If we set $ u_e = [...] | | | --- | | $\\displaystyle m_v du = [(p_e - p_0)A_e + \\dot{m}u_e - D - m_v g \\cos\\theta]dt,$ | | or, for $ p_e = p_0$ , | | | --- | | $\\displaystyle du = -\\frac{u_e dm_v}{m_v} - \\frac{D}{m_v} dt - g \\cos \\theta dt.$ | (14..1) | Equation 14.1 is known as The Rocket Equation.\n• The rocket equation explains how rockets achieve thrust through the expulsion of exhaust gases, utilizing Newton's third law of motion.",
+      "structured": null,
+      "visuals": [],
+      "web_results": [
+        {
+          "title": "14.2 The Rocket Equation",
+          "url": "https://web.mit.edu/16.unified/www/SPRING/propulsion/notes/node103.html",
+          "snippet": "(m_v - dm)(u + du) + dm(u - u_e) = m_v u + m_v du - udm - du dm +u dm -u_e dm.$ |  |    The change in momentum during the interval $ dt$ is   |  |  |  |  ---  | $\\displaystyle \\textrm{change in momentum}$ | $\\displaystyle = \\textrm{momentum}_{\\textrm{final}} - \\textrm{momentum}_{\\textrm{initial}}$ |  | |  | $\\displaystyle = m_v du - u_e dm,$ |  |    since $ du dm$ is a higher order term. Now consider the forces acting on the system which is composed of the masses $ m$ (the rocket), and $ dm$ [...] = -\\frac{dm_v}{dt} dt,$ |  |    where $ \\dot{m}$ is the propellant mass flow rate, we have   |  |  |  --- | | $\\displaystyle m_v du = [(p_e - p_0)A_e + \\dot{m}u_e - D - m_v g \\cos\\theta]dt,$ |  |    or, for $ p_e = p_0$ ,   |  |  |  --- | | $\\displaystyle du = -\\frac{u_e dm_v}{m_v} - \\frac{D}{m_v} dt - g \\cos \\theta dt.$ | (14..1) |    Equation 14.1 is known as The Rocket Equation. It can be integrated as a function of time to determine the velocity of the rocket. If we set  $ u_e = [...] |  |  |\n --- |\n| $\\displaystyle m_v du = [(p_e - p_0)A_e + \\dot{m}u_e - D - m_v g \\cos\\theta]dt,$ |  |\n\n  \nor, for $ p_e = p_0$\n,\n\n|  |  |\n --- |\n| $\\displaystyle du = -\\frac{u_e dm_v}{m_v} - \\frac{D}{m_"
+        },
+        {
+          "title": "Ideal Rocket Equation | Glenn Research Center | NASA",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation",
+          "snippet": "Now consider the forces acting on the system, neglecting the drag on rocket. The weight of the rocket is M g (gravitational constant) acting at an angle a to the flight path. The pressure force is given by A(p – p0) acting in the positive u direction. Then the total force on the system is:\n\n\\(\\LARGE \\text{force on the system}=A(p-p\\_{0})-Mg\\cos a\\) [...] \\(\\LARGE M(t)=m\\_{e}+m\\_{p}(t)\\)\n\nInitially, the full mass of the rocket mf contains the empty mass and all of the propellant at lift off. At the end of the burn, the mass of the rocket contains only the empty mass:\n\n\\(\\LARGE M\\_{initial}=m\\_{f}=m\\_{e}+m\\_{p}\\)\n\n\\(\\LARGE M\\_{final}=m\\_{e}\\)\n\nSubstituting for these values we obtain:\n\n\\(\\LARGE \\Delta u=V\\_{eq}\\ln(\\frac{m\\_{f}}{m\\_{e}})\\) [...] \\(\\LARGE \\text{change in rocket momentum}=M(u+\\text{d}u)-Mu=M\\text{d}u\\)\n\nWe can also determine the change in momentum of the small mass dm that is exhausted at velocity v as:\n\n\\(\\LARGE \\text{change in exhaust momentum}=\\text{d}m(u-v)-u\\text{d}m=-v\\text{d}m\\)\n\nSo, the total change in momentum of the system (rocket + exhaust) is:\n\n\\(\\LARGE \\text{change in system momentum}=M\\text{d}u-v\\text{d}m\\)"
+        },
+        {
+          "title": "Tsiolkovsky Rocket Equation (Rocket Equation Derivation)",
+          "url": "https://www.youtube.com/watch?v=9ssXdaLC7hE",
+          "snippet": "The rocket equation explains how rockets achieve thrust through the expulsion of exhaust gases, utilizing Newton's third law of motion. Conservation of linear momentum is crucial, as it shows how the rocket's velocity changes with decreasing mass. The key formula, Tsiolkovsky's rocket equation (V - V₀ = U  ln(M₀/M)), relates the rocket's final and initial velocities to the exhaust velocity and the ratio of initial to final mass, highlighting the efficiency of fuel use and propulsion. [...] 1. Relative Velocity Concept : The relative velocity of the exhaust gases u is given with respect to the rocket. This means that if you were sitting on the rocket, you would observe the exhaust gases moving away from you at speed u\n2. Rocket’s Velocity with Respect to Earth : The rocket itself is moving with velocity  v  with respect to an observer on Earth. [...] Therefore, the velocity of the exhaust gases with respect to an observer on Earth is v-u\n    \nTo illustrate this with an example :\n\nImagine you are on a train (rocket) moving at 50 km/h (v) relative to the ground (Earth).\nIf you throw a ball (exhaust gases) backward at 10 km/h (u) relative to the train, the speed of the ball relative to"
+        },
+        {
+          "title": "Tsiolkovsky rocket equation - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tsiolkovsky_rocket_equation",
+          "snippet": "The equation had been derived earlier by the British mathematician William Moore \"William Moore (British mathematician)\") in 1810, and later published in a separate book in 1813.\n\nAmerican Robert Goddard independently developed the equation in 1912 when he began his research to improve rocket engines for possible space flight. German engineer Hermann Oberth independently derived the equation about 1920 as he studied the feasibility of space travel. [...] The rocket equation captures the essentials of rocket flight physics in a single short equation. It also holds true for rocket-like reaction vehicles whenever the effective exhaust velocity is constant, and can be summed or integrated when the effective exhaust velocity varies. The rocket equation only accounts for the reaction force from the rocket engine; it does not include other forces that may act on a rocket, such as aerodynamic or gravitational forces. As such, when using it to calculate [...] ### Other derivations\n\n[edit]\n\n#### Impulse-based\n\n[edit]\n\nThe equation can also be derived from the basic integral of acceleration in the form of force (thrust) over mass. By representing the delta-v equation as the following: {\\displ"
+        },
+        {
+          "title": "The Rocket Equation - Sutton Program Article 3 | The Sutton Program: Rocketry Summer School - by GU Rocketry",
+          "url": "https://www.rs-online.com/designspark/the-rocket-equation-sutton-program-article-3",
+          "snippet": "This is the full derivation of the equation from the video above. As a side note, M0/Mf can simply be abbreviated as ‘MR’, or mass ratio. Another form of this equation relates to specific impulse, ‘Isp’, which is merely the impulse per unit mass, as the specific impulse multiplied by the standard gravity g0 is equal to the equivalent exhaust velocity- this is useful in case we want to calculate the specific impulse required for a given delta V.\n\nDeltaV = Veq \\ ln(MR) = Isp \\ g0\\ ln(MR) [...] dm = ṁ\\dt = -dM\n\nIn the previous article in our program, we introduced the concept of the conservation of momentum and its importance within rocketry. This principle acts as our starting point for our equation. First, we must find the total change in momentum across the whole system. This means we will consider the larger rocket mass and the smaller exhausted mass.\n\nFor the larger rocket mass: M\\(V+dV) – M\\V = M\\dV\n\nFor the smaller exhausted mass: dm\\(V-Ve) – dm\\V = -dm\\Ve [...] Here we can apply the concept of impulse. As mentioned previously, this is equal to the change in momentum of the system. In other words, it is the change in the total force applied to the system over time, so all we n"
+        }
+      ]
+    },
+    {
+      "key": "the lift equation",
+      "question": "What is the lift equation?",
+      "answer": "For lift, this variable is called the lift coefficient, designated \"Cl.\" This allows us to collect all the effects, simple and complex, into a single equation.\n\n• The lift equation states that lift L is equal to the lift coefficient Cl times the density r times half of the velocity V squared times the wing area A.\n• The lift equation states that lift L is equal to the lift coefficient Cl times the density rho (\\(\\bf\\rho\\)) times half of the velocity V squared times the wing area A.",
+      "structured": null,
+      "visuals": [
+        {
+          "title": "Lift-force-IT.png",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Lift-force-IT.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumbnail_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Lift-force-IT.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ALift-force-IT.png"
+        },
+        {
+          "title": "Lift-force-cy.svg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Lift-force-cy.svg/960px-Lift-force-cy.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Lift-force-cy.svg/960px-Lift-force-cy.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ALift-force-cy.svg"
+        },
+        {
+          "title": "Lift-force-en.svg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Lift-force-en.svg/960px-Lift-force-en.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Lift-force-en.svg/960px-Lift-force-en.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ALift-force-en.svg"
+        },
+        {
+          "title": "Lift-force-fr.svg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Lift-force-fr.svg/960px-Lift-force-fr.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Lift-force-fr.svg/960px-Lift-force-fr.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ALift-force-fr.svg"
+        }
+      ],
+      "web_results": [
+        {
+          "title": "The Lift Equation",
+          "url": "https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/lifteq.html",
+          "snippet": "One way to deal with complex dependencies is to characterize the dependence by a single variable. For lift, this variable is called the lift coefficient, designated \"Cl.\" This allows us to collect all the effects, simple and complex, into a single equation. The lift equation states that lift L is equal to the lift coefficient Cl times the density r times half of the velocity V squared times the wing area A.\n\nL = Cl \\ A \\ .5 \\ r \\ V^2 [...] Computer drawing of an airfoil. Lift equals the lift coefficient\n times the density times the area times half the velocity squared. \n\nLift depends on the density of the air, the square of the velocity, the air's viscosity and compressibility, the surface area over which the air flows, the shape of the body, and the body's inclination to the flow. In general, the dependence on body shape, inclination, air viscosity, and compressibility is very complex. [...] For given air conditions, shape, and inclination of the object, we have to determine a value for Cl to determine the lift. For some simple flow conditions and geometries and low inclinations, aerodynamicists can determine the value of Cl mathematically. But, in general, this parameter is deter"
+        },
+        {
+          "title": "Lift Equation | Glenn Research Center | NASA",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation-2",
+          "snippet": "One way to deal with complex dependencies is to characterize the dependence by a single variable. For lift, this variable is called the lift coefficient, designated “Cl.” This allows us to collect all the effects, simple and complex, into a single equation. The lift equation states that lift L is equal to the lift coefficient Cl times the density rho (\\(\\bf\\rho\\)) times half of the velocity V squared times the wing area A.\n\n\\(\\LARGE L=\\mathit{Cl}\\cdot\\frac{\\rho V^{2}}{2}\\cdot A\\) [...] NASA logo Glenn   \nResearch Center\n\nHome > Beginners Guide to Aeronautics\n\n# Lift Equation\n\n## Lift\n\nLift depends on the density of the air, the square of the velocity, the air’s viscosity and compressibility, the surface area over which the air flows, the shape of the body, and the body’s inclination to the flow. In general, the dependence on body shape, inclination, air viscosity, and compressibility are very complex."
+        },
+        {
+          "title": "Cracking the code - AOPA",
+          "url": "https://www.aopa.org/news-and-media/all-news/2024/august/flight-training/cracking-the-code",
+          "snippet": "The lift equation.Philosophically, the lift equation is the Rosetta Stone of aviation, giving us mere mortals the means to decode the magic math of flight. Beautiful in the simple way it explains a complex component of flight, the lift equation is the answer to all things airplane. Understanding it will illuminate the logic behind each maneuver and you’ll understand why you’re doing what you’re doing (beyond just because your flight instructor told you to). When it clicks, you’ll feel like [...] Get extra lift from AOPA. Start your free membership trial today! Click here\n\nNews & Media   Cracking the code\n\n# Cracking the code\n\n### The lift equation is the Rosetta Stone of flight\n\nAugust 1, 2024 By Alicia Herron\n\nShare via:\n\nHow does an airplane fly?\n\nPhotography by Chris Rose.\n\nZoomed image\n\nPhotography by Chris Rose. [...] You know the basic answer—lift and money—but you might not know the details behind it. We are constantly changing our airplane’s lift in flight, and while we likely understand what steps we have to take—add more power here, more back-pressure here—we might not understand the aerodynamic whys behind those steps. Understanding the lift equation can help clarify why"
+        },
+        {
+          "title": "What is Lift, Drag and Pitch in Aerodynamics?",
+          "url": "https://www.simscale.com/docs/simwiki/lift-drag-pitch",
+          "snippet": "Lift is a function of the fluid density, the freestream velocity, and the reference area of the airfoil. It also involves a dimensionless quantity called Lift Coefficient, which is used to compare how different airfoils perform at varying shapes or speeds. Basically, the lift coefficient helps measure how an airfoil’s shape, inclination, and flow conditions affect its lift.\n\n$$F\\_l = \\frac{1}{2} \\rho V^2 A C\\_l $$\n\nWhere: [...] ## What is Lift?\n\nLift is the component of the total force vector \\(\\vec F\\) that works through the center of pressure of an object and is perpendicular to the incoming flow. For a zero angle of attack, it acts opposite to the weight (see Figure 1).\n\nLift is a mechanical force that is produced by the movement of an object through the air. Therefore, it has a magnitude and direction.\n\nLift force requires two things: [...] Fluid: Lift generates only when there is an interaction between a solid object and a fluid.\n Motion: Lift occurs only when there is a difference in velocity between the solid object and the fluid, i.e., motion through the fluid. This motion also introduces drag, which is called induced drag.\n\n### Equation for Lift Force"
+        },
+        {
+          "title": "The LIFT formula",
+          "url": "https://www.flight-training-made-simple.com/post/the-lift-formula",
+          "snippet": "top of page\n\nFlight Training Made Simple\n\n#### Ready for take-off\n\nSearch\n\n# The LIFT formula\n\nTelani Lithgow\n\nAug 11, 2020\n\n2 min read\n\nUpdated: Feb 13, 2021\n\nYou have to know the lift formula as a PPL by heart, so take the time to learn it. Here it is:\n\nLift is equal to the coefficient of lift times half rho times velocity squared times surface area (of the wing).\n\n= Lift\n\n= Co-efficient of Lift\n\n= half rho (rho relates to air density) [...] = velocity squared (velocity is a vector quantity made up of speed and direction)\n\n= surface area of the wing\n\nJust in case you can't quite remember what each part of the formula represents, the next picture should give you a little reminder: [...] Increase your Speed, keeping your AoA constant, and you will also increase Lift. Decrease Speed, AoA constant, decrease Lift.\n\nYou will learn more about this in Exercise 6 - Straight and Level Flight.\n\nFor more detailed info on the elements that make up lift, Exercise 4 - The Effects of Controls, is the place to go.\n\nScroll down for Bernoulli's Theory, the Riggers Angle and the Aerofoil Section\n\n## Recent Posts\n\nSee All\n\nAngle of Incidence or \"Riggers Angle\"\n\nThe Bernoulli Principle"
+        }
+      ]
+    },
+    {
+      "key": "physical significance of v",
+      "question": "Explain physical significance of Δv",
+      "answer": "Subject - Engineering Physics 2 Video Name - Divergence of a Vector Function and its Physical Significance Chapter - Electrodynamics Faculty",
+      "structured": null,
+      "visuals": [
+        {
+          "title": "Physical significance of entropy or of the second law (IA cu31924004124032).pdf",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Physical_significance_of_entropy_or_of_the_second_law_%28IA_cu31924004124032%29.pdf/page1-500px-Physical_significance_of_entropy_or_of_the_second_law_%28IA_cu31924004124032%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Physical_significance_of_entropy_or_of_the_second_law_%28IA_cu31924004124032%29.pdf/page1-500px-Physical_significance_of_entropy_or_of_the_second_law_%28IA_cu31924004124032%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3APhysical_significance_of_entropy_or_of_the_second_law_%28IA_cu31924004124032%29.pdf"
+        },
+        {
+          "title": "Physical significance of entropy or of the second law (IA physicalsignific00kleirich).pdf",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Physical_significance_of_entropy_or_of_the_second_law_%28IA_physicalsignific00kleirich%29.pdf/page1-500px-Physical_significance_of_entropy_or_of_the_second_law_%28IA_physicalsignific00kleirich%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Physical_significance_of_entropy_or_of_the_second_law_%28IA_physicalsignific00kleirich%29.pdf/page1-500px-Physical_significance_of_entropy_or_of_the_second_law_%28IA_physicalsignific00kleirich%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3APhysical_significance_of_entropy_or_of_the_second_law_%28IA_physicalsignific00kleirich%29.pdf"
+        },
+        {
+          "title": "Physical demands and psychophysiological stress in young athletes team sports, Journal of Physical Education (67480).pdf",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Physical_demands_and_psychophysiological_stress_in_young_athletes_team_sports%2C_Journal_of_Physical_Education_%2867480%29.pdf/page1-960px-Physical_demands_and_psychophysiological_stress_in_young_athletes_team_sports%2C_Journal_of_Physical_Education_%2867480%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Physical_demands_and_psychophysiological_stress_in_young_athletes_team_sports%2C_Journal_of_Physical_Education_%2867480%29.pdf/page1-960px-Physical_demands_and_psychophysiological_stress_in_young_athletes_team_sports%2C_Journal_of_Physical_Education_%2867480%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3APhysical_demands_and_psychophysiological_stress_in_young_athletes_team_sports%2C_Journal_of_Physical_Education_%2867480%29.pdf"
+        },
+        {
+          "title": "Acute Effects of Physical Exercise at different intensities on Inflammatory Markers in Obese Adolescents, Journal of Physical Education (43570).pdf",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Acute_Effects_of_Physical_Exercise_at_different_intensities_on_Inflammatory_Markers_in_Obese_Adolescents%2C_Journal_of_Physical_Education_%2843570%29.pdf/page1-960px-Acute_Effects_of_Physical_Exercise_at_different_intensities_on_Inflammatory_Markers_in_Obese_Adolescents%2C_Journal_of_Physical_Education_%2843570%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Acute_Effects_of_Physical_Exercise_at_different_intensities_on_Inflammatory_Markers_in_Obese_Adolescents%2C_Journal_of_Physical_Education_%2843570%29.pdf/page1-960px-Acute_Effects_of_Physical_Exercise_at_different_intensities_on_Inflammatory_Markers_in_Obese_Adolescents%2C_Journal_of_Physical_Education_%2843570%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3AAcute_Effects_of_Physical_Exercise_at_different_intensities_on_Inflammatory_Markers_in_Obese_Adolescents%2C_Journal_of_Physical_Education_%2843570%29.pdf"
+        }
+      ],
+      "web_results": [
+        {
+          "title": "Divergence of a Vector Function and its Physical Significance",
+          "url": "https://www.youtube.com/watch?v=HlOcYQvV1fg",
+          "snippet": "Subject - Engineering Physics 2 Video Name - Divergence of a Vector Function and its Physical Significance Chapter - Electrodynamics Faculty"
+        }
+      ]
+    },
+    {
+      "key": "definition what is the tsiolkovsky rocket equation",
+      "question": "What is the Tsiolkovsky rocket equation?",
+      "answer": "The Tsiolkovsky rocket equation was developed by Russian scientist and pioneer of space exploration, Konstantin Tsiolkovsky.\n\n• [...] The Tsiolkovsky rocket has a direct correlation between the change of velocity `(\\Delta v)` of a rocket, wet mass `(m\\_0)`, dry mass `(m\\_f)`, and exhaust velocity `(v\\_0)` as shown in: $$\\Delta v = v\\_0\\log{\\frac{m\\_0}{m\\_f}}$$ [...] \"Quiz me with 4 questions, one at a time, on the Tsiolkovsky rocket optimization: what the rocket equation delta-v = v0 ln(m0/mf) implies about the diminishing return of adding propellant, why the problem maximizes profit rather than delta-v and how each cost term (fuel, dry mass, exhaust velocity) pushes the design, why the constraint m0 at least 2 mf exists and what breaks physically without it, and why higher exhaust velocity is not free even though it improves the logarithm's leverage.\n• The key formula, Tsiolkovsky's rocket equation (V - V₀ = U ln(M₀/M)), relates the rocket's final and initial velocities to the exhaust velocity and the ratio of initial to final mass, highlighting the efficiency of fuel use and propulsion.",
+      "structured": null,
+      "visuals": [
+        {
+          "title": "Tsiolkovsky Rocket Equation.png",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Tsiolkovsky_Rocket_Equation.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumbnail_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Tsiolkovsky_Rocket_Equation.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ATsiolkovsky_Rocket_Equation.png"
+        },
+        {
+          "title": "Tsiolkovsky rocket equation-ru.svg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Tsiolkovsky_rocket_equation-ru.svg/960px-Tsiolkovsky_rocket_equation-ru.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Tsiolkovsky_rocket_equation-ru.svg/960px-Tsiolkovsky_rocket_equation-ru.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ATsiolkovsky_rocket_equation-ru.svg"
+        },
+        {
+          "title": "Tsiolkovsky rocket equation.svg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Tsiolkovsky_rocket_equation.svg/960px-Tsiolkovsky_rocket_equation.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Tsiolkovsky_rocket_equation.svg/960px-Tsiolkovsky_rocket_equation.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ATsiolkovsky_rocket_equation.svg"
+        },
+        {
+          "title": "Tsiolkovsky's Theoretical Rocket Diagram.png",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Tsiolkovsky%27s_Theoretical_Rocket_Diagram.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumbnail_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Tsiolkovsky%27s_Theoretical_Rocket_Diagram.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ATsiolkovsky%27s_Theoretical_Rocket_Diagram.png"
+        }
+      ],
+      "web_results": [
+        {
+          "title": "Tsiolkovsky Rocket Optimization",
+          "url": "https://apmonitor.com/me575/index.php/Main/RocketLaunch",
+          "snippet": "The Tsiolkovsky rocket equation was developed by Russian scientist and pioneer of space exploration, Konstantin Tsiolkovsky. It is a mathematical equation that describes the motion of a rocket in a vacuum and is used to calculate the velocity, acceleration, and thrust of the rocket. The equation is used to determine the optimal design parameters for a rocket and is an important tool for the design of space flight systems. [...] The Tsiolkovsky rocket  has a direct correlation between the change of velocity `(\\Delta v)` of a rocket, wet mass `(m\\_0)`, dry mass `(m\\_f)`, and exhaust velocity `(v\\_0)` as shown in:\n\n$$\\Delta v = v\\_0\\log{\\frac{m\\_0}{m\\_f}}$$ [...] \"Quiz me with 4 questions, one at a time, on the Tsiolkovsky rocket optimization: what the rocket equation delta-v = v0 ln(m0/mf) implies about the diminishing return of adding propellant, why the problem maximizes profit rather than delta-v and how each cost term (fuel, dry mass, exhaust velocity) pushes the design, why the constraint m0 at least 2 mf exists and what breaks physically without it, and why higher exhaust velocity is not free even though it improves the logarithm's leverage."
+        },
+        {
+          "title": "Tsiolkovsky Rocket Equation (Rocket Equation Derivation)",
+          "url": "https://www.youtube.com/watch?v=9ssXdaLC7hE",
+          "snippet": "The rocket equation explains how rockets achieve thrust through the expulsion of exhaust gases, utilizing Newton's third law of motion. Conservation of linear momentum is crucial, as it shows how the rocket's velocity changes with decreasing mass. The key formula, Tsiolkovsky's rocket equation (V - V₀ = U  ln(M₀/M)), relates the rocket's final and initial velocities to the exhaust velocity and the ratio of initial to final mass, highlighting the efficiency of fuel use and propulsion. [...] [5:43] Tf = uR So, this is our first rocket equation, which  says that the mass into acceleration of the  \n[5:51] rocket which we also call the thrust that  the rocket experiences is proportional to  \n[5:58] the relative speed u of the ejected fuel and  to the mass of fuel ejected per unit time. So  \n[6:07] you see if the two are constant, the thrust  on the rocket will continue to be constant.\n[6:14] However an interesting observation to make  is that the while the thrust is constant, [...] [8:46] call the initial condition to v when  mass reduces to m … at a later time ∫ dv = -u ∫ (1 / m) dm …and when we do so, we get:\n[8:55] v - v₀ = -u ln(m / m₀) or\n[9:02] v - v₀ = u ln(m₀ / m)\n[9:08] ..and t"
+        },
+        {
+          "title": "Tsiolkovsky rocket equation - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tsiolkovsky_rocket_equation",
+          "snippet": "Given the effective exhaust velocity determined by the rocket motor's design, the desired delta-v (e.g., orbital speed or escape velocity), and a given dry mass {\\displaystyle m_{f}}, the equation can be solved for the required wet mass {\\displaystyle m_{0}}: {\\displaystyle m_{0}=m_{f}e^{\\Delta v/v_{\\text{e}}}.} The required propellant mass is then {\\displaystyle m_{0}-m_{f}=m_{f}(e^{\\Delta v/v_{\\text{e}}}-1)}\n\nThe necessary wet mass grows exponentially with the desired delta-v. [...] {\\displaystyle \\Delta V} (delta-v) is the integration over time of the magnitude of the acceleration produced by using the rocket engine (what would be the actual acceleration if external forces were absent). In free space, for the case of acceleration in the direction of the velocity, this is the increase of the speed. In the case of an acceleration in opposite direction (deceleration) it is the decrease of the speed. Of course gravity and drag also accelerate the vehicle, and they can add or [...] We can also express this as the ratio of fuel mass to payload mass: {\\displaystyle {\\frac {m_{0}-m_{f}}{m_{f}}}=e^{\\Delta v/v_{e}}-1} and we see that it grows exponentially with {\\displaystyle \\Delta v/v_{"
+        },
+        {
+          "title": "The Tsiolkovsky Rocket Equation A Parallel Derivation",
+          "url": "https://i4is.org/wp-content/uploads/2022/04/The-Rocket-Equation-Principium_Addendum_7-converted.pdf",
+          "snippet": "−𝑘𝑡𝑓)] = 𝑣𝑒ln [ 𝑀0 𝑀0−𝑘𝑡𝑓] (7) Now (𝑀0 −𝑘𝑡𝑓) is the final mass of the rocket once all the fuel is used up and we represent this by 𝑀 𝑓= 𝑀0 −𝑘𝑡𝑓 (8) Then combining equations (7) and (8), we obtain the Tsiolkovsky equation in its usual form namely, 𝑣𝑓= 𝑣𝑒ln ( 𝑀0 𝑀𝑓) (9) We discuss the implications of the equation and the manner in which it has been derived in the following section. 4. Remarks on the Equation and its Derivation The derivation of the Tsiolkovsky equation given above is unusual in [...] rate k kg/sec and the initial mass of the rocket plus fuel is 𝑀0 then the mass of the rocket after an elapsed time t is 𝑀(𝑡) = 𝑀0 −𝑘𝑡 (3) In addition, the instantaneous acceleration of the rocket 𝐴(𝑡) is the time derivative of the velocity 𝑣 so that 𝐴(𝑡) = 𝑑𝑣 𝑑𝑡 (4) Then combining equations (2), (3) and (4), we obtain the equation of motion of the rocket in the form 𝑑𝑣 𝑑𝑡= 𝑘𝑣𝑒 𝑀0−𝑘𝑡 (5) This is a differential equation which is “separable” and which make be solved by re-arranging and integrating [...] and integrating between limits to give the velocity of the rocket 𝑣𝑡 after an Addendum to PRINCIPIUM | Issue 37 | May 2022 4 elapsed time t ∫ 𝑑𝑣 𝑣𝑡 0 = ∫ 𝑘𝑣𝑒 (𝑀0−𝑘𝑡) 𝑑𝑡 𝑡 0 In the case of th"
+        },
+        {
+          "title": "A Man – and an equation – Rocket Science",
+          "url": "https://blogs.esa.int/rocketscience/2012/10/14/a-man-and-an-equation",
+          "snippet": "This is what we know today as Tsiolkovsky’s Equation. In real applications, it is not the final wisdom with respect to rockets, but it is the basis of everything. If you have to calculate the mass mp of propellent used by a satellite when it changes its velocity by an amount Δv, you can use its inverted form directly:\n\nwhere m is the mass of the satellite (which must be much bigger than the small amount of propellant used for the manoeuvre). [...] Tsiolkovsky’s biggest technical contribution is what he called the “formula of aviation,” a formula for the increase in velocity due to a recoil engine (today we call a rocket engine, because rockets are almost the only application of recoil engines).\n\nTsiolkovsky simply applied Newton’s law to a gas expelled from a nozzle. Written in math this looks like this: [...] The beauty of the Tsiolkovsky equation is that is uses simple 18th-century physics and math and is highly relevant even in 21st-century space mission design.\n\nAnother great achievement of Konstantin Tsiolkovsky, which was probably unintended by him, is that he inspired the great minds of the early 20th century, Robert Goddard and Hermann Oberth. These pioneers were soem of th"
+        }
+      ]
+    },
+    {
+      "key": "explanation explain is the tsiolkovsky rocket equation physical significance",
+      "question": "Explain is the Tsiolkovsky rocket equation physical significance",
+      "answer": "The key formula, Tsiolkovsky's rocket equation (V - V₀ = U ln(M₀/M)), relates the rocket's final and initial velocities to the exhaust velocity and the ratio of initial to final mass, highlighting the efficiency of fuel use and propulsion.\n\n• As used in this context, it is not the same as the physical change in [...] The rocket equation can be applied to orbital maneuvers in order to determine how much propellant is needed to change to a particular new orbit, or to find the new orbit as the result of a particular propellant burn.\n• The Tsiolkovsky rocket equation was developed by Russian scientist and pioneer of space exploration, Konstantin Tsiolkovsky.",
+      "structured": null,
+      "visuals": [],
+      "web_results": [
+        {
+          "title": "Tsiolkovsky Rocket Equation (Rocket Equation Derivation)",
+          "url": "https://www.youtube.com/watch?v=9ssXdaLC7hE&xstg=CAMSBhUDze3xHw%3D%3D",
+          "snippet": "The rocket equation explains how rockets achieve thrust through the expulsion of exhaust gases, utilizing Newton's third law of motion. Conservation of linear momentum is crucial, as it shows how the rocket's velocity changes with decreasing mass. The key formula, Tsiolkovsky's rocket equation (V - V₀ = U  ln(M₀/M)), relates the rocket's final and initial velocities to the exhaust velocity and the ratio of initial to final mass, highlighting the efficiency of fuel use and propulsion. [...] [8:14] that is… this accurately reflects  the decrease in the rocket’s mass  \n[8:19] over time. This negative sign ensures that the  physical reality of reduction of mass due to  \n[8:27] burning of fuel and exhaust gas expulsion  is correctly represented in the equation.\n[8:35] so we go ahead and integrate by applying  limits for velocity changing from v₀  \n[8:41] that is the velocity when mass of  the rocket is say m₀ that you can [...] [9:28] is the rocket has burnt of some fuel… vo  is the velocity at some initial time when   the mass is mo …and u is the velocity of  the exhaust gasses relative to the rocket.\n[9:42] …therefore this ratio of original mass divided by  mass at any time after the "
+        },
+        {
+          "title": "Tsiolkovsky rocket equation - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tsiolkovsky_rocket_equation",
+          "snippet": "The rocket equation captures the essentials of rocket flight physics in a single short equation. It also holds true for rocket-like reaction vehicles whenever the effective exhaust velocity is constant, and can be summed or integrated when the effective exhaust velocity varies. The rocket equation only accounts for the reaction force from the rocket engine; it does not include other forces that may act on a rocket, such as aerodynamic or gravitational forces. As such, when using it to calculate [...] Delta-v (literally \"change#Upper_case \"Delta (letter)\") in velocity\"), symbolised as Δv and pronounced delta-vee, as used in spacecraft flight dynamics \"Flight dynamics (spacecraft)\"), is a measure of the impulse \"Impulse (physics)\") that is needed to perform a maneuver such as launching from, or landing on a planet or moon, or an in-space orbital maneuver. It is a scalar \"Scalar (mathematics)\") that has the units of speed. As used in this context, it is not the same as the physical change in [...] The rocket equation can be applied to orbital maneuvers in order to determine how much propellant is needed to change to a particular new orbit, or to find the new orbit as the result of a p"
+        },
+        {
+          "title": "Tsiolkovsky Rocket Optimization",
+          "url": "https://apmonitor.com/me575/index.php/Main/RocketLaunch",
+          "snippet": "The Tsiolkovsky rocket equation was developed by Russian scientist and pioneer of space exploration, Konstantin Tsiolkovsky. It is a mathematical equation that describes the motion of a rocket in a vacuum and is used to calculate the velocity, acceleration, and thrust of the rocket. The equation is used to determine the optimal design parameters for a rocket and is an important tool for the design of space flight systems. [...] The Tsiolkovsky rocket  has a direct correlation between the change of velocity `(\\Delta v)` of a rocket, wet mass `(m\\_0)`, dry mass `(m\\_f)`, and exhaust velocity `(v\\_0)` as shown in:\n\n$$\\Delta v = v\\_0\\log{\\frac{m\\_0}{m\\_f}}$$ [...] \"Quiz me with 4 questions, one at a time, on the Tsiolkovsky rocket optimization: what the rocket equation delta-v = v0 ln(m0/mf) implies about the diminishing return of adding propellant, why the problem maximizes profit rather than delta-v and how each cost term (fuel, dry mass, exhaust velocity) pushes the design, why the constraint m0 at least 2 mf exists and what breaks physically without it, and why higher exhaust velocity is not free even though it improves the logarithm's leverage."
+        },
+        {
+          "title": "Learn the rocket equation, part 1 | The Planetary Society",
+          "url": "https://www.planetary.org/articles/20170428-the-rocket-equation-part-1",
+          "snippet": "Our goal is to figure out how the mass of propellant, the rocket, and the payload are related to the final velocity after the propellant is used up. We need a way to relate the change in mass to the change in velocity, and to do that we’ll use one of the most fundamental of all physical laws: the conservation of momentum. Momentum is simply the product of mass times velocity, and its direction matters, which means two momenta can cancel each other if they are pointed in opposite directions. In [...] It looks a little strange to write it this way, but what it says is the change in the rocket’s mass, per change in velocity, is proportional to the mass divided by the exhaust velocity. This is a direct consequence of the conservation of momentum and is true at every moment in time, even though the rocket’s mass and velocity are changing during the burn (I’ll assume the exhaust velocity remains constant). Now, if you’re familiar with differential equations and calculus, you may already know [...] that there’s not enough thrust to lift the rocket. All the propellant will be used up, and the rocket will go absolutely nowhere. This is an extreme example of an effect called gravity drag. Th"
+        },
+        {
+          "title": "Ideal Rocket Equation | Glenn Research Center | NASA",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation",
+          "snippet": "while accounting for the changing mass of the rocket. In this derivation, we are going to neglect the effects of aerodynamic lift and drag. We can add these effects to the final answer. [...] Let us begin by considering the rocket drawing on the left of the figure. M is the instantaneous mass of the rocket, u is the velocity of the rocket, v is the velocity of the exhaust from the rocket, A is the area of the exhaust nozzle, p is the exhaust pressure and p0 is the atmospheric pressure. During a small amount of time dt a small amount of mass dm is exhausted from the rocket. This changes the mass of the rocket and the velocity of the rocket, and we can evaluate the change in momentum [...] This equation is called the ideal rocket equation. There are several additional forms of this equation which we list here:\n\nUsing the definition of the propellant mass ratio MR\n\n\\(\\LARGE \\mathit{MR}=\\frac{m\\_{f}}{m\\_{e}}\\)\n\n\\(\\LARGE \\Delta u=V\\_{eq}\\ln(\\mathit{MR})\\)\n\nVeq is related to the specific impulse Isp:\n\n\\(\\LARGE V\\_{eq}=\\mathit{Isp}\\cdot g\\_{0}\\)\n\nwhere g0 is the gravitational constant. So the change in velocity can be written in terms of the specific impulse of the engine:"
+        }
+      ]
+    },
+    {
+      "key": "derivation derive the rocket equation",
+      "question": "Derive the rocket equation",
+      "answer": "$ \\dot{m}$ is the propellant mass flow rate, we have | | | | or, for $ p_e = p_0$ , | | | (14..1) | Equation 14.1 is known as The Rocket Equation.\n\n• If we set $ u_e = \\textrm{constant}$ , assume that at $ t=0$ , $ u=0$ , neglect drag, and set $ \\theta = 0$ , then we can simplify the rocket equation to | | | | which can be integrated to give | | | | where $ m_{v_0}$ is the initial mass of the [...] change in momentum during the interval $ dt$ is | | | | | | | since $ du dm$ is a higher order term.\n• This expression can be substituted into the equation for velocity and then integrated to find the height at the end of burnout: | | | | which for a single stage sounding rocket with no drag and constant gravity yields | | | | The final height of the rocket can then be determined by equating the",
+      "structured": null,
+      "visuals": [],
+      "web_results": [
+        {
+          "title": "14.2 The Rocket Equation",
+          "url": "https://web.mit.edu/16.unified/www/SPRING/propulsion/notes/node103.html",
+          "snippet": "$ \\dot{m}$ is the propellant mass flow rate, we have |  |  |  |   or, for $ p_e = p_0$ , |  |  | (14..1) |   Equation 14.1 is known as The Rocket Equation. It can be integrated as a function of time to determine the velocity of the rocket. If we set $ u_e = \\textrm{constant}$ , assume that at $ t=0$ , $ u=0$ , neglect drag, and set $ \\theta = 0$ , then we can simplify the rocket equation to  |  |  |  |   which can be integrated to give |  |  |  |   where $ m_{v_0}$ is the initial mass of the [...] change in momentum during the interval $ dt$ is |  |  |  | |  |  |   since $ du dm$ is a higher order term. Now consider the forces acting on the system which is composed of the masses $ m$ (the rocket), and $ dm$ (the small amount of propellant expelled from the rocket during time $ dt$ ): |  |  |  |   Applying conservation of momentum, the resulting impulse, $ \\sum F dt$ , must balance the change in momentum of the system: |  |  |  |   Then since |  |  |  |   where $ \\dot{m}$ is the [...] structural mass). Assuming the rate of fuel consumption is constant, the mass of the rocket varies over time as  |  |  |  |   where $ t_b$ is the time at which all of the propellant is used. This expre"
+        },
+        {
+          "title": "Ideal Rocket Equation | Glenn Research Center | NASA",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation",
+          "snippet": "Now consider the forces acting on the system, neglecting the drag on rocket. The weight of the rocket is M g (gravitational constant) acting at an angle a to the flight path. The pressure force is given by A(p – p0) acting in the positive u direction. Then the total force on the system is:\n\n\\(\\LARGE \\text{force on the system}=A(p-p\\_{0})-Mg\\cos a\\) [...] \\(\\LARGE M(t)=m\\_{e}+m\\_{p}(t)\\)\n\nInitially, the full mass of the rocket mf contains the empty mass and all of the propellant at lift off. At the end of the burn, the mass of the rocket contains only the empty mass:\n\n\\(\\LARGE M\\_{initial}=m\\_{f}=m\\_{e}+m\\_{p}\\)\n\n\\(\\LARGE M\\_{final}=m\\_{e}\\)\n\nSubstituting for these values we obtain:\n\n\\(\\LARGE \\Delta u=V\\_{eq}\\ln(\\frac{m\\_{f}}{m\\_{e}})\\) [...] \\(\\LARGE \\text{change in rocket momentum}=M(u+\\text{d}u)-Mu=M\\text{d}u\\)\n\nWe can also determine the change in momentum of the small mass dm that is exhausted at velocity v as:\n\n\\(\\LARGE \\text{change in exhaust momentum}=\\text{d}m(u-v)-u\\text{d}m=-v\\text{d}m\\)\n\nSo, the total change in momentum of the system (rocket + exhaust) is:\n\n\\(\\LARGE \\text{change in system momentum}=M\\text{d}u-v\\text{d}m\\)"
+        },
+        {
+          "title": "Tsiolkovsky Rocket Equation (Rocket Equation Derivation)",
+          "url": "https://www.youtube.com/watch?v=9ssXdaLC7hE",
+          "snippet": "The rocket equation explains how rockets achieve thrust through the expulsion of exhaust gases, utilizing Newton's third law of motion. Conservation of linear momentum is crucial, as it shows how the rocket's velocity changes with decreasing mass. The key formula, Tsiolkovsky's rocket equation (V - V₀ = U  ln(M₀/M)), relates the rocket's final and initial velocities to the exhaust velocity and the ratio of initial to final mass, highlighting the efficiency of fuel use and propulsion. [...] 1. Relative Velocity Concept : The relative velocity of the exhaust gases u is given with respect to the rocket. This means that if you were sitting on the rocket, you would observe the exhaust gases moving away from you at speed u\n2. Rocket’s Velocity with Respect to Earth : The rocket itself is moving with velocity  v  with respect to an observer on Earth. [...] Therefore, the velocity of the exhaust gases with respect to an observer on Earth is v-u\n    \nTo illustrate this with an example :\n\nImagine you are on a train (rocket) moving at 50 km/h (v) relative to the ground (Earth).\nIf you throw a ball (exhaust gases) backward at 10 km/h (u) relative to the train, the speed of the ball relative to"
+        },
+        {
+          "title": "Tsiolkovsky rocket equation - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tsiolkovsky_rocket_equation",
+          "snippet": "The equation had been derived earlier by the British mathematician William Moore \"William Moore (British mathematician)\") in 1810, and later published in a separate book in 1813.\n\nAmerican Robert Goddard independently developed the equation in 1912 when he began his research to improve rocket engines for possible space flight. German engineer Hermann Oberth independently derived the equation about 1920 as he studied the feasibility of space travel. [...] The rocket equation captures the essentials of rocket flight physics in a single short equation. It also holds true for rocket-like reaction vehicles whenever the effective exhaust velocity is constant, and can be summed or integrated when the effective exhaust velocity varies. The rocket equation only accounts for the reaction force from the rocket engine; it does not include other forces that may act on a rocket, such as aerodynamic or gravitational forces. As such, when using it to calculate [...] ### Other derivations\n\n[edit]\n\n#### Impulse-based\n\n[edit]\n\nThe equation can also be derived from the basic integral of acceleration in the form of force (thrust) over mass. By representing the delta-v equation as the following: {\\displ"
+        },
+        {
+          "title": "The Rocket Equation - Sutton Program Article 3 | The Sutton Program: Rocketry Summer School - by GU Rocketry",
+          "url": "https://www.rs-online.com/designspark/the-rocket-equation-sutton-program-article-3",
+          "snippet": "This is the full derivation of the equation from the video above. As a side note, M0/Mf can simply be abbreviated as ‘MR’, or mass ratio. Another form of this equation relates to specific impulse, ‘Isp’, which is merely the impulse per unit mass, as the specific impulse multiplied by the standard gravity g0 is equal to the equivalent exhaust velocity- this is useful in case we want to calculate the specific impulse required for a given delta V.\n\nDeltaV = Veq \\ ln(MR) = Isp \\ g0\\ ln(MR) [...] dm = ṁ\\dt = -dM\n\nIn the previous article in our program, we introduced the concept of the conservation of momentum and its importance within rocketry. This principle acts as our starting point for our equation. First, we must find the total change in momentum across the whole system. This means we will consider the larger rocket mass and the smaller exhausted mass.\n\nFor the larger rocket mass: M\\(V+dV) – M\\V = M\\dV\n\nFor the smaller exhausted mass: dm\\(V-Ve) – dm\\V = -dm\\Ve [...] Here we can apply the concept of impulse. As mentioned previously, this is equal to the change in momentum of the system. In other words, it is the change in the total force applied to the system over time, so all we n"
+        }
+      ]
+    },
+    {
+      "key": "definition what does the equation mean",
+      "question": "What does the equation mean?",
+      "answer": "An equation is a math sentence that says two things are equal.\n\n• You can think of an equation like a balance scale—both sides need to be equal for it to work.\n• Let’s look at a few examples: 3 + 2 = 5 → Both sides equal 5, so the equation is balanced.",
+      "structured": null,
+      "visuals": [],
+      "web_results": [
+        {
+          "title": "What Is an Equation? Kid-Friendly Math Definitions",
+          "url": "https://www.mathnasium.com/math-terms/equation",
+          "snippet": "An equation is a math sentence that says two things are equal. It uses an equal sign (=) to show that what’s on the left has the same value as what’s on the right.\n\nYou can think of an equation like a balance scale—both sides need to be equal for it to work.\n\nLet’s look at a few examples:\n\n 3 + 2 = 5 → Both sides equal 5, so the equation is balanced.\n 7 = 7 →This simply shows that 7 is equal to 7.\n x + 4 = 10 → This means “What number plus 4 equals 10?” (The answer is x = 6.) [...] Get Started by Finding a Local Center\n\n Call Us877-601-6284\n Find Location\n\n  United States\n  Canada\n  Australia\n  Mexico (México)\n  Romania (Romnia)\n \n\n  Saudi Arabia\n\n  (ٱلْمَمْلَكَة ٱلْعَرَبِيَّة ٱلسُّعُودِيَّة)\n  + English\n  + العربية\n  Singapore\n  United Arab Emirates\n  United Kingdom\n\nMathnasium Glossary\n\n# What is an Equation?\n\nA statement that two quantities (two mathematical objects) are equal [...] Represent real-world problems: Equations help us turn word problems into math problems we can solve. For example, “I have 12 apples and give away some. Now I have 7” becomes 12 − x = 7.\n Show mathematical relationships: Equations describe how numbers are connected. For instance, the equation A = l × "
+        },
+        {
+          "title": "EQUATION Definition & Meaning - Merriam-Webster",
+          "url": "https://www.merriam-webster.com/dictionary/equation",
+          "snippet": "a\n\n: the act or process of equating\n\nb(1)\n\n: an element affecting a process : factor\n\n(2)\n\n: a complex of variable factors\n\nc\n\n: a state of being equated\n\nspecifically\n: a state of close association or identification \n\nTo bring governmental enterprises and payment for them into immediate equation … —R. G. Tugwell\n\n2\n\na\n\n: a usually formal statement of the equality or equivalence of mathematical or logical expressions\n\nb [...] noun\n\nequa·​tion\n\ni-ˈkwā-zhən also -shən\n\n: an expression representing a chemical reaction quantitatively by means of chemical symbols\n\n## More from Merriam-Webster on equation\n\nThesaurus: All synonyms and antonyms for equation\n\nBritannica.com: Encyclopedia article about equation\n\nLove words? Need even more definitions?\n\nSubscribe to America's largest dictionary and get thousands more definitions and advanced search—ad free!\n\nMerriam-Webster unabridged [...] equation\n\nequational\n\nSee all Nearby Words\n\n## Cite this Entry\n\n“Equation.” Merriam-Webster.com Dictionary, Merriam-Webster,  Accessed 9 Oct. 2026.\n\nCopy Citation\n\n## Kids Definition\n\nequation\n\nnoun\n\nequa·​tion\n\ni-ˈkwā-zhən\")\n\nalso -shən\n\n1\n\n: the act or process of equating : the state of being equated\n\n2\n"
+        },
+        {
+          "title": "Equation - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Equation",
+          "snippet": "In mathematics, an equation is a mathematical formula that expresses the equality \"Equality (mathematics)\") of two expressions \"Expression (mathematics)\"), by connecting them with the equals sign =. The word equation and its cognates in other languages may have subtly different meanings; for example, in French an équation is defined as containing one or more variables \"Variable (mathematics)\") while an égalité does not require variables, but in English, any well-formed formula consisting of two [...] [edit]\n\nAn equation is written as two expressions \"Expression (mathematics)\"), connected by an equals sign (\"=\"). The expressions on the two sides of the equals sign are called the \"left-hand side\" and \"right-hand side\" of the equation. Very often the right-hand side of an equation is assumed to be zero. This does not reduce the generality, as this can be realized by subtracting the right-hand side from both sides. [...] 5. ↑ Lachaud, Gilles (29 January 2025). \"Équation, mathématique\". Encyclopædia Universalis (in French).\n6. ↑ \"A statement of equality between two expressions. Equations are of two types, identities and conditional equations (or usually simply \"equations\")\". « Equation "
+        },
+        {
+          "title": "Equation in Math | Definition, Parts & Examples - Lesson | Study.com",
+          "url": "https://study.com/academy/lesson/what-is-an-equation-in-math-definition-examples.html",
+          "snippet": "An equation in math is made up of numbers and an equal sign that can include a variable in place of an unknown value. A variable is a letter that represents an unknown value. Any letter of the alphabet can be used, but normally the variable 'x' is common in equations. [...] The following are examples of mathematical equations with step by step solutions to each one.\n\n## Lesson Summary\n\nAn equation in math is defined as a set of numbers that contain operations and can contain a variable. Equations are used to solve for these unknown variables by using different operations such as addition, subtraction, multiplication, and division. A variable is an unknown value represented by a letter of the alphabet. Alongside variables, equations can contain: [...] (2,000 - 800) / x = 40\n\nWe now have an equation that we can solve to determine the number of days your money will last.\n\n## Lesson Summary\n\nLet's review.\n\nAn equation is simply a number sentence that can have a variable in the place of an unknown value. A variable is a letter that is substituted in place of the unknown value. It can be any letter you want, although x is most commonly used.\n\n## Quick Compare\n\n|  |\n\n| Equation definition"
+        },
+        {
+          "title": "EQUATION | definition in the Cambridge English Dictionary",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/equation",
+          "snippet": "Cambridge Dictionary\nAI icon\nCambridge Dictionary Online\n\n# Meaning of equation in English\n\nYour browser doesn't support HTML5 audio\n\nYour browser doesn't support HTML5 audio\n\n### equation noun (STATEMENT)\n\nYou can also find related words, phrases, and synonyms in the topics:\n\n### equation noun (COMPLEX SITUATION)\n\nYou can also find related words, phrases, and synonyms in the topics:\n\n### equation noun (SAME)\n\n## equation | Intermediate English\n\nYour browser doesn't support HTML5 audio [...] ## equation | Business English\n\nYour browser doesn't support HTML5 audio\n\nYour browser doesn't support HTML5 audio\n\n### See also\n\n## Examples of equation\n\n## Translations of equation\n\nGet a quick, free translation!\n\n## Browse\n\n{{randomImageQuizHook.quizId}}\n{{randomImageQuizHook.quizId}}\n\n## More meanings of equation\n\nWord of the Day\n\nget your foot in the door\n\nto enter a business or organization at a low level, but with a chance of being more successful in the future [...] The Word Watcher: Climate\n\nBlog\n\nThe Word Watcher: Climate\n\nAI icon\n\nAI icon\ncdo logo\ncdo logo\ncdo logo\ncdo logo\n\n## Learn more with +Plus\n\n## Learn more with +Plus\n\nCambridge Dictionary\nCambridge Dictionary\n\nTo add equation"
+        }
+      ]
+    },
+    {
+      "key": "explanation explain naca 4415 at specified conditions",
+      "question": "Explain NACA 4415 at specified conditions",
+      "answer": "[35:32] specified in our problem statement and it gives us an estimated wall distance of 1.3 eus 5 m so this means that our [35:41] first element height right off of error foil needs to be smaller than this distance so let's go ahead and jump back [35:49] into the measure to ensure that our y+ metric is being respected so now that we're back into [35:57] the measure let's go ahead and estimate what the distance is for for our first cell height off of our air foil so let's [...] [47:07] operating at atmospheric pressure and how do I know this well if I close this window and I press on operating conditions we can see that the operating [47:14] pressure is 101 325 pascals which is equal to one atmospheric pressure and this operating pressure just means that [47:21] this is the pressure that is everywhere in my environment so that is good and lastly we're going to check the wall boundary conditions so if we press on [...] [1:03:19] stream velocity since we are not changing the pitch of the air foil and we're simply Chang in the direction at which the velocity is hitting the air [1:03:27] foil we need to resolve our components in X and Y and Implement that into the boundary condition of our Inlet and so [1:03:36] the formulas for this would be uh U which is our free stream velocity times cosine alpha alpha in this case being\n\n• of the NACA 4415 airfoil is c = 0.1 m, the computational domain extends 5c from the airfoil leading edge at 1c.\n• FIGURE 3.1: VELOCITY CONTOUR OF AIRFOIL WITHOUT MICRO CYLINDER AT α=20° FIGURE 3.2: VELOCITY CONTOUR OF AIRFOIL WITH MICRO CYLINDER OF 2MM DIAMETER AT α=20° Conclusion: The following conclusions were made for the NACA 4415 airfoil which was computationally studied in the range 0-25 °angle of attack at Re= 3.3 105: • The increment in the lift coefficient is purely based on the spacing and diameter of the micro cylinder near the leading edge.",
+      "structured": null,
+      "visuals": [],
+      "web_results": [
+        {
+          "title": "ANSYS CFD Tutorial: Flow Around NACA (4415) Airfoil",
+          "url": "https://www.youtube.com/watch?v=LYQPnWsNtN0",
+          "snippet": "[35:32] specified in our problem statement and it gives us an estimated wall distance of 1.3 eus 5 m so this means that our\n[35:41] first element height right off of error foil needs to be smaller than this distance so let's go ahead and jump back\n[35:49] into the measure to ensure that our y+ metric is being respected so now that we're back into\n[35:57] the measure let's go ahead and estimate what the distance is for for our first cell height off of our air foil so let's [...] [47:07] operating at atmospheric pressure and how do I know this well if I close this window and I press on operating conditions we can see that the operating\n[47:14] pressure is 101 325 pascals which is equal to one atmospheric pressure and this operating pressure just means that\n[47:21] this is the pressure that is everywhere in my environment so that is good and lastly we're going to check the wall boundary conditions so if we press on [...] [1:03:19] stream velocity since we are not changing the pitch of the air foil and we're simply Chang in the direction at which the velocity is hitting the air\n[1:03:27] foil we need to resolve our components in X and Y and Implement that into the boundary condition of"
+        },
+        {
+          "title": "FLOW CONTROL OVER THE NACA 4415 AIRFOIL USING ...",
+          "url": "https://www.nal.res.in/themes/stark/cfdimgs/FullPaper/P61-FLOW%20CONTROL%20OVER%20THE%20NACA%204415%20AIRFOIL%20USING-SASTRA.pdf",
+          "snippet": "of the NACA 4415 airfoil is c = 0.1 m, the computational domain extends 5c from the airfoil leading edge at 1c. The unstructured mesh is generated around all solid surfaces. The initial grid count normal to the wall is set to be 100. The flow field parameters get varied around the surface of the airfoil compared to the far field conditions which significantly provides the information regarding the flow. Flow around the micro cylinder which is nearer to the leading edge and the flow variation in [...] remains attached which can be clearly seen in fig 3.2. FIGURE 3.1: VELOCITY CONTOUR OF AIRFOIL WITHOUT MICRO CYLINDER AT α=20° FIGURE 3.2: VELOCITY CONTOUR OF AIRFOIL WITH MICRO CYLINDER OF 2MM DIAMETER AT α=20° Conclusion: The following conclusions were made for the NACA 4415 airfoil which was computationally studied in the range 0-25 °angle of attack at Re= 3.3 105: • The increment in the lift coefficient is purely based on the spacing and diameter of the micro cylinder near the leading edge. [...] in the geometrical parameters with significant improvement in the aerodynamic efficiency. The computational study of the flow over the NACA 4415 airfoil section with the micro cylinders pl"
+        },
+        {
+          "title": "(PDF) Comparison of Aerodynamics Characteristics ...",
+          "url": "https://www.researchgate.net/publication/321729397_Comparison_of_Aerodynamics_Characteristics_of_NACA_0015_NACA_4415_Aerofoil_Blade",
+          "snippet": "NACA 4415 aerofoil are most common four digits and broadly used aerodynamic shape. and evaluates the dynamics of flow separation, lift, drag, pressure and"
+        },
+        {
+          "title": "Aerodynamic Performance Analysis of NACA 4415 Airfoil ...",
+          "url": "https://ieomsociety.org/proceedings/bangladesh2024/40.pdf",
+          "snippet": "by MZH Bhuiyan · 2024 · Cited by 1 — NACA 4415 is the most common and studied airfoil in aerodynamic studies. Incorporating flaps with NACA 4415."
+        },
+        {
+          "title": "NACA 4415 Airfoil تأ ثري موقع وشلك مودلات ادلوامات عىل ...",
+          "url": "http://old.nahje.com/index.php/main/article/download/1069/658",
+          "snippet": "by KN Abed · 2023 · Cited by 4 — This study examines the flow behavior and lift coefficient variations of a NACA 4415 airfoil using different vortex generator configurations."
+        }
+      ]
+    },
+    {
+      "key": "explanation explain the physical meaning of the rocket equation",
+      "question": "Explain the physical meaning of the rocket equation.",
+      "answer": "The rocket equation captures the essentials of rocket flight physics in a single short equation.\n\n• The rocket equation only accounts for the reaction force from the rocket engine; it does not include other forces that may act on a rocket, such as aerodynamic or gravitational forces.\n• In what has been called \"the tyranny of the rocket equation\", there is a limit to the amount of payload that the rocket can carry, as higher amounts of propellant increment the overall weight, and thus also increase the fuel consumption.",
+      "structured": null,
+      "visuals": [],
+      "web_results": [
+        {
+          "title": "Tsiolkovsky rocket equation - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tsiolkovsky_rocket_equation",
+          "snippet": "The rocket equation captures the essentials of rocket flight physics in a single short equation. It also holds true for rocket-like reaction vehicles whenever the effective exhaust velocity is constant, and can be summed or integrated when the effective exhaust velocity varies. The rocket equation only accounts for the reaction force from the rocket engine; it does not include other forces that may act on a rocket, such as aerodynamic or gravitational forces. As such, when using it to calculate [...] Delta-v (literally \"change#Upper_case \"Delta (letter)\") in velocity\"), symbolised as Δv and pronounced delta-vee, as used in spacecraft flight dynamics \"Flight dynamics (spacecraft)\"), is a measure of the impulse \"Impulse (physics)\") that is needed to perform a maneuver such as launching from, or landing on a planet or moon, or an in-space orbital maneuver. It is a scalar \"Scalar (mathematics)\") that has the units of speed. As used in this context, it is not the same as the physical change in [...] it to calculate the propellant requirement for launch from (or powered descent to) a planet with an atmosphere, the effects of these forces must be included in the delta-V requirement (see E"
+        },
+        {
+          "title": "Learn the rocket equation, part 1 | The Planetary Society",
+          "url": "https://www.planetary.org/articles/20170428-the-rocket-equation-part-1",
+          "snippet": "Our goal is to figure out how the mass of propellant, the rocket, and the payload are related to the final velocity after the propellant is used up. We need a way to relate the change in mass to the change in velocity, and to do that we’ll use one of the most fundamental of all physical laws: the conservation of momentum. Momentum is simply the product of mass times velocity, and its direction matters, which means two momenta can cancel each other if they are pointed in opposite directions. In [...] with respect to change in velocity, is proportional to the mass itself, and therefore the rocket’s mass, as a function of velocity, obeys an exponential relation called the rocket equation. Written in a convenient form it looks like this: [...] Now, remember Newton’s third law: for every action there is an equal and opposite reaction. It means the act of ejecting molecules pushes back on the rocket: every time a water molecule flies from the nozzle, the rocket loses a little mass and in return gains a little velocity. If the rocket burns fuel at a high rate, the reaction force on the rocket will be high, and so will the acceleration. The force is approximately proportional to the rate a"
+        },
+        {
+          "title": "Ideal Rocket Equation | Glenn Research Center | NASA",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation",
+          "snippet": "This equation is called the ideal rocket equation. There are several additional forms of this equation which we list here:\n\nUsing the definition of the propellant mass ratio MR\n\n\\(\\LARGE \\mathit{MR}=\\frac{m\\_{f}}{m\\_{e}}\\)\n\n\\(\\LARGE \\Delta u=V\\_{eq}\\ln(\\mathit{MR})\\)\n\nVeq is related to the specific impulse Isp:\n\n\\(\\LARGE V\\_{eq}=\\mathit{Isp}\\cdot g\\_{0}\\)\n\nwhere g0 is the gravitational constant. So the change in velocity can be written in terms of the specific impulse of the engine: [...] The \\(\\bf \\dot{m}\\text{d}t\\) is the amount of change of the instantaneous mass of the rocket. The sign of this term is negative because the rocket is losing mass as the propellants are exhausted.\n\n\\(\\LARGE \\dot{m}\\text{d}t=-\\text{d}M\\)\n\nSubstituting into the momentum equation:\n\n\\(\\LARGE M\\text{d}u=-V\\_{eq}\\text{d}M\\)\n\n\\(\\LARGE \\text{d}u=\\frac{-V\\_{eq}\\text{d}M}{M}\\)\n\nWe can now integrate this equation:\n\n\\(\\LARGE \\Delta u=-V\\_{eq}\\ln M\\) [...] Let us begin by considering the rocket drawing on the left of the figure. M is the instantaneous mass of the rocket, u is the velocity of the rocket, v is the velocity of the exhaust from the rocket, A is the area of the exhaust nozzle, p is the exhaust press"
+        },
+        {
+          "title": "Tsiolkovsky Rocket Equation (Rocket Equation Derivation)",
+          "url": "https://www.youtube.com/watch?v=9ssXdaLC7hE",
+          "snippet": "The rocket equation explains how rockets achieve thrust through the expulsion of exhaust gases, utilizing Newton's third law of motion. Conservation of linear momentum is crucial, as it shows how the rocket's velocity changes with decreasing mass. The key formula, Tsiolkovsky's rocket equation (V - V₀ = U  ln(M₀/M)), relates the rocket's final and initial velocities to the exhaust velocity and the ratio of initial to final mass, highlighting the efficiency of fuel use and propulsion. [...] 1. Relative Velocity Concept : The relative velocity of the exhaust gases u is given with respect to the rocket. This means that if you were sitting on the rocket, you would observe the exhaust gases moving away from you at speed u\n2. Rocket’s Velocity with Respect to Earth : The rocket itself is moving with velocity  v  with respect to an observer on Earth. [...] [8:46] call the initial condition to v when  mass reduces to m … at a later time ∫ dv = -u ∫ (1 / m) dm …and when we do so, we get:\n[8:55] v - v₀ = -u ln(m / m₀) or\n[9:02] v - v₀ = u ln(m₀ / m)\n[9:08] ..and this relationship is known as the 2nd  rocket equation or C(siolkosky’s) rocket equation:\n[9:14] Now you should be very clear about"
+        },
+        {
+          "title": "Rocket Physics, the Hard Way: The Tyranny of the Rocket Equation",
+          "url": "https://www.marssociety.ca/2021/01/07/rocket-physics-the-rocket-equation",
+          "snippet": "This means that the more fuel one carries, the less effective each unit is at providing the rocket with momentum – it’s a problem of diminishing returns. As a result, if more momentum needs to be imparted to the payload, the proportionate mass of fuel required increases exponentially. [...] Using integral calculus to model this problem of the rocket accelerating as its mass diminishes gives us the Rocket Equation. First derived by Russian rocket scientist Konstantin Tsiolkovsky in 1897, it is the most important governing equation for rocket design, because it determines the vehicle’s ability to perform a mission. [...] And finally, without further ado, here is the Rocket Equation itself, the second hardest part of rocket engineering (the hardest part being funding, of course):\n\nWhile the meaning of the above equation may not be immediately clear, these are the important takeaways:"
+        }
+      ]
+    },
+    {
+      "key": "definition what is mach number",
+      "question": "What is Mach number?",
+      "answer": "The Mach number is a quantity defined as the ratio of the local flow velocity to the local speed of sound in the same fluid at the same state, and is given by (1) \\begin{equation} M = \\frac{|V|}{a} \\end{equation} where |V| is the magnitude of the flow velocity (i.e., the flow speed or the true speed of a flight vehicle) and a is the speed of sound.\n\n• Usually, the magnitude sign is dropped by recognizing that both quantities are in units of speed, and so [...] Remember that the Mach number is a dimensionless (and, therefore, unitless) parameter.\n• The Mach number is named after Ernst Mach, an Austrian physicist renowned for his contributions to various fields of physics, including the study of shock waves.",
+      "structured": null,
+      "visuals": [
+        {
+          "title": "Mach Number Flow Regimes.png",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Mach_Number_Flow_Regimes.png/960px-Mach_Number_Flow_Regimes.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Mach_Number_Flow_Regimes.png/960px-Mach_Number_Flow_Regimes.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3AMach_Number_Flow_Regimes.png"
+        },
+        {
+          "title": "Mach Number and Temperature Contours for Dragonfly’s entry to Titan.jpg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Mach_Number_and_Temperature_Contours_for_Dragonfly%E2%80%99s_entry_to_Titan.jpg/960px-Mach_Number_and_Temperature_Contours_for_Dragonfly%E2%80%99s_entry_to_Titan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Mach_Number_and_Temperature_Contours_for_Dragonfly%E2%80%99s_entry_to_Titan.jpg/960px-Mach_Number_and_Temperature_Contours_for_Dragonfly%E2%80%99s_entry_to_Titan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3AMach_Number_and_Temperature_Contours_for_Dragonfly%E2%80%99s_entry_to_Titan.jpg"
+        },
+        {
+          "title": "Mach number 6 9 Inlet (LRC-1958-B701 P F001-02984).tiff",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Mach_number_6_9_Inlet_%28LRC-1958-B701_P_F001-02984%29.tiff/lossy-page1-960px-Mach_number_6_9_Inlet_%28LRC-1958-B701_P_F001-02984%29.tiff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Mach_number_6_9_Inlet_%28LRC-1958-B701_P_F001-02984%29.tiff/lossy-page1-960px-Mach_number_6_9_Inlet_%28LRC-1958-B701_P_F001-02984%29.tiff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3AMach_number_6_9_Inlet_%28LRC-1958-B701_P_F001-02984%29.tiff"
+        },
+        {
+          "title": "Cx de sphères de différents diamètres selon le Mach, Miller et Bailey.png",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Cx_de_sph%C3%A8res_de_diff%C3%A9rents_diam%C3%A8tres_selon_le_Mach%2C_Miller_et_Bailey.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumbnail_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Cx_de_sph%C3%A8res_de_diff%C3%A9rents_diam%C3%A8tres_selon_le_Mach%2C_Miller_et_Bailey.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ACx_de_sph%C3%A8res_de_diff%C3%A9rents_diam%C3%A8tres_selon_le_Mach%2C_Miller_et_Bailey.png"
+        }
+      ],
+      "web_results": [
+        {
+          "title": "Mach Number & Reynolds Number – Introduction to Aerospace Flight Vehicles",
+          "url": "https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/mach-number-and-reynolds-number",
+          "snippet": "The Mach number is a quantity defined as the ratio of the local flow velocity to the local speed of sound in the same fluid at the same state, and is given by\n\n(1)    \\begin{equation} M = \\frac{|V|}{a} \\end{equation}\n\nwhere |V| is the magnitude of the flow velocity (i.e., the flow speed or the true speed of a flight vehicle) and a is the speed of sound. Usually, the magnitude sign is dropped by recognizing that both quantities are in units of speed, and so [...] Remember that the Mach number is a dimensionless (and, therefore, unitless) parameter. It is just one of a series of dimensionless parameters encountered in engineering, known as similarity parameters. The Mach number is named after Ernst Mach, an Austrian physicist renowned for his contributions to various fields of physics, including the study of shock waves. In general, the flow velocity V can vary from point to point. The speed of sound may also vary from point to point, particularly in [...] The freestream Mach number M_{\\infty} is defined as the ratio of the freestream velocity (that is, the velocity far upstream of the airfoil) to that of the freestream sonic velocity, a_{\\infty}, i.e.,\n\n(9)    \\begin{equation} M_{\\i"
+        },
+        {
+          "title": "Mach number - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mach_number",
+          "snippet": "The Mach number is named after the physicist and philosopher Ernst Mach, in honour of his achievements, according to a proposal by the aeronautical engineer Jakob Ackeret in 1929. The word Mach is always capitalized since it derives from a proper name and since the Mach number is a dimensionless quantity rather than a unit of measure. This is also why the number comes after the word Mach. It was also known as Mach's number by Lockheed when reporting the effects of compressibility on the P-38 [...] ![{\\displaystyle {\\frac {p_{t}}{p}}=\\left[{\\frac {\\gamma +1}{2}}\\mathrm {M} ^{2}\\right]^{\\frac {\\gamma }{\\gamma -1}}\\cdot \\left[{\\frac {\\gamma +1}{1-\\gamma +2\\gamma \\,\\mathrm {M} ^{2}}}\\right]^{\\frac {1}{\\gamma -1}}}](\n\n### Calculating Mach number from pitot tube pressure\n\n[edit]\n\nMach number is a function of temperature and true airspeed. Aircraft flight instruments, however, operate using pressure differential to compute Mach number, not temperature. [...] Mach number is a measure of the compressibility characteristics of fluid flow: the fluid (air) behaves under the influence of compressibility in a similar manner at a given Mach number, regardless of other variables. As modeled in the"
+        },
+        {
+          "title": "Mach Number Explained: What It Is and Why Pilots Use It - Pilot Institute",
+          "url": "https://pilotinstitute.com/mach-number-explained",
+          "snippet": "Mach number is simply a ratio of your true airspeed to the local speed of sound.\n\nIn terms of a formula, you can write it as:\n\nMach number (M)= True Airspeed (TAS) / Speed of Sound (a)\n\nThis means Mach 1 is the speed of sound, Mach 0.5 is half the speed of sound, Mach 2 is twice the speed of sound, and so on. [...] ## Key Takeaways\n\n Mach number is a dimensionless ratio of true airspeed to local speed of sound. It varies with temperature.\n Pilots switch to Mach number at high altitudes to avoid inaccuracies in IAS due to compressibility effects.\n Critical Mach number is where airflow first hits Mach 1. This triggers issues like Mach tuck and shockwaves.\n Aircraft cruising speeds are chosen close to, but below, critical Mach for efficiency and safety.\n\n## What Is Mach Number? [...] Modern airliners typically cruise at high subsonic Mach numbers, usually around Mach 0.78 to 0.85, depending on the aircraft model and the airline’s preferences.\n\nFor example, the Airbus A320 family of airliners often cruises about Mach 0.78–0.79. A Boeing 777 or 787 flies at around Mach 0.84–0.85. Smaller regional jets cruise at Mach 0.74–0.78.\n\nAll these cruise speeds are chosen to be just under the air"
+        },
+        {
+          "title": "CFI Brief: Mach Number - Learn To Fly",
+          "url": "https://learntoflyblog.com/cfi-brief-mach-number",
+          "snippet": "Mach number is the ratio of the true airspeed to the speed of sound (TAS ÷ Speed of Sound). For example, an aircraft cruising at Mach .80 is flying at 80% of the speed of sound. The speed of sound is Mach 1.0. When in high-speed flight we refer to our airspeed in mach rather than true airspeeds or indicated airspeeds. At any airspeeds above Mach 1 you would be breaking the sound barrier. [...] A limiting speed for a subsonic transport aircraft is its critical Mach number (MCRIT). That is the speed at which airflow over the wing first reaches, but does not exceed, the speed of sound. At MCRIT there may be sonic but no supersonic flow. [...] to occur at aircraft Mach numbers where all the local air flow is less than the speed of sound. The transonic range is where some but not all the local air flow velocities are Mach 1.0 or above. In supersonic flight, all the air flow around the aircraft exceeds Mach 1.0. The exact Mach numbers will vary with each aircraft type but as a very rough rule of thumb the subsonic regime occurs below Mach .75, the transonic regime between Mach .75 and Mach 1.20, and the supersonic regime over Mach"
+        },
+        {
+          "title": "Mach Number | SKYbrary Aviation Safety",
+          "url": "https://skybrary.aero/articles/mach-number",
+          "snippet": "Home\n\n## User account menu\n\n## You are here\n\n# Mach Number\n\n# Mach Number\n\n## Definition\n\nThe ratio between the true air speed (TAS) and the local speed of sound (LSS). This ratio, which equals one when the TAS is equal to the LSS, is known as the Mach Number (M) and is an important factor for aircraft operating at high speed."
+        }
+      ]
+    },
+    {
+      "key": "definition what is an airfoil",
+      "question": "What is an airfoil?",
+      "answer": "The wings of fixed-wing aircraft feature airfoil-shaped cross-sections.\n\n• [...] An airfoil’s purpose is to reduce drag and generate lift.\n• For flight, airfoil design must strike a balance in design expectations.",
+      "structured": null,
+      "visuals": [
+        {
+          "title": "Airfoil with flow.png",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Airfoil_with_flow.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumbnail_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Airfoil_with_flow.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3AAirfoil_with_flow.png"
+        },
+        {
+          "title": "Two NACA low-drag airfoil sections compared with NACA 23012 airfoil section.jpg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Two_NACA_low-drag_airfoil_sections_compared_with_NACA_23012_airfoil_section.jpg/960px-Two_NACA_low-drag_airfoil_sections_compared_with_NACA_23012_airfoil_section.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Two_NACA_low-drag_airfoil_sections_compared_with_NACA_23012_airfoil_section.jpg/960px-Two_NACA_low-drag_airfoil_sections_compared_with_NACA_23012_airfoil_section.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ATwo_NACA_low-drag_airfoil_sections_compared_with_NACA_23012_airfoil_section.jpg"
+        },
+        {
+          "title": "Airfoil-angle-of-attack.svg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Airfoil-angle-of-attack.svg/960px-Airfoil-angle-of-attack.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Airfoil-angle-of-attack.svg/960px-Airfoil-angle-of-attack.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3AAirfoil-angle-of-attack.svg"
+        },
+        {
+          "title": "Airfoil Kutta condition.jpg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Airfoil_Kutta_condition.jpg/960px-Airfoil_Kutta_condition.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Airfoil_Kutta_condition.jpg/960px-Airfoil_Kutta_condition.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3AAirfoil_Kutta_condition.jpg"
+        }
+      ],
+      "web_results": [
+        {
+          "title": "Airfoil Design 101: What Is an Airfoil? - National Aviation Academy",
+          "url": "https://www.naa.edu/airfoil-design",
+          "snippet": "is any structure designed to manipulate the flow of a fluid to produce a reaction, which in an aircraft’s case, is aerodynamic lift. The wings of fixed-wing aircraft feature airfoil-shaped cross-sections. Airfoils enable heavier-than-air flight, but are also in found various other vehicle parts like helicopters, turbines, and spoilers. [...] An airfoil’s purpose is to reduce drag and generate lift. However, design will always vary for each use case. For example, while a streamlined or flat wing may experience very little drag, it may not generate enough lifting power for an aircraft to take off. Going even further, airfoils designed for low-altitude flights will look different than high-altitude ones. For flight, airfoil design must strike a balance in design expectations.\n\n## How Does Aerodynamic Lift Occur? [...] Examples of various airfoil designs, courtesy of Wikimedia Commons.\n\n## Airfoil Design Overview\n\nAn airfoil’s shape is designed to take advantage of the natural response of air flow when disrupted. When air passes through an airfoil, two things occur: a positive pressure lifting action from the air below the wing and a negative pressure lifting action from lowered pressu"
+        },
+        {
+          "title": "Airfoil - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Airfoil",
+          "snippet": "Airfoil design is a major facet of aerodynamics. Various airfoils serve different flight regimes. Asymmetric airfoils can generate lift at zero angle of attack, while a symmetric airfoil may better suit frequent inverted flight as in an aerobatic airplane. In the region of the ailerons and near a wingtip a symmetric airfoil can be used to increase the range of angles of attack to avoid spin \"Spin (flight)\")–stall \"Stall (flight)\"). Thus a large range of angles can be used without boundary layer [...] the upper-surface boundary layer, which separates and greatly thickens over the upper surface at and past the stall angle. The thickened boundary layer's displacement thickness changes the airfoil's effective shape, in particular it reduces its effective camber \"Camber (aerodynamics)\"), which modifies the overall flow field so as to reduce the circulation \"Circulation (fluid dynamics)\") and the lift. The thicker boundary layer also causes a large increase in pressure drag, so that the overall [...] [edit]\n\n is generally associated with higher velocity and lower static pressure.\n The pressure surface (typically lower surface) has a comparatively higher static pressure than the suction s"
+        },
+        {
+          "title": "Airfoil - an overview | ScienceDirect Topics",
+          "url": "https://www.sciencedirect.com/topics/engineering/airfoil",
+          "snippet": "An airfoil is defined as a streamlined shape designed to produce lift when air flows over it, resulting in a local pressure distribution and velocity change around the surface due to the angle of attack and the airfoil's design. The resultant forces on the airfoil can be resolved into lift and drag components based on the surrounding airflow dynamics.\n\nAI generated definition based on:Gas Turbine Engineering Handbook (Fourth Edition), 2012\n\nHow useful is this definition? [...] Airfoil is a cross-section of a wing or blade; thus, it is a two-dimensional shape. A typical airfoil and its main terminology are shown in Fig. 3.1. When an airfoil is located in a fluid flow, as shown in the figure, its first point that hits the wind is called the _leading edge_ (assuming that wind blows from left to right). Similarly, the last point of the airfoil on which the wind leaves the airfoil is called the _trailing edge_. The straight line that connects these two points is called [...] An airfoil can be defined as a streamlined body designed specifically to produce lift. It will also experience the counteracting influence of drag while placed in a fluid stream. The primary purpose for the construc"
+        },
+        {
+          "title": "What Is an Airfoil? How Lift is Generated - Pilot Institute",
+          "url": "https://pilotinstitute.com/what-is-an-airfoil",
+          "snippet": "The airfoil is the two-dimensional profile of that wing at any given point along its span. Not to be confused with the wing itself, which is the entire 3-D structure attached to the fuselage.\n\nIf you were to take a slice of your wing from leading edge to trailing edge, the airfoil is the shape of that slice. It’s that teardrop-shaped cross-section that makes flight possible. [...] Stick your hand out a car window at highway speed. Tilt it slightly upward and feel the air push it up.\n\nYour hand, for all intents and purposes, has now become an airfoil. That upward force you feel is lift.\n\nAn airfoil is any shape designed to produce lift when air flows over it. Wings, propeller blades, helicopter rotors, and even the horizontal stabilizer on your aircraft’s tail. [...] But despite their diversity, airfoils share the same basic anatomy. We use these terms to make sense of how an airfoil works.\n\nThe leading edge is the part of an airfoil that meets the airflow. It’s the front of the wing, where air initially strikes the surface.\n\nThe trailing edge is the portion of the airfoil where the airflow over the upper surface rejoins the lower surface airflow.\n\nThe camber of an airfoil is the ch"
+        },
+        {
+          "title": "What Is an Airfoil? | How Wings Generate Lift",
+          "url": "https://www.youtube.com/watch?v=jfhxNbucfqU",
+          "snippet": "### Transcript\n[0:08] The lift producing surfaces of an aircraft, such  as the wings of an airplane or the rotor of a   helicopter, have an aerodynamically  efficient shape called an airfoil.\n[0:18] An airfoil provides the lifting force when  it interacts with a moving stream of air.\n[0:23] The profile of a conventional wing is  an excellent example of an airfoil. [...] # What Is an Airfoil? | How Wings Generate Lift\n## Channel: Aero Guide\n6.18K subscribers\n152 likes\n\n### Description\n9,003 views\nPosted: 2024-03-08\nIn this video, we break down the aerodynamic science of airfoils—the shape of wings, propellers, and control surfaces that allow aircraft to fly. Discover how the unique design of an airfoil controls airflow to generate lift, reduce drag, and provide stability in flight. [...] [4:59] Before beginning the discussion  on AOA and its effect on airfoils,   first consider the terms  chord and center of pressure.\n[5:07] The chord of an airfoil or wing  section is an imaginary straight   line that passes through the section from  the leading edge to the trailing edge.\n[5:15] The chord line provides one side of an  angle that ultimately forms the AOA.\n[5:20] The other side of the"
+        }
+      ]
+    },
+    {
+      "key": "general how is lift generated",
+      "question": "How is lift generated?",
+      "answer": "Lift is generated by every part of the airplane, but most of the lift on a normal airliner is generated by the wings.\n\n• For lift to be generated, the solid body must be in contact with the fluid: no fluid, no lift.\n• The Space Shuttle does not stay in space because of lift from its wings but because of orbital [...] ## No Motion, No Lift Lift is generated by the difference in velocity between the solid object and the fluid.",
+      "structured": null,
+      "visuals": [
+        {
+          "title": "Force components of optical lift, generated model.jpg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Force_components_of_optical_lift%2C_generated_model.jpg/960px-Force_components_of_optical_lift%2C_generated_model.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Force_components_of_optical_lift%2C_generated_model.jpg/960px-Force_components_of_optical_lift%2C_generated_model.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3AForce_components_of_optical_lift%2C_generated_model.jpg"
+        },
+        {
+          "title": "Lift generated by clean and iced wings.jpg",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Lift_generated_by_clean_and_iced_wings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumbnail_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Lift_generated_by_clean_and_iced_wings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ALift_generated_by_clean_and_iced_wings.jpg"
+        },
+        {
+          "title": "Lift curve.svg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Lift_curve.svg/960px-Lift_curve.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Lift_curve.svg/960px-Lift_curve.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ALift_curve.svg"
+        },
+        {
+          "title": "Lift curve fr.svg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Lift_curve_fr.svg/960px-Lift_curve_fr.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Lift_curve_fr.svg/960px-Lift_curve_fr.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File%3ALift_curve_fr.svg"
+        }
+      ],
+      "web_results": [
+        {
+          "title": "What is Lift? | Glenn Research Center | NASA",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/what-is-lift",
+          "snippet": "Lift is the force that directly opposes the weight of an airplane and holds the airplane in the air. Lift is generated by every part of the airplane, but most of the lift on a normal airliner is generated by the wings. Lift is a mechanical aerodynamic force produced by the motion of the airplane through the air. Because lift is a force, it is a vector quantity, having both a magnitude and a direction associated with it. Lift acts through the center of pressure of the object and is directed [...] Lift is a mechanical force. It is generated by the interaction and contact of a solid body with a fluid (liquid or gas). It is not generated by a force field, in the sense of a gravitational field,or an electromagnetic field, where one object can affect another object without being in physical contact. For lift to be generated, the solid body must be in contact with the fluid: no fluid, no lift. The Space Shuttle does not stay in space because of lift from its wings but because of orbital [...] ## No Motion, No Lift\n\nLift is generated by the difference in velocity between the solid object and the fluid. There must be motion between the object and the fluid: no motion, no lift. It makes no d"
+        },
+        {
+          "title": "How Airplane Wings REALLY Generate Lift",
+          "url": "https://www.youtube.com/watch?v=CT5oMBN5W5M",
+          "snippet": "Most people have heard that airplane wings generate lift because air moves faster over the top, creating lower pressure due to Bernoulli’s principle. While this explanation is widely taught, it is incomplete and often misleading. In this video, we explore the real physics behind lift, including the role of Newton’s Third Law, air pressure differences, and the angle of attack. We break down why airfoils work, how wings generate lift even when inverted, and why air deflection plays a crucial [...] [15:06] lift Vector generated by this because whenever the molecule hits right here the surface of the airplane wing is\n[15:14] basically redirecting the momentum or the velocity of this thing downward it's basically swatting it downward so there's a force right here pushing this\n[15:23] and changing the velocity Vector down there has to be a force to change the direction of any velocity you know inertia object in motion tends to stay [...] [6:15] generate lift because when this flow splits you're taught that the flows go up and down and they end up in the same spot over here at the same time right\n[6:24] and because of this top thing this top uh path here is longer I'll actually put here\n["
+        },
+        {
+          "title": "How wings really work | University of Cambridge",
+          "url": "https://www.cam.ac.uk/research/news/how-wings-really-work",
+          "snippet": "“What actually causes lift is introducing a shape into the airflow, which curves the streamlines and introduces pressure changes – lower pressure on the upper surface and higher pressure on the lower surface,” clarified Babinsky, from the Department of Engineering. “This is why a flat surface like a sail is able to cause lift – here the distance on each side is the same but it is slightly curved when it is rigged and so it acts as an aerofoil. In other words, it’s the curvature that creates"
+        },
+        {
+          "title": "How Airplane Lift Works - Pilot Institute",
+          "url": "https://pilotinstitute.com/the-curious-story-of-airplane-lift",
+          "snippet": "But how?\n\nOne key aspect of lift generation is the wing’s angle of attack. The angle of attack is the angle between the chord line of the wing and the relative wind. The relative wind is the direction the wing “feels’ the air is coming from. For an airplane, the relative wind is always opposite the direction of travel.\n\nAs the angle of attack increases, the pressure difference between the top and bottom of the wing increases. This differential causes lift to increase. Up to a point, anyway. [...] First, there is no reason why the air on top must simultaneously meet back up with the air on the bottom. The molecules are not “bound” to each other in any way.\n\nSecond, the air on top accelerates to a faster speed than this explanation requires. A parcel of air above the wing reaches the trailing edge before its below-wing equivalent.\n\nAs it turns out, a cambered wing is not required for lift production. Symmetrical airfoils work just fine.\n\nStranger still, even a flat plate generates lift. [...] When a parcel of air hits the airfoil’s leading edge, it “splits” in two. The curved top of the airfoil creates a longer path for air molecules to travel than the bottom. So, for the air molecul"
+        },
+        {
+          "title": "How an Airplane Creates Lift | Complete PPL Ground Course (Lesson 2)",
+          "url": "https://www.youtube.com/watch?v=-FmHg04rleg",
+          "snippet": "[4:24] attack increases our induced drag because we're exposing a bigger portion of our wing to the relative wind another thing that creates lift is Newton's\n[4:32] third law which says that for every action there's an equal and opposite reaction now we know that Boli's principle creates lift by creating lower\n[4:40] air pressure on the upper surface of the wing but in addition to that air can strike the lower surface of the wing and push it up when relative wind hits the [...] This video is lesson 2 in our Private Pilot Ground Course, which will prepare you for your FAA written exam.  This is a very easy to follow lesson about Aerodynamics and how an airplane created lift.  This video is easy to follow with very simple explanations of the basic aviation principles.  We discuss Bernoulli’s Principle and Newton’s Third Law and how airplanes use these to create lift with relative wind. This training is intended to follow the aeronautical knowledge areas in Part 61.105 [...] [2:08] pressure on the bottom that's right the high air pressure pushes the wing up which actually creates an upward force and this is what we're calling lift now\n[2:17] to increase that lift we can do a few diffe"
+        }
+      ]
     }
   ]
 }

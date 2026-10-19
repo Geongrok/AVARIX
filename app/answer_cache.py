@@ -38,32 +38,35 @@ class AnswerCache:
 
     @staticmethod
     def _normalize(question: str) -> str:
-        q = (question or "").lower()
+        raw = re.sub(r"\s+", " ", (question or "").lower()).strip()
 
-        q = re.sub(r"[^a-z0-9]+", " ", q)
+        # Preserve the requested answer intent. Previously, "explain the
+        # rocket equation" and "what is the rocket equation" could collapse
+        # to the same cache key, allowing a short definition to answer a
+        # request for physical significance (or vice versa).
+        if re.search(r"\b(?:derive|derivation|prove|show the derivation)\b", raw):
+            intent = "derivation"
+        elif re.search(r"\b(?:explain|explanation|significance|meaning|why does|how does|describe)\b", raw):
+            intent = "explanation"
+        elif re.search(r"\b(?:define|what is|what are|who is|what does)\b", raw):
+            intent = "definition"
+        elif re.search(r"\b(?:calculate|compute|determine|evaluate|estimate|solve|numerically|work out)\b", raw):
+            intent = "calculation"
+        else:
+            intent = "general"
+
+        q = re.sub(r"[^a-z0-9]+", " ", raw)
         q = re.sub(r"\s+", " ", q).strip()
 
-        # Remove common question framing while preserving technical terms.
+        # Remove polite framing, but do not strip intent-bearing verbs.
         q = re.sub(
-            r"^(?:please\s+)?(?:can you|could you|would you)?\s*",
+            r"^(?:please\s+)?(?:can you|could you|would you)\s+",
             "",
             q,
             flags=re.I,
         )
-
-        q = re.sub(
-            r"^(?:tell me|explain|define|describe)\s+(?:about\s+)?",
-            "",
-            q,
-        )
-
-        q = re.sub(
-            r"^(?:what|whats)\s+(?:is|are)\s+",
-            "",
-            q,
-        )
-
-        return q.strip()
+        q = re.sub(r"^(?:tell me)\s+", "", q)
+        return f"{intent} {q}".strip()
 
     @staticmethod
     def _tokens(text: str) -> set:

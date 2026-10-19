@@ -143,7 +143,13 @@ ALIASES: Dict[str, str] = {
     "kepler": "kepler-propagation",
     "kepler equation": "kepler-propagation",
     "true anomaly": "kepler-propagation",
+    "required mass ratio": "rocket-equation",
+    "propellant mass ratio": "rocket-equation",
+    "initial-to-final mass ratio": "rocket-equation",
+    "mass ratio": "rocket-equation",
     "rocket equation": "rocket-equation",
+    "rocket delta-v": "rocket-equation",
+    "rocket delta v": "rocket-equation",
     "rocket": "rocket-equation",
     "tsiolkovsky": "rocket-equation",
     "staging": "rocket-equation",
@@ -578,6 +584,27 @@ def find_calculator(question: str) -> Optional[dict]:
     q = question.lower().strip()
     if not q:
         return None
+
+    # Normalize the common Unicode notation used in chat (Δv / Δ v) so it
+    # participates in the same alias matching as "delta-v".
+    q = re.sub(r"δ\s*v", "delta-v", q, flags=re.I)
+    q = re.sub(r"Δ\s*v", "delta-v", q, flags=re.I)
+
+    # A delta-v request can mean either an orbital maneuver or the Tsiolkovsky
+    # rocket equation. When the prompt mentions the rocket equation's own
+    # mass/exhaust-velocity terms, choose that calculator before the generic
+    # "delta-v" alias can select orbit transfer.
+    rocket_equation_context = (
+        "rocket equation", "tsiolkovsky", "exhaust velocity",
+        "mass ratio", "propellant mass", "wet mass", "dry mass",
+        "initial mass", "final mass", "m0/mf", "m_0/m_f",
+        "initial-to-final mass", "initial to final mass",
+        "mass of propellant", "mass of the propellant",
+    )
+    if any(phrase in q for phrase in rocket_equation_context):
+        rocket_spec = _ac_core.get("rocket-equation")
+        if rocket_spec is not None:
+            return rocket_spec
 
     # Longest alias first so "rocket equation delta v" wins over "delta v".
     for phrase, calc_id in sorted(ALIASES.items(), key=lambda kv: len(kv[0]), reverse=True):
