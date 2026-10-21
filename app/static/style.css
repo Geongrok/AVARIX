@@ -1315,3 +1315,47 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid rgba(127, 168,
     white-space: normal;
   }
 }
+
+
+/* User question bubble: constrain it to the available row and allow wrapping. */
+.message-user,
+.message-user .message-inner {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+.message-user .message-inner {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+}
+.message-user .message-avatar {
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  min-width: 34px !important;
+}
+.message-user .message-bubble {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: calc(100% - 44px) !important;
+  flex: 0 1 520px !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  font-family: inherit !important;
+  font-weight: 400 !important;
+}
+.message-user .message-bubble p {
+  display: block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  font: inherit !important;
+}
+/* Preserve AVARIX body typography; only explicitly marked text is bold. */
+.answer-body, .answer-direct { font-family: inherit; font-weight: 400; }
+.answer-body strong, .answer-body b { font-weight: 650; }

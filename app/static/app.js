@@ -255,12 +255,27 @@
         return output;
     }
 
+    /*
+     * Repair a malformed command found in some extracted PDF/web text.
+     * The old word-boundary pattern did not match `\overbigdotm_c`,
+     * because both `t` and `m` are word characters. Normalize before
+     * protecting math so it works inside inline and display equations too.
+     */
+    function normalizeMalformedLatex(text) {
+        return String(text ?? "")
+            // Some extracted sources contain one or more literal backslashes.
+            // Normalize the malformed command before MathJax sees the text.
+            .replace(/\\+overbigdot\s*\{([^{}]+)\}/g, "\\dot{$1}")
+            .replace(/\\+overbigdot\s*([A-Za-z])/g, "\\dot{$1}");
+    }
+
     function formatText(text) {
         if (!text) {
             return "";
         }
 
-        const protectedData = protectMath(text);
+        const normalizedText = normalizeMalformedLatex(text);
+        const protectedData = protectMath(normalizedText);
 
         let value = protectedData.text;
         
@@ -1185,6 +1200,15 @@
             0
         );
 
+        const hasComputedResults = resultCount > 0;
+        const statusLabel = data.error
+            ? "CALCULATION ERROR"
+            : suggestions.length > 0
+                ? "INPUTS NEEDED"
+                : hasComputedResults
+                    ? "COMPUTED RESULT"
+                    : "NO RESULT";
+
         let html = `
             <section class="aerocalc-card">
                 <header class="aerocalc-header">
@@ -1192,7 +1216,7 @@
                         <div class="aerocalc-badge">🧮 AEROCALC</div>
                         <div class="aerocalc-title">${escapeHtml(title)}</div>
                     </div>
-                    <span class="aerocalc-status">COMPUTED RESULT</span>
+                    <span class="aerocalc-status">${escapeHtml(statusLabel)}</span>
                 </header>
         `;
 

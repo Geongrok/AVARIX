@@ -117,6 +117,15 @@ class ImageSearch:
         "composite",
     }
 
+    # Generic descriptors for informative visuals across subjects.
+    # These are not tied to any single engineering topic.
+    VISUAL_TYPE_TERMS = {
+        "diagram", "schematic", "illustration", "figure", "visualization",
+        "visualisation", "mesh", "contour", "simulation", "plot", "graph",
+        "cross section", "cross-section", "flowchart", "chart", "model",
+        "architecture", "layout", "geometry", "blueprint", "map",
+    }
+
     STOP_WORDS = {
         "what",
         "is",
@@ -662,44 +671,20 @@ class ImageSearch:
             return 0.0
 
         # --------------------------------------------------------
-        # Exact phrase matches are strong evidence.
+        # Exact query-phrase match (topic-agnostic).
+        # Strongest when the cleaned query is a compact subject phrase.
         # --------------------------------------------------------
 
         phrase_score = 0.0
-
-        phrases = []
-
-        if "finite element analysis" in clean_query:
-            phrases.append(
-                "finite element analysis"
-            )
-
-        if "finite element method" in clean_query:
-            phrases.append(
-                "finite element method"
-            )
-
-        if "boundary layer" in clean_query:
-            phrases.append(
-                "boundary layer"
-            )
-
-        if "mach number" in clean_query:
-            phrases.append(
-                "mach number"
-            )
-
-        if "pitot tube" in clean_query:
-            phrases.append(
-                "pitot tube"
-            )
-
-        for phrase in phrases:
-            if phrase in metadata:
-                phrase_score = max(
-                    phrase_score,
-                    0.75,
-                )
+        phrase_terms = [
+            token for token in re.findall(r"[a-z0-9]+", clean_query)
+            if len(token) >= 3 and token not in cls.STOP_WORDS
+        ]
+        if 2 <= len(phrase_terms) <= 6:
+            subject_phrase = " ".join(phrase_terms)
+            metadata_normalized = re.sub(r"[^a-z0-9]+", " ", metadata).strip()
+            if subject_phrase in metadata_normalized:
+                phrase_score = 0.75
 
         # --------------------------------------------------------
         # Individual query-term overlap
@@ -739,22 +724,27 @@ class ImageSearch:
         )
 
         # --------------------------------------------------------
-        # Combine scores.
+        # Generic visual-type bonus.
+        # Reward metadata that identifies an informative visual, but
+        # never require a particular subject or a fixed list of topics.
+        # --------------------------------------------------------
+
+        visual_type_matches = sum(
+            1 for term in cls.VISUAL_TYPE_TERMS
+            if term in metadata
+        )
+        visual_bonus = min(0.12, visual_type_matches * 0.03)
+
+        # --------------------------------------------------------
+        # Combine relevance and visual usefulness.
         # --------------------------------------------------------
 
         score = max(
             phrase_score,
-            0.65 * term_score
-            + technical_bonus,
-        )
+            0.65 * term_score + technical_bonus,
+        ) + visual_bonus
 
-        return max(
-            0.0,
-            min(
-                1.0,
-                score,
-            ),
-        )
+        return max(0.0, min(1.0, score))
 
     # ============================================================
     # WIKIMEDIA COMMONS FALLBACK
@@ -787,7 +777,7 @@ class ImageSearch:
             "gsrnamespace": 6,
             "gsrlimit": min(max_results * 3, 20),
             "prop": "imageinfo",
-            "iiprop": "url|size",
+            "iiprop": "url|size|mime",
             "iiurlwidth": 800,
             "format": "json",
         }
@@ -806,9 +796,19 @@ class ImageSearch:
         rejected_relevance = 0
         rejected_duplicate = 0
         rejected_missing_url = 0
+        rejected_non_image = 0
 
         for page in pages.values():
             info = (page.get("imageinfo") or [{}])[0]
+            mime = str(info.get("mime") or "").lower().strip()
+            page_title = str(page.get("title") or "").strip()
+
+            # Wikimedia can create thumbnails from PDFs. Accept only
+            # real image files, regardless of the search topic.
+            if not mime.startswith("image/") or page_title.lower().endswith(".pdf"):
+                rejected_non_image += 1
+                continue
+
             image_url = info.get("thumburl") or info.get("url")
             if not image_url:
                 rejected_missing_url += 1
@@ -835,10 +835,25 @@ class ImageSearch:
                 rejected_normalization += 1
                 continue
 
-            if normalized["image_url"] in seen_urls:
+            # Deduplicate by the underlying Commons file identity as well
+            # as URL; thumbnail URLs can differ while referring to the same file.
+            normalized_title = re.sub(
+                r"[^a-z0-9]+", " ", title.lower()
+            ).strip()
+            normalized_source = str(source_url).split("?", 1)[0].split("#", 1)[0].rstrip("/").lower()
+            normalized_image = str(normalized["image_url"]).split("?", 1)[0].split("#", 1)[0].rstrip("/").lower()
+            duplicate_keys = {
+                "url:" + normalized_image,
+            }
+            if normalized_title:
+                duplicate_keys.add("title:" + normalized_title)
+            if normalized_source:
+                duplicate_keys.add("source:" + normalized_source)
+
+            if any(key in seen_urls for key in duplicate_keys):
                 rejected_duplicate += 1
                 continue
-            seen_urls.add(normalized["image_url"])
+            seen_urls.update(duplicate_keys)
 
             if normalized.get("_relevance", 0.0) < 0.30:
                 rejected_relevance += 1
@@ -853,6 +868,7 @@ class ImageSearch:
         print(
             "[IMAGE SEARCH] provider=commons diagnostics "
             f"raw={len(pages)} accepted={len(candidates)} "
+            f"non_image={rejected_non_image} "
             f"missing_url={rejected_missing_url} "
             f"normalization_rejected={rejected_normalization} "
             f"duplicate={rejected_duplicate} "
@@ -949,10 +965,16 @@ class ImageSearch:
                     normalized = self._normalize_result(item, query=query)
                     if normalized is None:
                         continue
-                    image_url = normalized["image_url"]
-                    if image_url in seen_urls:
+                    image_url = str(normalized["image_url"]).split("?", 1)[0].split("#", 1)[0].rstrip("/").lower()
+                    title_key = re.sub(
+                        r"[^a-z0-9]+", " ", str(normalized.get("title") or "").lower()
+                    ).strip()
+                    keys = {"url:" + image_url}
+                    if title_key:
+                        keys.add("title:" + title_key)
+                    if any(key in seen_urls for key in keys):
                         continue
-                    seen_urls.add(image_url)
+                    seen_urls.update(keys)
                     if normalized.get("_relevance", 0.0) < 0.30:
                         continue
                     candidates.append(normalized)

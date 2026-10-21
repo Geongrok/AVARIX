@@ -38,35 +38,32 @@ class AnswerCache:
 
     @staticmethod
     def _normalize(question: str) -> str:
-        raw = re.sub(r"\s+", " ", (question or "").lower()).strip()
+        q = (question or "").lower()
 
-        # Preserve the requested answer intent. Previously, "explain the
-        # rocket equation" and "what is the rocket equation" could collapse
-        # to the same cache key, allowing a short definition to answer a
-        # request for physical significance (or vice versa).
-        if re.search(r"\b(?:derive|derivation|prove|show the derivation)\b", raw):
-            intent = "derivation"
-        elif re.search(r"\b(?:explain|explanation|significance|meaning|why does|how does|describe)\b", raw):
-            intent = "explanation"
-        elif re.search(r"\b(?:define|what is|what are|who is|what does)\b", raw):
-            intent = "definition"
-        elif re.search(r"\b(?:calculate|compute|determine|evaluate|estimate|solve|numerically|work out)\b", raw):
-            intent = "calculation"
-        else:
-            intent = "general"
-
-        q = re.sub(r"[^a-z0-9]+", " ", raw)
+        q = re.sub(r"[^a-z0-9]+", " ", q)
         q = re.sub(r"\s+", " ", q).strip()
 
-        # Remove polite framing, but do not strip intent-bearing verbs.
+        # Remove common question framing while preserving technical terms.
         q = re.sub(
-            r"^(?:please\s+)?(?:can you|could you|would you)\s+",
+            r"^(?:please\s+)?(?:can you|could you|would you)?\s*",
             "",
             q,
             flags=re.I,
         )
-        q = re.sub(r"^(?:tell me)\s+", "", q)
-        return f"{intent} {q}".strip()
+
+        q = re.sub(
+            r"^(?:tell me|explain|define|describe)\s+(?:about\s+)?",
+            "",
+            q,
+        )
+
+        q = re.sub(
+            r"^(?:what|whats)\s+(?:is|are)\s+",
+            "",
+            q,
+        )
+
+        return q.strip()
 
     @staticmethod
     def _tokens(text: str) -> set:
@@ -108,6 +105,36 @@ class AnswerCache:
             a,
             b,
         ).ratio()
+
+    # ------------------------------------------------------------------ #
+    # Answer quality guard
+    # ------------------------------------------------------------------ #
+
+    @staticmethod
+    def is_usable_answer(answer: Any) -> bool:
+        """Reject obviously corrupted extraction output before caching/serving.
+
+        This is deliberately conservative: it catches visible extraction
+        artifacts without trying to judge factual correctness.
+        """
+        if not isinstance(answer, str):
+            return False
+        text = answer.strip()
+        if len(text) < 25:
+            return False
+        if re.search(r"\|{3,}", text):
+            return False
+        if re.search(r"(?:\[\.\.\.\]){2,}", text):
+            return False
+        # Reject repeated empty equation slots that commonly result from
+        # failed PDF/HTML math extraction. A single pipe is still allowed.
+        if len(re.findall(r"\|\s*\|", text)) >= 3:
+            return False
+        return True
+
+    def _remove_entry(self, key: str) -> None:
+        self._by_key.pop(key, None)
+        self.entries = [entry for entry in self.entries if entry.get("key") != key]
 
     # ------------------------------------------------------------------ #
     # Result cleaning
@@ -330,6 +357,11 @@ class AnswerCache:
                 if not entry.get("key"):
                     continue
 
+                # Discard legacy cache entries containing known extraction
+                # corruption (e.g. repeated ||| placeholders).
+                if not self.is_usable_answer(entry.get("answer", "")):
+                    continue
+
                 # Backward compatibility:
                 # old cache files do not contain structured/visuals.
                 entry.setdefault(
@@ -431,16 +463,26 @@ class AnswerCache:
         exact = self._by_key.get(key)
 
         if exact:
-            print(
-                "[CACHE] Answer cache HIT (exact)",
-                flush=True,
-            )
-            return exact
+            if not self.is_usable_answer(exact.get("answer", "")):
+                print("[CACHE] Discarding corrupted exact cache entry", flush=True)
+                self._remove_entry(key)
+                try:
+                    self._save()
+                except Exception:
+                    pass
+            else:
+                print(
+                    "[CACHE] Answer cache HIT (exact)",
+                    flush=True,
+                )
+                return exact
 
         best = None
         best_score = 0.0
 
         for entry in reversed(self.entries):
+            if not self.is_usable_answer(entry.get("answer", "")):
+                continue
             score = self._similar(
                 key,
                 entry.get("key", ""),
@@ -485,6 +527,13 @@ class AnswerCache:
         key = self._normalize(question)
 
         if not key or not answer:
+            return
+
+        if not self.is_usable_answer(answer):
+            print(
+                f"[CACHE] Skipped low-quality/corrupted answer: {question.strip()[:100]}",
+                flush=True,
+            )
             return
 
         entry = {

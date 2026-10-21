@@ -1,10 +1,10 @@
 """LLM answer generation.
 
-Strategy (auto-detected):
-  1. OpenRouter (OPENROUTER_API_KEY)      -> cloud LLM via OpenRouter (preferred).
-  2. Ollama running locally               -> local model (free).
-  3. OpenAI (OPENAI_API_KEY)              -> OpenAI chat completions.
-  4. Extractive fallback                  -> works with zero keys.
+Strategy (automatic fallback):
+  1. OpenRouter, when configured.
+  2. Groq using GROQ_API_KEY, then GROQ_API_KEY_2.
+  3. Ollama / OpenAI, when configured and available.
+  4. Extractive fallback as a last resort.
 """
 
 import os
@@ -33,18 +33,30 @@ class LLMEngine:
             "OLLAMA_URL", "http://localhost:11434"
         )
         self.openrouter_api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
+        self.groq_api_keys = [
+            value for value in (
+                os.getenv("GROQ_API_KEY", "").strip(),
+                os.getenv("GROQ_API_KEY_2", "").strip(),
+            ) if value
+        ]
+        # Avoid sending the same key twice if the two environment variables match.
+        self.groq_api_keys = list(dict.fromkeys(self.groq_api_keys))
         self.openai_api_key = os.getenv("OPENAI_API_KEY", "").strip()
         self.mode = self._detect_mode()
 
-        # Never print API-key fragments or lengths to application logs.
+        # Never log API-key prefixes, lengths, or other credential material.
         print(
-            f"[OPENROUTER] API key configured={bool(self.openrouter_api_key)}",
+            f"[LLM] provider_mode={self.mode} "
+            f"openrouter_configured={bool(self.openrouter_api_key)} "
+            f"groq_keys_configured={len(self.groq_api_keys)}",
             flush=True,
         )
 
     def _detect_mode(self) -> str:
         if self.openrouter_api_key:
             return "openrouter"
+        if self.groq_api_keys:
+            return "groq"
         if self._ollama_alive():
             return "ollama"
         if self.openai_api_key:
@@ -78,30 +90,40 @@ class LLMEngine:
         Provider failures are allowed to fall back to the extractive
         answer path.
         """
-        if self.mode == "openrouter":
-            raw = self._generate_openrouter(
-                question,
-                db_chunks,
-                web_results,
-            )
-        elif self.mode == "ollama":
-            raw = self._generate_ollama(
-                question,
-                db_chunks,
-                web_results,
-            )
-        elif self.mode == "openai":
-            raw = self._generate_openai(
-                question,
-                db_chunks,
-                web_results,
-            )
-        else:
-            raw = self._generate_extractive(
-                question,
-                db_chunks,
-                web_results,
-            )
+        # Try configured providers in order. In particular, an OpenRouter
+        # 429 must not immediately send the request to the extractive fallback
+        # when one or both Groq keys are available.
+        raw = None
+        failures = []
+        providers = []
+        if self.openrouter_api_key:
+            providers.append(("OpenRouter", self._generate_openrouter))
+        if self.groq_api_keys:
+            providers.append(("Groq", self._generate_groq))
+        if self._ollama_alive():
+            providers.append(("Ollama", self._generate_ollama))
+        if self.openai_api_key:
+            providers.append(("OpenAI", self._generate_openai))
+
+        for provider_name, provider_fn in providers:
+            try:
+                raw = provider_fn(question, db_chunks, web_results)
+                if isinstance(raw, str) and raw.strip():
+                    print(f"[LLM] generation_success provider={provider_name}", flush=True)
+                    break
+                failures.append(f"{provider_name}: empty response")
+                raw = None
+            except Exception as exc:
+                # Error messages are useful for debugging; never print API keys.
+                message = re.sub(r"\s+", " ", str(exc)).strip()[:500]
+                failures.append(f"{provider_name}: {message}")
+                print(f"[LLM] provider_failed provider={provider_name} error={message}", flush=True)
+                raw = None
+
+        if raw is None:
+            if failures:
+                print("[LLM] all configured generation providers failed; using extractive fallback", flush=True)
+            raw = self._generate_extractive(question, db_chunks, web_results)
 
         return self._normalize_generated_output(
             raw,
@@ -368,22 +390,30 @@ class LLMEngine:
         functionality is available.
         """
 
-        openrouter_key = os.getenv("OPENROUTER_API_KEY")
+        openrouter_key = os.getenv("OPENROUTER_API_KEY", "").strip()
+        groq_keys = [
+            value for value in (
+                os.getenv("GROQ_API_KEY", "").strip(),
+                os.getenv("GROQ_API_KEY_2", "").strip(),
+            ) if value
+        ]
 
-        if not openrouter_key:
+        if openrouter_key:
             return {
-                "available": False,
+                "available": True,
                 "provider": "OpenRouter",
-                "message": (
-                    "Web search is unavailable because the "
-                    "OpenRouter API key is not configured."
-                ),
+                "message": "OpenRouter configured; Groq is available as a fallback when configured.",
             }
-
+        if groq_keys:
+            return {
+                "available": True,
+                "provider": "Groq",
+                "message": "Groq configured; generation can use Groq without an OpenRouter key.",
+            }
         return {
-            "available": True,
-            "provider": "OpenRouter",
-            "message": "OpenRouter API configured.",
+            "available": False,
+            "provider": "LLM",
+            "message": "No cloud LLM API key is configured (OpenRouter or Groq).",
         }
     
     # ------------------------------------------------------------------ #
@@ -531,6 +561,7 @@ Do not fabricate citations.
     ) -> str:
         """Call the OpenRouter chat-completions API (OpenAI-compatible)."""
         import json
+        import urllib.error
         import urllib.request
 
         model = os.getenv(
@@ -565,9 +596,132 @@ Do not fabricate citations.
                 "X-Title": "AVARIX",
             },
         )
-        with urllib.request.urlopen(req, timeout=180) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        return data["choices"][0]["message"]["content"].strip()
+        try:
+            with urllib.request.urlopen(req, timeout=180) as resp:
+                response_text = resp.read().decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as exc:
+            # OpenRouter usually returns a useful JSON explanation (e.g. an
+            # unknown model slug) in the HTTP error body. Surface that detail
+            # without ever logging request headers or credentials.
+            try:
+                error_body = exc.read().decode("utf-8", errors="replace")
+            except Exception:
+                error_body = ""
+            error_body = re.sub(r"\s+", " ", error_body).strip()[:1200]
+            raise RuntimeError(
+                f"OpenRouter HTTP {exc.code}; model={model!r}; "
+                f"provider_error={error_body or exc.reason!s}"
+            ) from exc
+
+        data = json.loads(response_text)
+        try:
+            content = data["choices"][0]["message"]["content"]
+        except (KeyError, IndexError, TypeError) as exc:
+            # Include only a short, credential-free response excerpt to make
+            # malformed/provider error responses diagnosable.
+            excerpt = re.sub(r"\s+", " ", response_text).strip()[:800]
+            raise RuntimeError(
+                f"OpenRouter response missing choices[0].message.content: {excerpt}"
+            ) from exc
+        if not isinstance(content, str) or not content.strip():
+            raise RuntimeError(
+                f"OpenRouter returned empty content for model={model!r}"
+            )
+        return content.strip()
+
+    # ------------------------------------------------------------------ #
+    # Groq (OpenAI-compatible chat completions)
+    # ------------------------------------------------------------------ #
+    
+    def _generate_groq(
+        self, question: str, db_chunks: List[Dict], web_results: List[Dict]
+    ) -> str:
+        """Generate an answer through Groq, rotating across configured keys."""
+        import json
+        import urllib.error
+        import urllib.request
+
+        model = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b").strip()
+
+        messages = [
+            {
+                "role": "system",
+                "content": (
+                    "You are AVARIX, an aerospace engineering intelligence "
+                    "assistant. Return the requested answer using the supplied "
+                    "context; do not invent sources or include unrelated passages. "
+                    "Follow the output schema requested in the user prompt."
+                ),
+            },
+            {
+                "role": "user",
+                "content": self._build_prompt(question, db_chunks, web_results),
+            },
+        ]
+
+        payload = {"model": model, "messages": messages, "temperature": 0.3}
+        last_error = None
+
+        for index, api_key in enumerate(self.groq_api_keys, start=1):
+            req = urllib.request.Request(
+                "https://api.groq.com/openai/v1/chat/completions",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {api_key}",
+                    "User-Agent": (
+                        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                        "AppleWebKit/537.36 (KHTML, like Gecko) "
+                        "Chrome/131.0.0.0 Safari/537.36"
+                    ),
+                },
+                method="POST",
+            )
+
+            try:
+                with urllib.request.urlopen(req, timeout=90) as resp:
+                    response_text = resp.read().decode("utf-8", errors="replace")
+
+                data = json.loads(response_text)
+                content = data["choices"][0]["message"]["content"]
+
+                if isinstance(content, str) and content.strip():
+                    return content.strip()
+
+                raise RuntimeError("Groq returned empty message content")
+
+            except urllib.error.HTTPError as exc:
+                try:
+                    body = exc.read().decode("utf-8", errors="replace")
+                except Exception:
+                    body = ""
+
+                body = re.sub(r"\s+", " ", body).strip()[:500]
+                last_error = RuntimeError(
+                    f"Groq HTTP {exc.code}; model={model!r}; "
+                    f"{body or exc.reason!s}"
+                )
+
+                print(
+                    f"[LLM] groq_key_attempt_failed slot={index} "
+                    f"status={exc.code}",
+                    flush=True,
+                )
+
+            except Exception as exc:
+                last_error = RuntimeError(
+                    f"Groq request failed: "
+                    f"{re.sub(r'\\s+', ' ', str(exc)).strip()[:300]}"
+                )
+                print(
+                    f"[LLM] groq_key_attempt_failed slot={index} "
+                    f"error={type(exc).__name__}",
+                    flush=True,
+                )
+
+        raise last_error or RuntimeError(
+            "Groq is configured but no key succeeded"
+        )
 
     # ------------------------------------------------------------------ #
     # Ollama

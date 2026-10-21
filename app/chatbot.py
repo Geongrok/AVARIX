@@ -253,136 +253,129 @@ class ChatBot:
     def _is_explicit_calculation_request(
         question: str,
     ) -> bool:
-        """
-        Detect whether the user explicitly asks for a calculation.
 
-        This flag is used mainly for cache/routing metadata. It is deliberately
-        separate from _is_aerocalc_request(), which decides whether the
-        calculation belongs to the aerospace calculator.
-        """
-
-        q = re.sub(
+        query = re.sub(
             r"\s+",
             " ",
             (question or "").lower(),
         ).strip()
 
-        if not q:
-            return False
+        # Direct calculation verbs.
 
-        # Strong numerical/calculation verbs.
         if re.search(
-            r"\b(?:calculate|compute|determine|evaluate|"
-            r"work\s+out|estimate|numerically)\b",
-            q,
+            r"\b(?:calculate|compute|determine|solve|derive|"
+            r"evaluate|work\s+out|find)\b",
+            query,
         ):
+
             return True
 
-        # "solve" is a genuine calculation request, but its destination
-        # is determined separately:
-        #
-        #   solve x^2 - 5x + 6 = 0 -> MathEngine
-        #   solve Mach number for V=250 m/s -> AeroCalc
-        if re.search(r"\bsolve\b", q):
-            return True
+        # Numerical input.
 
-        # "find" is treated as calculation only when the user asks for
-        # a numerical/result quantity.
-        if re.search(r"\bfind\b", q):
-            if re.search(
-                r"\b(?:value|magnitude|amount|number|rate|"
-                r"result|velocity|speed|pressure|temperature|"
-                r"density|mach|reynolds|lift|drag|thrust|"
-                r"delta[-\s]?v|mass\s+ratio)\b",
-                q,
-            ):
-                return True
-
-            # "find x" / "find the roots" / "find the derivative"
-            # are mathematical calculation requests.
-            if re.search(
-                r"\b(?:x|y|z|root|roots|derivative|integral|limit)\b",
-                q,
-            ):
-                return True
-
-        # A numerical expression by itself is still a calculation.
-        if re.search(
-            r"\b[-+]?\d+(?:\.\d+)?\s*"
-            r"(?:[+*/^]|-|÷|×)\s*"
-            r"[-+]?\d+(?:\.\d+)?\b",
-            q,
-        ):
-            return True
-
-        # Explicit mathematical equation solving.
-        if "=" in q and re.search(
-            r"\b(?:solve|find|evaluate|calculate)\b",
-            q,
-        ):
-            return True
-
-        # IMPORTANT:
-        # "derive" is intentionally NOT an automatic calculation trigger.
-        #
-        # "Derive the rocket equation" is an explanatory/derivation request
-        # and must reach the knowledge base.
-        #
-        # "Explain the rocket equation" and "What is the equation?"
-        # are also not calculations.
-
-        return False
-
-    @staticmethod
-    def _is_aerocalc_request(question: str) -> bool:
-        """Route explicit numerical aerospace requests to AeroCalc."""
-        q = re.sub(r"\s+", " ", (question or "").lower()).strip()
-        if not q:
-            return False
-
-        # Explanatory/definition/derivation wording must not trigger a
-        # calculator merely because a formula or symbol appears in the text.
-        if re.search(
-            r"\b(?:explain|describe|define|meaning|significance|"
-            r"derive|what is|what are|what does|why|how does|how do|"
-            r"how is|how are)\b",
-            q,
-        ) and not re.search(
-            r"\b(?:calculate|compute|determine|evaluate|estimate|numerically)\b",
-            q,
-        ):
-            return False
-
-        aerospace_quantity = bool(re.search(
-            r"(?:\b(?:mach|reynolds|lift|drag|thrust|delta[-\s]?v|"
-            r"rocket equation|mass ratio|orbital velocity|escape velocity|"
-            r"airspeed|air speed|dynamic pressure|stall speed|"
-            r"pressure coefficient|lift coefficient|drag coefficient|"
-            r"propellant|specific impulse|specific thrust|range|endurance)\b|"
-            r"Δ\s*v)",
-            q,
-            re.I,
-        ))
-        explicit_calc = bool(re.search(
-            r"\b(?:calculate|compute|determine|evaluate|estimate|"
-            r"numerically|work out|solve|find the value of|find)\b",
-            q,
-        ))
-
-        # Explicit aerospace calculation phrasing takes precedence over weak
-        # or overly conservative detector results from the bridge.
-        if aerospace_quantity and explicit_calc:
-            return True
-
-        # Preserve supported bridge-specific intents as a fallback.
-        try:
-            return bool(aerocalc_bridge.is_calculation_intent(q))
-        except Exception as exc:
-            print(
-                f"[AEROCALC_INTENT] detector error: {type(exc).__name__}: {exc}",
-                flush=True,
+        has_number = bool(
+            re.search(
+                r"(?<![a-z])[-+]?\d+(?:[.,]\d+)?",
+                query,
             )
+        )
+
+        if not has_number:
+
             return False
+
+        # NACA identity question.
+
+        if re.fullmatch(
+            r"what\s+is\s+(?:the\s+)?naca\s+\d{4}\??",
+            query,
+        ):
+
+            return False
+
+        calculation_concepts = (
+            "mach",
+            "naca",
+            "airfoil",
+            "shock",
+            "isentropic",
+            "fanno",
+            "rayleigh",
+            "nozzle",
+            "reynolds",
+            "density",
+            "pressure",
+            "temperature",
+            "airspeed",
+            "velocity",
+            "speed of sound",
+            "l/d",
+            "lift to drag",
+            "orbital",
+            "orbit",
+            "hohmann",
+            "delta-v",
+            "delta v",
+            "rocket equation",
+            "escape velocity",
+            "pipe flow",
+            "friction factor",
+            "pitot",
+            # Topics added/expanded in the updated AeroCalc package.
+            "couette",
+            "poiseuille",
+            "channel flow",
+            "polytropic process",
+            "ideal gas process",
+            "brayton cycle",
+            "otto cycle",
+            "diesel cycle",
+            "dual cycle",
+            "piston cycle",
+            "heat transfer",
+            "conduction",
+            "convection",
+            "heat exchanger",
+            "turbofan",
+            "turbojet",
+            "ramjet",
+            "rocket nozzle",
+            "propeller",
+            "rotor momentum",
+            "level flight",
+            "range endurance",
+            "climb performance",
+            "rate of climb",
+            "turn performance",
+            "v-n diagram",
+            "takeoff",
+            "take-off",
+            "landing distance",
+            "static stability",
+            "beam bending",
+            "column buckling",
+            "pressure vessel",
+            "stress transformation",
+            "mohr circle",
+            "torsion",
+            "laminate",
+            "classical lamination",
+            "micromechanics",
+            "fatigue",
+            "fracture",
+            "link budget",
+            "radar range",
+            "antenna gain",
+            "noise figure",
+            "noise cascade",
+            "control response",
+            "filter design",
+            "scientific calculator",
+        )
+
+        return any(
+            term in query
+            for term in calculation_concepts
+        )
 
     # ============================================================
     # GENERAL MATHEMATICAL PROBLEM SOLVING
@@ -390,59 +383,57 @@ class ChatBot:
 
     @staticmethod
     def _is_general_math_request(question: str) -> bool:
-        """Detect general symbolic mathematics without stealing aerospace questions."""
+        """Detect general mathematics without stealing AeroCalc requests.
+
+        This is deliberately conservative. Aerospace-domain calculations are
+        left for AeroCalc; obvious mathematical expressions, equations,
+        calculus requests and unit conversions can use MathEngine.
+        """
         q = re.sub(r"\s+", " ", (question or "").lower()).strip()
         if not q:
             return False
 
-        # Explanations and derivations of aerospace equations belong to the KB,
-        # even when the question includes mathematical notation.
-        aerospace_context = bool(re.search(
-            r"(?:\b(?:rocket|lift|drag|thrust|mach|reynolds|airfoil|naca|"
-            r"orbit|orbital|nozzle|boundary layer|mass ratio|propellant|"
-            r"exhaust velocity|aerodynamic|aerospace)\b|"
-            r"Δ\s*v|delta[-\s]?v|\bm\s*0\b|\bm\s*f\b)",
-            q,
-            re.I,
-        ))
-        explanatory = bool(re.search(
-            r"\b(?:explain|describe|define|meaning|significance|"
-            r"why|how is|how are|how does|how do|what does|what do)\b",
-            q,
-            re.I,
-        ))
-        if aerospace_context and explanatory:
-            return False
-
-        # A leading "what is" is usually a concept question unless it contains
-        # a clear arithmetic operation (e.g. "what is 2 + 2?").
-        if re.match(r"^(?:what is|what's)\b", q) and aerospace_context:
-            return False
-
-        # Explicit symbolic/calculus operations.
+        # Explicit mathematical operations are strong signals. Do not use
+        # the word "equation" alone as a trigger: conceptual questions such
+        # as "What is the rocket equation?" belong to KB retrieval.
         if re.search(
             r"\b(?:differentiate|derivative|integrate|integral|limit|"
             r"factorize|factorise|simplify|expand|solve|"
-            r"simultaneous equations|quadratic)\b",
+            r"find the roots|rearrange the equation)\b",
             q,
         ):
             return True
 
-        # Equations are MathEngine requests only when the question explicitly
-        # asks to solve/evaluate them, or when they are plainly algebraic.
-        if "=" in q:
-            if re.search(r"\b(?:solve|evaluate|simplify)\b", q):
-                return True
-            if not aerospace_context and re.search(r"[0-9a-z)]\s*=\s*[0-9a-z(+-]", q):
-                return True
+        # "Equation" is a math signal only when the user explicitly asks to
+        # solve/rearrange it, or supplies an actual symbolic/numeric relation.
+        if re.search(r"\b(?:equation|equations)\b", q) and (
+            re.search(r"\b(?:solve|rearrange|find roots|find the roots)\b", q)
+            or ("=" in q and re.search(r"[0-9a-z]\s*=\s*[0-9a-z]", q))
+        ):
+            return True
 
-        # Plain numeric arithmetic, not arbitrary hyphenated prose.
+        # Explicit equations or mathematical operators. Avoid treating a
+        # normal sentence containing a hyphen as a mathematical expression.
+        if "=" in q and re.search(r"[0-9a-z]\s*=\s*[0-9a-z]", q):
+            return True
+
         if re.search(
-            r"[-+]?\d+(?:\.\d+)?\s*(?:[+*/^]|-|÷|×)\s*[-+]?\d+(?:\.\d+)?",
+            r"[-+]?\d+(?:\.\d+)?\s*(?:[+*/^]|-|÷|×)\s*"
+            r"[-+]?\d+(?:\.\d+)?",
             q,
         ):
             return True
 
+        # Compact unit conversions such as 250 km/h to m/s.
+        if re.search(
+            r"[-+]?\d+(?:\.\d+)?\s*[a-zA-Z/]+\s+"
+            r"(?:to|in)\s+[a-zA-Z/]+\b",
+            q,
+            re.IGNORECASE,
+        ):
+            return True
+
+        # Explicit arithmetic wording.
         if re.search(
             r"\b(?:calculate|compute|evaluate|what is|what's)\b",
             q,
@@ -535,25 +526,7 @@ class ChatBot:
 
         t0 = time.perf_counter()
 
-        math_question = question
-        # Accept conventional function notation such as:
-        # "Differentiate f(x)=x(x^2+2)".
-        if re.search(r"\b(?:differentiate|derivative)\b", question, re.I):
-            math_question = re.sub(
-                r"\bf\s*\(\s*x\s*\)\s*=",
-                "",
-                question,
-                count=1,
-                flags=re.I,
-            ).strip()
-            math_question = re.sub(
-                r"^\s*(?:differentiate|find the derivative of|derivative of)\s*",
-                "differentiate ",
-                math_question,
-                flags=re.I,
-            )
-
-        result = self.math.solve(math_question)
+        result = self.math.solve(question)
 
         print(
             f"[MATH] result = {result}",
@@ -595,6 +568,88 @@ class ChatBot:
                 flush=True,
             )
             return []
+
+    # ============================================================
+    # DATABASE EVIDENCE CLASSIFICATION
+    # ============================================================
+
+    def _classify_db_evidence(self, question, candidates):
+        """Classify retrieved KB evidence locally; never calls an API.
+
+        The strict lexical answerability gate remains authoritative. This
+        classifier only identifies useful fallback evidence (similar problem,
+        formula, or concept) when the DB cannot independently answer.
+        """
+        try:
+            records = [
+                item.to_dict()
+                for item in self.problem_evidence.classify(
+                    question, candidates or []
+                )
+            ]
+        except Exception as exc:
+            print(
+                f"[KB_CLASSIFY] {type(exc).__name__}: {exc}",
+                flush=True,
+            )
+            return "unclassified", [], []
+
+        useful_types = {"similar_problem", "formula_source", "concept_source"}
+        useful_records = [
+            record for record in records
+            if record.get("type") in useful_types
+            and float(record.get("confidence", 0.0)) >= 0.50
+        ]
+
+        selected = []
+        seen = set()
+        for record in useful_records:
+            source = record.get("source") or {}
+            for candidate in candidates or []:
+                same_file = (
+                    source.get("file") is not None
+                    and source.get("file") == candidate.get("file")
+                )
+                same_page = (
+                    source.get("page") is None
+                    or candidate.get("page") is None
+                    or str(source.get("page")) == str(candidate.get("page"))
+                )
+                same_chunk = (
+                    source.get("chunk_id") is not None
+                    and source.get("chunk_id") == candidate.get("chunk_id")
+                )
+                if same_chunk or (same_file and same_page):
+                    key = (
+                        candidate.get("file"),
+                        candidate.get("page"),
+                        candidate.get("text", "")[:160],
+                    )
+                    if key not in seen:
+                        selected.append(candidate)
+                        seen.add(key)
+                    break
+
+        if useful_records:
+            kinds = {record.get("type") for record in useful_records}
+            if "similar_problem" in kinds:
+                status = "similar_problem"
+            elif "formula_source" in kinds:
+                status = "formula_source"
+            else:
+                status = "concept_source"
+        elif candidates:
+            status = "partial_or_unverified"
+        else:
+            status = "no_useful_evidence"
+
+        print(
+            f"[KB_CLASSIFY] status={status} candidates={len(candidates or [])} "
+            f"useful={len(selected)} types="
+            f"{sorted({r.get('type') for r in useful_records})}",
+            flush=True,
+        )
+        return status, useful_records, selected
 
     # ============================================================
     # RELATED VISUALS
@@ -1166,8 +1221,6 @@ class ChatBot:
             r"\b(?:show|give|list) (?:me )?(?:the )?(?:web )?(?:sources|results)\b",
             r"\bsource(?:s)? for (?:this|that|it|the above)\b",
             r"\bexplain (?:this|that|it)\b",
-            r"\bwhat does (?:the )?(?:equation|formula|expression) mean\b",
-            r"\b(?:explain|describe) (?:the )?(?:equation|formula|expression)\b",
             r"\b(?:elaborate|expand) on (?:this|that|it)\b",
             r"\b(?:why|how|when|where|which|what) (?:does|did|is|was|are|were)\s+(?:this|that|it)\b",
         )
@@ -1199,7 +1252,7 @@ class ChatBot:
         q = re.sub(r"\s+", " ", q)
         q = re.sub(
             r"^(?:what|why|how|when|where|which|who|can|could|is|are|"
-            r"explain|define|derive|calculate|compute|determine)\b",
+            r"explain|define|calculate|compute|determine)\b",
             "",
             q,
             flags=re.I,
@@ -1267,42 +1320,12 @@ class ChatBot:
             return question, None
 
         previous = history[-1]
-        # Prefer the actual resolved query over a short display/topic label.
-        # Topic labels can be generic (for example, "equation") or stale if
-        # the preceding turn was a calculation. Keep the full previous query
-        # available, then derive a compact topic for contextual follow-ups.
-        previous_topic = (
-            previous.get("resolved_query")
-            or previous.get("question")
-            or previous.get("topic")
-            or ""
-        )
+        previous_topic = previous.get("topic") or previous.get("resolved_query") or previous.get("question", "")
         q = re.sub(r"\s+", " ", question).strip()
 
         # Deterministic handling for source/provenance requests.
         if re.search(r"\b(?:sources|source|results)\b", q, re.I):
             return q, previous_topic
-
-        # Resolve elliptical equation/formula questions against the previous
-        # turn. These questions often omit the topic entirely, so neither the
-        # KB nor a calculator can route them correctly without this step.
-        if re.search(
-            r"\bwhat does (?:the )?(?:equation|formula|expression) mean\b|"
-            r"\b(?:explain|describe) (?:the )?(?:equation|formula|expression)\b",
-            q,
-            re.I,
-        ):
-            topic_text = re.sub(
-                r"^(?:please\s+)?(?:derive|explain|describe|define|calculate|compute|determine|evaluate|what is|what are|what does)\s+",
-                "",
-                str(previous_topic),
-                flags=re.I,
-            ).strip(" ?.:-")
-            # Strip common article/possessive framing without altering the
-            # technical topic itself (e.g. "the Tsiolkovsky rocket equation").
-            topic_text = re.sub(r"^(?:the|a|an)\s+", "", topic_text, flags=re.I)
-            if topic_text:
-                return f"Explain the physical meaning of {topic_text}.", topic_text
 
         # Fast deterministic reference replacement for common pronouns.
         resolved = q
@@ -1492,17 +1515,8 @@ class ChatBot:
         resolved_question, topic = self._resolve_context(question, history)
         self._perf("context_resolution", time.perf_counter() - t0)
 
-        is_calculation = self._is_explicit_calculation_request(
-            resolved_question
-        )
-
-        is_aerocalc_request = self._is_aerocalc_request(
-            resolved_question
-        )
-
-        time_dependent = self._is_time_dependent(
-            resolved_question
-        )
+        is_calculation = self._is_explicit_calculation_request(resolved_question)
+        time_dependent = self._is_time_dependent(resolved_question)
 
         # ---------------------------------------------------------------
         # 1. KNOWLEDGE-BASE INDEX
@@ -1513,24 +1527,12 @@ class ChatBot:
         retrieval_question = LLMEngine.normalize_query(resolved_question)
 
         # ================================================================
-        # GENERAL MATH — only genuine symbolic/arithmetic requests.
-        # Explicit aerospace calculations are excluded and routed to AeroCalc;
-        # aerospace explanations continue to the knowledge base.
+        # GENERAL MATH — BEFORE KNOWLEDGE-BASE RETRIEVAL
         # ================================================================
         is_general_math = self._is_general_math_request(resolved_question)
 
-        print(
-            "[ROUTING] "
-            f"original={question!r} resolved={resolved_question!r} "
-            f"math={is_general_math} aerocalc={is_aerocalc_request} "
-            f"calculation={is_calculation}",
-            flush=True,
-        )
-
-        if is_general_math and not is_aerocalc_request:
-            math_result = self._run_math_engine(
-                resolved_question
-            )
+        if is_general_math:
+            math_result = self._run_math_engine(resolved_question)
 
             if math_result is not None:
                 answer = self._format_math_answer(math_result)
@@ -1607,10 +1609,21 @@ class ChatBot:
             reverse=True,
         )
 
+        # Classify topical retrieval separately from answerability. This is
+        # deterministic/local and does not spend API tokens. The classifier
+        # never overrides the strict answerability gate below.
+        db_evidence_status, db_evidence_records, classified_db_context = (
+            self._classify_db_evidence(
+                resolved_question,
+                relevant[:8],
+            )
+        )
+        db_context_for_web = []
+
         # DB HIT = DB ANSWER ONLY, but only after deterministic answerability
         # validation. A topical hit is not automatically an answer.
         # No sufficiency API call and no OpenRouter generation are used here.
-        if relevant and not is_aerocalc_request:
+        if relevant:
             t0 = time.perf_counter()
 
             answerable_db = [
@@ -1666,10 +1679,12 @@ class ChatBot:
                     ):
                         enriched_db = expanded_db
                     else:
-                        # The DB has topical/partial evidence but still does
-                        # not contain a sufficiently informative answer. Fall
-                        # through to the existing answer-cache -> AeroCalc ->
-                        # web route rather than returning a weak DB answer.
+                        # Preserve only passages that passed the strict
+                        # lexical gate so web synthesis can combine them with
+                        # external sources rather than discarding useful local
+                        # evidence. This does not make partial evidence a final
+                        # DB-only answer.
+                        db_context_for_web = answerable_db[:2]
                         answer_text = ""
                         enriched_db = []
 
@@ -1717,6 +1732,12 @@ class ChatBot:
                         if not k.startswith("_")
                     }
 
+        # If no direct answer passed the strict gate, allow high-confidence
+        # formula/similar-problem/concept evidence to support later web
+        # synthesis. It never becomes a DB-only answer.
+        if not db_context_for_web and classified_db_context:
+            db_context_for_web = classified_db_context[:2]
+
         # ================================================================
         # 3. PERSISTENT WEB ANSWER CACHE
         # ================================================================
@@ -1725,7 +1746,7 @@ class ChatBot:
         # Never serve a general web-answer cache entry for an engineering
         # calculation. Calculator inputs can change while the question remains
         # similar, so cached prose can silently return stale numeric results.
-        if not time_dependent and not is_general_math and not is_aerocalc_request:
+        if not time_dependent and not is_general_math and not is_calculation:
             cached = self.answer_cache.get(resolved_question)
 
             if cached:
@@ -1798,13 +1819,9 @@ class ChatBot:
         # ================================================================
         calc = None
 
-        if is_aerocalc_request:
+        if is_calculation:
             t0 = time.perf_counter()
-
-            calc = self.aerocalc.compute(
-                resolved_question
-            )
-
+            calc = self.aerocalc.compute(resolved_question)
             self._perf(
                 "aerocalc",
                 time.perf_counter() - t0,
@@ -1920,7 +1937,7 @@ class ChatBot:
         try:
             generated = self.llm.generate(
                 resolved_question,
-                [],
+                db_context_for_web,
                 usable_web,
             )
 
@@ -1946,6 +1963,14 @@ class ChatBot:
                 )
                 or ""
             ).strip()
+            if not answer_text and db_context_for_web:
+                answer_text = (
+                    self.llm._db_extractive_answer(
+                        resolved_question,
+                        db_context_for_web,
+                    )
+                    or ""
+                ).strip()
 
             structured = None
             visuals = []
@@ -1963,7 +1988,15 @@ class ChatBot:
                 )
                 or ""
             ).strip()
-            
+        if not answer_text and db_context_for_web:
+            answer_text = (
+                self.llm._db_extractive_answer(
+                    resolved_question,
+                    db_context_for_web,
+                )
+                or ""
+            ).strip()
+
         if not visuals:
 
             visuals = self._search_visuals(

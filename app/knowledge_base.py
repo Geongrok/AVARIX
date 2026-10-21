@@ -147,6 +147,7 @@ IMAGE_EXTS = {
 
 CHUNK_SIZE = 900
 CHUNK_OVERLAP = 120
+INDEX_CACHE_VERSION = 4
 
 DOCUMENT_ID_PATTERN = re.compile(
     r"^(CONF-\d{3,}|DOC-\d{3,})(?:[_\-\s]|$)",
@@ -313,6 +314,18 @@ class KnowledgeBase:
         # --------------------------------------------------------
 
         cached = self._load_cache()
+
+        # Chunking/extraction changes must be reflected in the compiled index
+        # even when the source PDFs themselves have not changed. Older cache
+        # versions are rebuilt once rather than silently reusing stale chunks.
+        if cached and cached.get("version") != INDEX_CACHE_VERSION:
+            print(
+                f"[KB] Compiled cache version {cached.get('version')!r} is stale; "
+                f"expected {INDEX_CACHE_VERSION}. Rebuilding index.",
+                flush=True,
+            )
+            self.rebuild()
+            return
 
         if cached:
 
@@ -1398,7 +1411,7 @@ class KnowledgeBase:
 
                 pickle.dump(
                     {
-                        "version": 3,
+                        "version": INDEX_CACHE_VERSION,
 
                         "chunks":
                             self.chunks,

@@ -143,13 +143,7 @@ ALIASES: Dict[str, str] = {
     "kepler": "kepler-propagation",
     "kepler equation": "kepler-propagation",
     "true anomaly": "kepler-propagation",
-    "required mass ratio": "rocket-equation",
-    "propellant mass ratio": "rocket-equation",
-    "initial-to-final mass ratio": "rocket-equation",
-    "mass ratio": "rocket-equation",
     "rocket equation": "rocket-equation",
-    "rocket delta-v": "rocket-equation",
-    "rocket delta v": "rocket-equation",
     "rocket": "rocket-equation",
     "tsiolkovsky": "rocket-equation",
     "staging": "rocket-equation",
@@ -269,9 +263,12 @@ _BODY_HINTS = ["earth", "moon", "mars", "venus", "jupiter", "sun"]
 # Number/unit extraction
 # ---------------------------------------------------------------------------
 
+# Accept comma-grouped thousands (e.g. 35,786) and dot decimals (e.g. 35.786).
+# Treating every comma as a decimal separator corrupts common aerospace values:
+# 35,786 km was previously parsed as 35.786 km.
 _NUMBER_RE = re.compile(
-    r"(-?\d+(?:[.,]\d+)?)\s*"
-    r"((?:kg/m3|kg/m\u00b3|m3/s|m\u00b3/s|km/h|kmph|ft/s|m/s|kpa|hpa|mbar|psi|"
+    r"(-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*"
+    r"((?:kg/m3|kg/m\u00b3|m3/s|m\u00b3/s|km/s|km/h|kmph|ft/s|m/s|kpa|hpa|mbar|psi|"
     r"atm|knots|knot|\u00b0\s?c|deg\s?c|\u00b0\s?f|deg\s?f|kelvin|"
     r"kilometers|kilometres|meters|metres|km|feet|ft|cm|mm|"
     r"m\u00b2|m2|km\u00b2|km2|cm\u00b2|"
@@ -288,7 +285,7 @@ _NUMBER_RE = re.compile(
 _UNIT_TO_SI = {
     "kpa": 1e3, "hpa": 1e2, "mbar": 1e2, "bar": 1e5, "psi": 6894.757,
     "atm": 101325.0,
-    "km": 1e3, "kilometers": 1e3, "kilometres": 1e3,
+    "km": 1e3, "km/s": 1e3, "kilometers": 1e3, "kilometres": 1e3,
     "kmph": 1.0 / 3.6, "km/h": 1.0 / 3.6,
     "m": 1.0, "meters": 1.0, "metres": 1.0,
     "ft": 0.3048, "feet": 0.3048, "cm": 0.01, "mm": 1e-3,
@@ -320,7 +317,7 @@ class _NumToken:
 def _tokenize_numbers(question: str) -> List[_NumToken]:
     tokens = []
     for match in _NUMBER_RE.finditer(question):
-        num_str = match.group(1).replace(",", ".")
+        num_str = match.group(1).replace(",", "")
         try:
             value = float(num_str)
         except ValueError:
@@ -585,28 +582,23 @@ def find_calculator(question: str) -> Optional[dict]:
     if not q:
         return None
 
-    # Normalize the common Unicode notation used in chat (Δv / Δ v) so it
-    # participates in the same alias matching as "delta-v".
-    q = re.sub(r"δ\s*v", "delta-v", q, flags=re.I)
-    q = re.sub(r"Δ\s*v", "delta-v", q, flags=re.I)
-
-    # A delta-v request can mean either an orbital maneuver or the Tsiolkovsky
-    # rocket equation. When the prompt mentions the rocket equation's own
-    # mass/exhaust-velocity terms, choose that calculator before the generic
-    # "delta-v" alias can select orbit transfer.
-    rocket_equation_context = (
-        "rocket equation", "tsiolkovsky", "exhaust velocity",
-        "mass ratio", "propellant mass", "wet mass", "dry mass",
-        "initial mass", "final mass", "m0/mf", "m_0/m_f",
-        "initial-to-final mass", "initial to final mass",
-        "mass of propellant", "mass of the propellant",
+    # Resolve domain-specific rocket intent before generic delta-v aliases.
+    # Without this precedence, a query such as "rocket delta-v for a 2 stage
+    # vehicle" matches the generic "delta-v" alias first and incorrectly
+    # selects orbit-transfer.  Explicit rocket/staging language should win;
+    # Hohmann/orbit-transfer questions without rocket-vehicle intent still use
+    # the orbit-transfer calculator.
+    rocket_terms = (
+        "rocket", "rocket equation", "tsiolkovsky", "staging",
+        "stage vehicle", "stage rocket", "multistage", "multi-stage",
+        "multi stage",
     )
-    if any(phrase in q for phrase in rocket_equation_context):
+    if any(term in q for term in rocket_terms):
         rocket_spec = _ac_core.get("rocket-equation")
         if rocket_spec is not None:
             return rocket_spec
 
-    # Longest alias first so "rocket equation delta v" wins over "delta v".
+    # Longest alias first so specific concepts beat generic aliases.
     for phrase, calc_id in sorted(ALIASES.items(), key=lambda kv: len(kv[0]), reverse=True):
         if phrase in q:
             spec = _ac_core.get(calc_id)
@@ -760,6 +752,96 @@ def _required_labels(spec: dict) -> List[str]:
     ]
 
 
+def _is_standalone_mass_ratio_request(question: str) -> bool:
+    """Identify simple ideal rocket mass-ratio requests, not staging design."""
+    q = question.lower()
+    has_ratio = "mass ratio" in q or "mass-ratio" in q
+    has_rocket_context = any(term in q for term in ("rocket", "rocket equation", "tsiolkovsky"))
+    asks_staging = any(term in q for term in (
+        "stage", "staging", "propellant mass", "structural mass", "payload mass",
+    ))
+    return has_ratio and has_rocket_context and not asks_staging
+
+
+def _compute_standalone_mass_ratio(question: str) -> dict:
+    """Compute ideal m0/mf = exp(delta_v / exhaust_velocity) without staging inputs."""
+    import math
+
+    tokens = _tokenize_numbers(question)
+    # Expected order in a natural-language request: delta-v first, exhaust velocity second.
+    # Units are both velocity units; the bridge's recognized m/s and km/s values
+    # are normalized to m/s below.
+    values = []
+    for token in tokens:
+        unit = (token.unit or "").lower().replace(" ", "")
+        value = float(token.value)
+        if unit in ("km/s", "kmps"):
+            value *= 1000.0
+        elif unit in ("km/h", "kmph"):
+            value /= 3.6
+        elif unit in ("ft/s",):
+            value *= 0.3048
+        values.append((value, unit))
+
+    dv = values[0][0] if len(values) >= 1 else None
+    ve = values[1][0] if len(values) >= 2 else None
+    calc_spec = {
+        "id": "rocket-mass-ratio",
+        "name": "Ideal rocket mass ratio",
+        "category": "Propulsion",
+        "summary": "Ideal Tsiolkovsky mass ratio for a specified delta-v and effective exhaust velocity.",
+        "tags": ["rocket equation", "Tsiolkovsky", "mass ratio", "delta-v"],
+        "inputs": [
+            {"key": "delta_v", "label": "Required Δv", "type": "number", "default": None, "unit": "m/s", "minimum": 0.0},
+            {"key": "exhaust_velocity", "label": "Effective exhaust velocity", "type": "number", "default": None, "unit": "m/s", "minimum": 0.0},
+        ],
+    }
+    payload = {"delta_v": dv, "exhaust_velocity": ve}
+    if dv is None or ve is None or dv <= 0 or ve <= 0:
+        missing = []
+        if dv is None or dv <= 0:
+            missing.append("required Δv (m/s)")
+        if ve is None or ve <= 0:
+            missing.append("effective exhaust velocity (m/s)")
+        return {
+            "calculator": calc_spec, "matched": True,
+            "match_name": calc_spec["name"], "payload": payload,
+            "groups": [], "plots": [], "tables": [], "notes": [], "steps": [],
+            "summary": "", "error": "", "suggestions": [
+                "Provide " + " and ".join(missing) + ".",
+                "Example: Calculate the ideal rocket mass ratio for Δv = 3000 m/s and effective exhaust velocity = 3000 m/s.",
+            ],
+        }
+
+    ratio = math.exp(dv / ve)
+    if not math.isfinite(ratio):
+        return {
+            "calculator": calc_spec, "matched": True,
+            "match_name": calc_spec["name"], "payload": payload,
+            "groups": [], "plots": [], "tables": [], "notes": [], "steps": [],
+            "summary": "", "error": "The requested Δv/exhaust-velocity ratio is too large for a finite mass-ratio result.",
+            "suggestions": [],
+        }
+    groups = [{"title": "Ideal rocket equation", "subtitle": "Assuming constant effective exhaust velocity and idealized motion.", "rows": [
+        {"label": "Required Δv", "symbol": "Δv", "value": dv, "display": f"{dv:.6g}", "unit": "m/s", "note": "", "highlight": False},
+        {"label": "Effective exhaust velocity", "symbol": "vₑ", "value": ve, "display": f"{ve:.6g}", "unit": "m/s", "note": "", "highlight": False},
+        {"label": "Ideal mass ratio", "symbol": "m₀/mf", "value": ratio, "display": f"{ratio:.6g}", "unit": "", "note": "Initial mass divided by final mass.", "highlight": True},
+    ]}]
+    return {
+        "calculator": calc_spec, "matched": True,
+        "match_name": calc_spec["name"], "payload": payload,
+        "groups": groups, "plots": [], "tables": [], "notes": [
+            "Uses m₀/mf = exp(Δv / vₑ). This is the ideal mass ratio, not a multistage vehicle mass budget."
+        ], "steps": [
+            "Tsiolkovsky equation: Δv = vₑ ln(m₀/mf)",
+            "Rearrange: m₀/mf = exp(Δv/vₑ)",
+            f"m₀/mf = exp({dv:g}/{ve:g}) = {ratio:.6g}",
+        ],
+        "summary": f"Ideal mass ratio m₀/mf: {ratio:.6g} for Δv={dv:g} m/s and exhaust velocity={ve:g} m/s.",
+        "error": "", "suggestions": [],
+    }
+
+
 def compute(question: str, calc_id: Optional[str] = None) -> Optional[dict]:
     """Try to run a calculation for the question.
 
@@ -773,6 +855,12 @@ def compute(question: str, calc_id: Optional[str] = None) -> Optional[dict]:
             flush=True,
         )
         return None
+
+    # Route standalone ideal mass-ratio questions separately from the multistage
+    # vehicle calculator. Keep explicit staging/mass-budget questions on the original path.
+    if _is_standalone_mass_ratio_request(question):
+        print(f"[AEROCALC] matched id='rocket-mass-ratio' query={question!r}", flush=True)
+        return _compute_standalone_mass_ratio(question)
 
     # The AVARIX chatbot already gates this call using its calculation
     # detector. Do not apply a second, independently maintained intent gate
@@ -809,6 +897,47 @@ def compute(question: str, calc_id: Optional[str] = None) -> Optional[dict]:
             payload[f["key"]] = f.get("default")
 
     extracted_numeric = _assign_numbers(spec, payload, tokens)
+
+    # The staging calculator has example defaults for its interactive form.
+    # Do not silently treat those defaults as user-provided vehicle data in a
+    # natural-language request: a single value such as "2 stage" is not enough
+    # to calculate a meaningful rocket mass budget or delta-v.
+    if spec.get("id") == "rocket-equation":
+        stages_was_supplied = "stages" in extracted_numeric
+        stages_value = payload.get("stages", 2)
+        try:
+            stage_count = max(1, min(4, int(stages_value)))
+        except (TypeError, ValueError):
+            stage_count = 2
+        required_keys = ["stages", "payload", "isp1", "mp1", "ms1"]
+        for stage in range(2, stage_count + 1):
+            required_keys.extend([f"isp{stage}", f"mp{stage}", f"ms{stage}"])
+        missing_keys = [key for key in required_keys if key not in extracted_numeric]
+        if missing_keys:
+            field_labels = {f["key"]: f["label"] for f in spec["inputs"]}
+            missing_labels = [field_labels.get(key, key) for key in missing_keys]
+            example = (
+                "Example: Calculate rocket delta-v for a 2-stage vehicle with "
+                "payload mass, each stage's specific impulse, propellant mass, "
+                "and structural mass supplied."
+            )
+            print(
+                f"[AEROCALC] missing_staging_inputs id='rocket-equation' "
+                f"missing={missing_keys!r}",
+                flush=True,
+            )
+            return {
+                "calculator": _public_spec(spec),
+                "matched": True,
+                "match_name": spec["name"],
+                "payload": payload,
+                "groups": [], "plots": [], "tables": [], "notes": [], "steps": [],
+                "summary": "", "error": "",
+                "suggestions": [
+                    "To calculate a staging result, provide: " + ", ".join(missing_labels) + ".",
+                    example,
+                ],
+            }
 
     # Fill defaults for all remaining fields (AeroCalc coerce needs them).
     for f in spec["inputs"]:
