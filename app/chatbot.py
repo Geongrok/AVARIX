@@ -18,7 +18,7 @@ Routing contract:
 - If DB misses and the request is a calculation, use AeroCalc.
 - Otherwise use a reusable web-answer cache, then fresh web search.
 - Fresh web answers may use the LLM for answer synthesis.
-- Exactly one previous completed turn is retained per session for follow-ups.
+- The five most recent completed turns are retained per session for follow-ups.
 - No global conversation history is used.
 - DB answerability and enrichment are deterministic/local to keep the DB path
   fast and prevent an LLM from overruling curated evidence.
