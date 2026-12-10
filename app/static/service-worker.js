@@ -9,7 +9,7 @@
    - Only static frontend assets are cached.
    ============================================================ */
 
-const CACHE_NAME = "avarix-static-v2";
+const CACHE_NAME = "avarix-static-v3";
 
 const STATIC_ASSETS = [
     "/static/style.css",

@@ -424,6 +424,35 @@ def _viscous_profile(inp):
     return r
 
 
+
+# ---------------------------------------------------------------------------
+# Dynamic pressure
+# ---------------------------------------------------------------------------
+
+
+def _dynamic_pressure(inp):
+    """Compute incompressible-flow dynamic pressure from density and speed."""
+    rho = inp["rho"]
+    V = inp["V"]
+    if rho <= 0:
+        raise CalculationError("Air density must be greater than zero.")
+    if V < 0:
+        raise CalculationError("Velocity cannot be negative.")
+
+    q = 0.5 * rho * V ** 2
+    r = Result()
+    r.group("Dynamic pressure", "Incompressible-flow relation")
+    r.headline("Dynamic pressure", q, "Pa", symbol="q = ½ρV²")
+    r.out("Dynamic pressure", q / 1000.0, "kPa")
+    r.out("Air density", rho, "kg/m³", symbol="ρ")
+    r.out("Velocity", V, "m/s", symbol="V")
+    r.note(
+        f"Substitution: q = ½ × {rho:g} × ({V:g})² = {q:g} Pa. "
+        "This is the incompressible dynamic-pressure relation."
+    )
+    return r
+
+
 # ---------------------------------------------------------------------------
 # Registry
 # ---------------------------------------------------------------------------
@@ -552,5 +581,18 @@ CALCULATORS = [
                 help="Negative drives flow in the positive x direction."),
         ],
         "compute": _viscous_profile,
+    },
+    {
+        "id": "dynamic-pressure",
+        "name": "Dynamic pressure",
+        "category": CATEGORY,
+        "summary": "Dynamic pressure from fluid density and flow velocity using q = ½ρV².",
+        "description": "Computes incompressible-flow dynamic pressure directly from density and velocity.",
+        "tags": ["dynamic pressure", "velocity pressure", "air density", "q = 1/2 rho V squared"],
+        "inputs": [
+            num("rho", "Air density", 1.225, "kg/m³", minimum=1e-9, section="Flow"),
+            num("V", "Velocity", 70.0, "m/s", minimum=0.0, section="Flow"),
+        ],
+        "compute": _dynamic_pressure,
     },
 ]

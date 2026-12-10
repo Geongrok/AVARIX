@@ -18,8 +18,8 @@ Routing contract:
 - If DB misses and the request is a calculation, use AeroCalc.
 - Otherwise use a reusable web-answer cache, then fresh web search.
 - Fresh web answers may use the LLM for answer synthesis.
-- The five most recent completed turns are retained per session for follow-ups.
-- No global conversation history is used.
+- Up to 100 completed turns are retained in the active in-memory session.
+- No global or persistent conversation history is used.
 - DB answerability and enrichment are deterministic/local to keep the DB path
   fast and prevent an LLM from overruling curated evidence.
 """
@@ -78,7 +78,7 @@ DB_CONTEXT_MAX_CHUNKS = 8
 # A sufficiently answerable DB hit is terminal: no web search and no OpenRouter
 # generation. Thin/partial DB hits are expanded locally from nearby same-document
 # chunks; if still insufficient, routing continues to cache/AeroCalc/web.
-# Conversation memory is exactly one previous completed turn per session.
+# Conversation memory is session-scoped, bounded, and never persisted.
 
 
 class ChatBot:
@@ -121,8 +121,11 @@ class ChatBot:
             os.path.join(self.kb.cache_dir, "web_answers.json")
         )
 
-        # One previous turn per session. Never use a global conversation history.
+        # Active-session conversation memory only; never written to disk.
         self._memory = {}
+        self._memory_last_seen = {}
+        # Incomplete engineering calculations are retained separately from completed-turn memory.
+        self._pending_calculations = {}
 
         self.aerocalc = aerocalc_bridge
         self.math = MathEngine()
@@ -1172,7 +1175,10 @@ class ChatBot:
     # LOCAL INTENT + STRUCTURED CONVERSATIONAL MEMORY
     # ============================================================
 
-    MAX_MEMORY_TURNS = 5
+    MAX_MEMORY_TURNS = 100
+    MAX_CONTEXT_TURNS = 30
+    MEMORY_TTL_SECONDS = 2 * 60 * 60
+    MAX_ACTIVE_SESSIONS = 500
 
     @staticmethod
     def _is_time_dependent(question: str) -> bool:
@@ -1260,10 +1266,12 @@ class ChatBot:
         return q[:180]
 
     def _save_memory(self, session_id: str, result: Dict) -> None:
-        """Keep a rolling window of at most five completed turns."""
+        """Keep completed exchanges in RAM for this active session only."""
         sid = str(session_id or "default").strip() or "default"
-
+        now = time.monotonic()
+        self._prune_memory(now)
         history = self._memory.setdefault(sid, [])
+        self._memory_last_seen[sid] = now
         history.append({
             "question": result.get("_question", ""),
             "resolved_query": result.get("_resolved_query", result.get("_question", "")),
@@ -1280,21 +1288,45 @@ class ChatBot:
         if len(history) > self.MAX_MEMORY_TURNS:
             del history[:-self.MAX_MEMORY_TURNS]
 
+    def _prune_memory(self, now=None):
+        """Expire abandoned sessions and cap RAM use; this never touches persistent data."""
+        now = time.monotonic() if now is None else now
+        expired = [sid for sid, seen in self._memory_last_seen.items()
+                   if now - seen > self.MEMORY_TTL_SECONDS]
+        for sid in expired:
+            self._memory.pop(sid, None)
+            self._memory_last_seen.pop(sid, None)
+            self._pending_calculations.pop(sid, None)
+        if len(self._memory) > self.MAX_ACTIVE_SESSIONS:
+            oldest = sorted(self._memory_last_seen, key=self._memory_last_seen.get)
+            for sid in oldest[:len(self._memory) - self.MAX_ACTIVE_SESSIONS]:
+                self._memory.pop(sid, None)
+                self._memory_last_seen.pop(sid, None)
+                self._pending_calculations.pop(sid, None)
+
     def _get_memory(self, session_id: str):
         sid = str(session_id or "default").strip() or "default"
+        now = time.monotonic()
+        self._prune_memory(now)
+        if sid in self._memory:
+            self._memory_last_seen[sid] = now
         return self._memory.get(sid, [])
 
     @staticmethod
     def _compact_memory(history):
         """Return only the context needed for query resolution."""
         compact = []
-        for i, turn in enumerate(history[-ChatBot.MAX_MEMORY_TURNS:], 1):
+        for i, turn in enumerate(history[-ChatBot.MAX_CONTEXT_TURNS:], 1):
             compact.append({
                 "turn": i,
                 "question": turn.get("question", ""),
                 "resolved_query": turn.get("resolved_query", ""),
+                # Include AVARIX's own response: follow-ups often refer to
+                # information or questions introduced by the assistant.
+                "assistant_answer": str(turn.get("answer", ""))[:1800],
                 "topic": turn.get("topic", ""),
                 "source": turn.get("source"),
+                "pending_question": turn.get("pending_question", ""),
             })
         return compact
 
@@ -1320,6 +1352,7 @@ class ChatBot:
             return question, None
 
         previous = history[-1]
+        previous_answer = previous.get("answer", "")
         previous_topic = previous.get("topic") or previous.get("resolved_query") or previous.get("question", "")
         q = re.sub(r"\s+", " ", question).strip()
 
@@ -1340,14 +1373,26 @@ class ChatBot:
         # For genuinely ambiguous follow-ups, ask the existing local/remote
         # LLM to rewrite the question. It returns ONLY the rewritten query.
         # If that fails, the deterministic replacement above is retained.
+        # Short replies may answer something AVARIX asked in its previous
+        # response, so resolve them against both sides of the last exchange.
         needs_resolution = bool(
             re.search(
                 r"\b(?:these|those|they|them|one|ones|former|latter|above|"
-                r"previous|same)\b",
+                r"previous|same|that|this|it|instead|also|why|how)\b",
                 q,
                 re.I,
             )
+            or len(q.split()) <= 5
         )
+
+        if len(q.split()) <= 5 and previous_answer and re.search(
+            r"\b(?:please provide|provide|what is|what's|enter|specify|need|needed)\b"
+            r".{0,160}\b(?:value|input|number|speed|altitude|pressure|temperature|"
+            r"airspeed|parameter|unit|quantity)\b",
+            previous_answer,
+            re.I | re.S,
+        ):
+            resolved = f"{previous_topic} {q}".strip()
 
         if needs_resolution:
             try:
@@ -1499,9 +1544,47 @@ class ChatBot:
             }
 
         # ---------------------------------------------------------------
-        # 0. ONE-SESSION CONTEXT
+        # 0. ONE-SESSION CONTEXT + PENDING CALCULATION INPUTS
         # ---------------------------------------------------------------
-        history = self._get_memory(session_id)
+        sid = str(session_id or "default").strip() or "default"
+        history = self._get_memory(sid)
+        pending = self._pending_calculations.get(sid)
+        pending_value = re.fullmatch(
+            r"\s*(\d+(?:\.\d+)?)\s*(m/s|km/s|km/h|kmph|knots?|kt|ft/s)?\s*",
+            question,
+            re.I,
+        )
+
+        # A terse numeric reply belongs to the outstanding calculator prompt,
+        # not to a new standalone web-search question.
+        pending_reply = bool(
+            pending
+            and pending_value
+            and pending.get("kind") in {"mach_tas", "reynolds_velocity"}
+        )
+        if pending_reply:
+            value, unit = pending_value.groups()
+            unit = unit or pending.get("default_unit", "m/s")
+            if pending.get("kind") == "reynolds_velocity":
+                resolved_question = (
+                    f"{pending['original_question']} velocity {value} {unit}"
+                )
+            else:
+                resolved_question = (
+                    f"{pending['original_question']} "
+                    f"true airspeed {value} {unit}"
+                )
+            topic = pending.get("topic")
+            is_pending_completion = True
+            print(
+                f"[MEMORY] pending calculation resumed "
+                f"kind={pending.get('kind')} value={value} {unit}",
+                flush=True,
+            )
+        else:
+            resolved_question = None
+            topic = None
+            is_pending_completion = False
 
         # Provenance/previous-answer requests can be answered immediately.
         if history and self._is_followup_request(question):
@@ -1510,9 +1593,12 @@ class ChatBot:
                 self._perf("followup_memory", time.perf_counter() - request_started)
                 return followup
 
-        # Resolve contextual references before any retrieval.
+        # Resolve contextual references before any retrieval. A pending
+        # calculation completion has already been resolved above and must
+        # retain its original calculator intent.
         t0 = time.perf_counter()
-        resolved_question, topic = self._resolve_context(question, history)
+        if not is_pending_completion:
+            resolved_question, topic = self._resolve_context(question, history)
         self._perf("context_resolution", time.perf_counter() - t0)
 
         is_calculation = self._is_explicit_calculation_request(resolved_question)
@@ -1531,7 +1617,16 @@ class ChatBot:
         # ================================================================
         is_general_math = self._is_general_math_request(resolved_question)
 
-        if is_general_math:
+        # Engineering calculator matches take priority over generic symbolic
+        # math parsing. This prevents expressions such as scientific notation
+        # or "Re = ..." from being captured by MathEngine.
+        aerocalc_match = (
+            aerocalc_bridge.find_calculator(resolved_question)
+            if is_calculation else None
+        )
+        is_aerocalc_request = bool(aerocalc_match)
+
+        if is_general_math and not is_aerocalc_request:
             math_result = self._run_math_engine(resolved_question)
 
             if math_result is not None:
@@ -1855,6 +1950,45 @@ class ChatBot:
                             f"- {item}" for item in calc.get("suggestions", [])
                         )
                     )
+
+                # Preserve the missing-TAS state for Mach-at-altitude. Never
+                # infer TAS from AeroCalc's default input values.
+                is_mach_tas_prompt = (
+                    calc.get("matched")
+                    and calc.get("calculator", {}).get("id") == "standard-atmosphere"
+                    and re.search(r"\bmach(?:\s+number)?\b", resolved_question, re.I)
+                    and any("true airspeed" in str(item).lower() for item in (calc.get("suggestions") or []))
+                )
+                is_reynolds_velocity_prompt = (
+                    calc.get("matched")
+                    and calc.get("calculator", {}).get("id") == "dimensionless-numbers"
+                    and re.search(r"\\breynolds\\b", resolved_question, re.I)
+                    and any("velocity" in str(item).lower() for item in (calc.get("suggestions") or []))
+                )
+                if is_mach_tas_prompt:
+                    self._pending_calculations[sid] = {
+                        "kind": "mach_tas",
+                        "original_question": (
+                            pending.get("original_question")
+                            if is_pending_completion and pending
+                            else question
+                        ),
+                        "topic": topic or self._memory_topic({"question": resolved_question}),
+                        "default_unit": "m/s",
+                    }
+                elif is_reynolds_velocity_prompt:
+                    self._pending_calculations[sid] = {
+                        "kind": "reynolds_velocity",
+                        "original_question": (
+                            pending.get("original_question")
+                            if is_pending_completion and pending
+                            else question
+                        ),
+                        "topic": topic or self._memory_topic({"question": resolved_question}),
+                        "default_unit": "m/s",
+                    }
+                elif is_pending_completion:
+                    self._pending_calculations.pop(sid, None)
 
                 result = {
                     "answer": answer,

@@ -28,19 +28,12 @@
        Session
        -------------------------------------------------------- */
 
-    let sessionId = sessionStorage.getItem("intellex_session_id");
-
-    if (!sessionId) {
-        sessionId =
-            (window.crypto && crypto.randomUUID)
-                ? crypto.randomUUID()
-                : `avarix-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-
-        sessionStorage.setItem(
-            "intellex_session_id",
-            sessionId
-        );
-    }
+    // A page load is a new conversational-memory session. Authentication
+    // remains in its separate server cookie; this ID is never persisted.
+    const sessionId =
+        (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID()
+            : `avarix-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
     /* --------------------------------------------------------
        State
@@ -112,7 +105,6 @@
                     headers: { "Content-Type": "application/json" }, body: "{}"
                 });
                 if (!response.ok) throw new Error("Logout failed");
-                sessionStorage.removeItem("intellex_session_id");
                 window.location.replace("/");
             } catch (error) {
                 console.error("AVARIX logout failed:", error);
@@ -974,8 +966,11 @@
             .slice(0, 8);
     }
 
-    function renderVisualPanel(result) {
-        if (!visualPanel || !visualContent) {
+    function renderVisualPanel(result, answerContainer = null) {
+        const target = answerContainer
+            ? answerContainer.querySelector(".answer-visuals")
+            : visualContent;
+        if (!target || (!answerContainer && !visualPanel)) {
             return;
         }
 
@@ -983,11 +978,8 @@
             collectVisuals(result);
 
         if (!visuals.length) {
-            visualPanel.classList.remove(
-                "visible"
-            );
-
-            visualContent.innerHTML = "";
+            if (!answerContainer) visualPanel.classList.remove("visible");
+            target.innerHTML = "";
             return;
         }
 
@@ -1003,15 +995,12 @@
             });
 
         if (!usableVisuals.length) {
-            visualPanel.classList.remove(
-                "visible"
-            );
-
-            visualContent.innerHTML = "";
+            if (!answerContainer) visualPanel.classList.remove("visible");
+            target.innerHTML = "";
             return;
         }
 
-        visualContent.innerHTML = `
+        target.innerHTML = `
             <div class="visual-panel-header">
                 <span class="visual-kicker">
                     Related Visuals
@@ -1092,12 +1081,12 @@
             </div>
         `;
 
-        visualPanel.classList.add("visible");
+        if (!answerContainer) visualPanel.classList.add("visible");
 
         /*
-         * Clicking an image opens it directly.
+         * Clicking an image opens the image attached to this answer.
          */
-        visualContent
+        target
             .querySelectorAll(".visual-card img")
             .forEach(img => {
                 img.addEventListener(
@@ -1208,6 +1197,76 @@
                 : hasComputedResults
                     ? "COMPUTED RESULT"
                     : "NO RESULT";
+
+        const normalizedSteps = steps.map((step, index) => {
+            if (typeof step === "string" || typeof step === "number") {
+                return { title: `Step ${index + 1}`, explanation: String(step) };
+            }
+            if (!step || typeof step !== "object") return null;
+            const pick = (...keys) => {
+                for (const key of keys) {
+                    if (step[key] !== undefined && step[key] !== null && step[key] !== "") {
+                        return step[key];
+                    }
+                }
+                return "";
+            };
+            const normalized = {
+                title: textValue(pick("title", "name", "label", "heading")) || `Step ${index + 1}`,
+                formula: pick("formula", "equation", "equation_latex", "formula_latex"),
+                substitution: pick("substitution", "substituted", "working", "calculation"),
+                result: pick("result", "final", "value", "answer"),
+                explanation: pick("explanation", "description", "note", "details", "text")
+            };
+            return Object.values(normalized).some(Boolean) ? normalized : null;
+        }).filter(Boolean);
+
+        // Compact flight-condition responses (e.g. Mach at altitude) should
+        // not expose the full calculator form, input dump, plots or tables.
+        if (data.compact) {
+            let compactHtml = `<section class="aerocalc-card aerocalc-card-compact">
+                <header class="aerocalc-header">
+                    <div><div class="aerocalc-badge">✈ FLIGHT CONDITION</div>
+                    <div class="aerocalc-title">Mach number</div></div>
+                    <span class="aerocalc-status">${suggestions.length ? "INPUT NEEDED" : "RESULT"}</span>
+                </header>`;
+            const machResult = resultGroups.flatMap(group => group.rows || []).find(row =>
+                /mach number/i.test(String(row.label || row.name || ""))
+            );
+            if (machResult) {
+                compactHtml += `<div class="aerocalc-mach-answer">
+                    <span>Mach number</span>
+                    <strong>${escapeHtml(textValue(machResult.display ?? machResult.value ?? "—"))}</strong>
+                    <div class="aerocalc-mach-working">M = V<sub>TAS</sub> / a</div>
+                </div>`;
+            }
+            if (resultGroups.length) {
+                compactHtml += `<div class="aerocalc-groups">${resultGroups.map(group => `
+                    <section class="aerocalc-result-group">
+                        <div class="aerocalc-group-title">${escapeHtml(group.title)}</div>
+                        <div class="aerocalc-result-rows">${group.rows.map(row => `
+                            <div class="aerocalc-result-row${row.highlight ? " is-highlight" : ""}">
+                                <div class="aerocalc-row-label"><span>${escapeHtml(row.label || "Result")}</span></div>
+                                <strong>${escapeHtml(textValue(row.display ?? row.value ?? "—"))}${row.unit ? ` <small>${escapeHtml(row.unit)}</small>` : ""}</strong>
+                            </div>`).join("")}</div>
+                    </section>`).join("")}</div>`;
+            }
+            if (suggestions.length) {
+                compactHtml += `<div class="aerocalc-section aerocalc-compact-prompt">
+                    <div class="aerocalc-section-title">One input needed</div>
+                    ${renderList(suggestions.slice(0, 1))}
+                </div>`;
+            }
+            if (normalizedSteps.length) {
+                compactHtml += `<details class="aerocalc-steps"><summary class="aerocalc-section-title">Calculation steps</summary>
+                    <div class="aerocalc-step-list">${normalizedSteps.map((step, index) => `
+                        <article class="aerocalc-step"><div class="aerocalc-step-title">Step ${index + 1}: ${escapeHtml(step.title)}</div>
+                        ${step.formula ? `<div class="aerocalc-step-line"><span>Formula</span>${renderMathValue(step.formula)}</div>` : ""}
+                        ${step.substitution ? `<div class="aerocalc-step-line"><span>Substitution</span>${renderMathValue(step.substitution)}</div>` : ""}
+                        ${step.result ? `<div class="aerocalc-step-line"><span>Result</span>${renderMathValue(step.result)}</div>` : ""}</article>`).join("")}</div></details>`;
+            }
+            return compactHtml + "</section>";
+        }
 
         let html = `
             <section class="aerocalc-card">
@@ -1346,28 +1405,7 @@
             `;
         }
 
-        const normalizedSteps = steps.map((step, index) => {
-            if (typeof step === "string" || typeof step === "number") {
-                return { title: `Step ${index + 1}`, explanation: String(step) };
-            }
-            if (!step || typeof step !== "object") return null;
-            const pick = (...keys) => {
-                for (const key of keys) {
-                    if (step[key] !== undefined && step[key] !== null && step[key] !== "") {
-                        return step[key];
-                    }
-                }
-                return "";
-            };
-            const normalized = {
-                title: textValue(pick("title", "name", "label", "heading")) || `Step ${index + 1}`,
-                formula: pick("formula", "equation", "equation_latex", "formula_latex"),
-                substitution: pick("substitution", "substituted", "working", "calculation"),
-                result: pick("result", "final", "value", "answer"),
-                explanation: pick("explanation", "description", "note", "details", "text")
-            };
-            return Object.values(normalized).some(Boolean) ? normalized : null;
-        }).filter(Boolean);
+
 
         if (normalizedSteps.length) {
             html += `
@@ -1511,7 +1549,7 @@
                     ${escapeHtml(initialsFromName(currentUser?.name))}
                 </div>
 
-                <div class="message-bubble">
+                <div class="message-bubble question-summary">
                     ${formatText(text)}
                 </div>
             </div>
@@ -1578,6 +1616,11 @@
 
                 <div class="message-main">
                     <div class="answer-card">
+                      <details class="answer-details" open>
+                        <summary class="answer-details-summary">
+                            <span>Answer and supporting material</span>
+                            <span class="answer-details-hint">Expand / collapse</span>
+                        </summary>
 
                         <div class="answer-card-header">
                             <div class="answer-brand">
@@ -1608,6 +1651,8 @@
                                 : ""
                         }
 
+                        <div class="answer-visuals"></div>
+
                         <div class="answer-actions">
                             <button
                                 type="button"
@@ -1618,7 +1663,7 @@
                                 Copy
                             </button>
                         </div>
-
+                      </details>
                     </div>
                 </div>
             </div>
@@ -1630,7 +1675,7 @@
 
         typesetMath(wrapper);
 
-        renderVisualPanel(result);
+        renderVisualPanel(result, wrapper.querySelector(".answer-card"));
 
         scrollToBottom();
 

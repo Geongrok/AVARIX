@@ -1359,3 +1359,40 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid rgba(127, 168,
 /* Preserve AVARIX body typography; only explicitly marked text is bold. */
 .answer-body, .answer-direct { font-family: inherit; font-weight: 400; }
 .answer-body strong, .answer-body b { font-weight: 650; }
+
+
+/* Keep the sharper message/card geometry without overriding the original
+   AVARIX page background or its established dark colour palette. */
+.message-assistant .answer-card,
+.answer-card,
+.aerocalc-card,
+.calculation-card,
+.visual-card,
+.message-bubble,
+input, textarea, select,
+.answer-action, .visual-close {
+  border-radius: 4px !important;
+}
+
+
+/* AVARIX stabilization: preserve the original deep-navy application canvas. */
+html, body { background: radial-gradient(circle at 50% -20%, rgba(58,105,173,.16), transparent 34%), radial-gradient(circle at 8% 80%, rgba(34,78,125,.07), transparent 30%), #06101b !important; color: #edf3fa; }
+.shell { background: linear-gradient(180deg, rgba(8,17,28,.82), rgba(5,13,22,.94)) !important; }
+.workspace { background: linear-gradient(180deg, rgba(8,18,30,.30), rgba(4,12,20,.12)) !important; }
+
+/* Three useful image cards across the wide related-visuals panel. */
+@media (min-width: 1101px) {
+  .visual-panel.visible { width: min(780px, 48vw); max-width: min(780px, 48vw); flex: 0 0 min(780px, 48vw); }
+  .visual-content { max-width: none; }
+  .visual-list { width: 100%; max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .visual-card { width: 100%; max-width: none; min-width: 0; margin: 0; }
+  .visual-image-wrap { height: 150px; }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .visual-panel.visible { width: min(560px, 44vw); max-width: min(560px, 44vw); flex: 0 0 min(560px, 44vw); }
+  .visual-list { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .visual-card { max-width: none; margin: 0; }
+}
+@media (max-width: 700px) {
+  .visual-list { grid-template-columns: minmax(0, 1fr) !important; }
+}

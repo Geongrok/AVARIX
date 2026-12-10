@@ -1,25 +1,24 @@
-# Secrets
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.DS_Store
+*.egg-info/
+.pytest_cache/
+# Environment variables / secrets
 .env
 .env.*
 !.env.example
 
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-.venv/
-venv/
-env/
-.pytest_cache/
-*.egg-info/
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
 
-# Editors / OS
+# IDE / editor files
 .vscode/
 .idea/
-.DS_Store
 
-# Local runtime / generated data
-data/
-# cache/ is included in the distributed build because it contains the current
-# prebuilt knowledge index. If you prefer to rebuild locally, uncomment:
-# cache/
+# Cloudflare Tunnel executable
+cloudflared.exe

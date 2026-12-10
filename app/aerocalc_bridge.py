@@ -30,8 +30,10 @@ _PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _AEROCALC_PKG = os.path.join(_PROJECT_ROOT, "aerocalc")
 
 try:
-    if _AEROCALC_PKG not in os.sys.path:
-        os.sys.path.insert(0, _AEROCALC_PKG)
+    # Import the package from its parent directory. Adding the package
+    # directory itself makes Python search for a nested ``aerocalc`` package.
+    if _PROJECT_ROOT not in os.sys.path:
+        os.sys.path.insert(0, _PROJECT_ROOT)
     from aerocalc import core as _ac_core      # noqa: E402
     from aerocalc.modules import load_all      # noqa: E402
 
@@ -514,6 +516,7 @@ _CALC_CONTEXT_PHRASES = {
     "pipe flow", "head loss", "friction factor", "flow meter", "pitot",
     "reynolds number", "dimensionless numbers", "thin airfoil", "naca", "airfoil",
     "lifting line", "induced drag", "drag polar", "boundary layer",
+    "lift force", "aerodynamic lift", "wing lift",
     "critical mach", "orbital elements", "orbital period", "orbit transfer",
     "hohmann", "delta-v", "delta v", "kepler equation", "true anomaly",
     "rocket equation", "ground track", "escape velocity", "c3",
@@ -581,6 +584,32 @@ def find_calculator(question: str) -> Optional[dict]:
     q = question.lower().strip()
     if not q:
         return None
+
+    # A Mach-at-altitude question under ISA is a flight-condition query.
+    # Mach cannot be calculated from altitude alone; first resolve the
+    # atmosphere and then request true airspeed instead of opening an
+    # isentropic-flow "known variable" form with fabricated/default values.
+    asks_mach_at_altitude = (
+        re.search(r"\bmach(?:\s+number)?\b", q)
+        and re.search(r"\b(?:at|altitude|height)\b", q)
+        and re.search(r"\b(?:isa|iso|standard\s+atmosphere|atmospheric)\b", q)
+    )
+    if asks_mach_at_altitude:
+        atmosphere_spec = _ac_core.get("standard-atmosphere")
+        if atmosphere_spec is not None:
+            return atmosphere_spec
+
+    # Specific aerodynamic force tasks must outrank input-property aliases.
+    # For example, "lift force ... air density ..." is a lift calculation,
+    # not a standard-atmosphere lookup merely because density is mentioned.
+    lift_force_request = bool(
+        re.search(r"\b(?:lift\s+force|aerodynamic\s+lift|wing\s+lift)\b", q)
+        or re.search(r"\bcalculate\s+(?:the\s+)?lift\b", q)
+    )
+    if lift_force_request:
+        lift_spec = _ac_core.get("lift-force")
+        if lift_spec is not None:
+            return lift_spec
 
     # Resolve domain-specific rocket intent before generic delta-v aliases.
     # Without this precedence, a query such as "rocket delta-v for a 2 stage
@@ -842,6 +871,129 @@ def _compute_standalone_mass_ratio(question: str) -> dict:
     }
 
 
+
+def _direct_reynolds_values(question: str) -> Optional[dict]:
+    """Extract explicitly labelled SI Reynolds inputs without positional guessing."""
+    q = (question or "").lower()
+    # Normalize Unicode scientific notation before extracting values. Users
+    # commonly type 1.789 × 10⁻⁵; the previous parser only understood 10^-5
+    # and silently read the mantissa (1.789) as the complete viscosity.
+    superscripts = str.maketrans({
+        "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
+        "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9",
+        "⁺": "+", "⁻": "-",
+    })
+    q = q.translate(superscripts).replace("×", "x").replace("²", "2").replace("³", "3")
+    patterns = {
+        "rho": r"(?:air\s+)?density\s*(?:=|:|of)?\s*([-+]?\d+(?:\.\d+)?)\s*(kg\s*/\s*m3)?",
+        "V": r"(?:true\s+)?(?:air)?velocity\s*(?:=|:|of)?\s*([-+]?\d+(?:\.\d+)?)\s*(m\s*/\s*s|km\s*/\s*h|ft\s*/\s*s)?",
+        "L": r"(?:characteristic\s+length|reference\s+length|length)\s*(?:=|:|of)?\s*([-+]?\d+(?:\.\d+)?)\s*(m|cm|mm|ft)?",
+        "mu": r"(?:dynamic\s+viscosity|viscosity)\s*(?:=|:|of)?\s*([-+]?\d+(?:\.\d+)?(?:\s*[×x]\s*10\s*\^?\s*[-+]?\d+)?)\s*(pa\s*[·*.]?\s*s|cp)?",
+    }
+    values = {}
+    for key, pattern in patterns.items():
+        match = re.search(pattern, q, re.I)
+        if not match:
+            continue
+        raw = match.group(1).replace(" ", "")
+        sci = re.fullmatch(r"([-+]?\d+(?:\.\d+)?)[x]10\^?([-+]?\d+)", raw)
+        value = float(sci.group(1)) * (10 ** int(sci.group(2))) if sci else float(raw)
+        unit = (match.group(2) or "").replace(" ", "").lower() if match.lastindex and match.lastindex >= 2 else ""
+        if key == "V":
+            if unit in ("km/h",): value /= 3.6
+            elif unit == "ft/s": value *= 0.3048
+        elif key == "L":
+            value *= {"cm": 0.01, "mm": 0.001, "ft": 0.3048}.get(unit, 1.0)
+        elif key == "mu" and unit == "cp":
+            value *= 1e-3
+        values[key] = value
+
+    # Natural engineering phrasing often supplies velocity without naming it:
+    # "air flowing at 50 m/s". Only use this fallback for a Reynolds request,
+    # and only when an explicit velocity unit is present.
+    if "V" not in values and re.search(r"\breynolds\b", q, re.I):
+        velocity_match = re.search(
+            r"\b(?:at|with|of|is)\s*([-+]?\d+(?:\.\d+)?)\s*"
+            r"(m\s*/\s*s|km\s*/\s*h|ft\s*/\s*s)\b",
+            q, re.I,
+        )
+        if velocity_match:
+            velocity = float(velocity_match.group(1))
+            unit = re.sub(r"\s+", "", velocity_match.group(2).lower())
+            if unit == "km/h":
+                velocity /= 3.6
+            elif unit == "ft/s":
+                velocity *= 0.3048
+            values["V"] = velocity
+
+    return values if values else None
+
+
+def _compute_direct_reynolds(question: str) -> Optional[dict]:
+    """Use AeroCalc's dimensionless-groups kernel with user-supplied rho, V, L and mu."""
+    q = (question or "").lower()
+    if not re.search(r"\breynolds\b", q):
+        return None
+    values = _direct_reynolds_values(question) or {}
+    required = {"rho": "air density (kg/m³)", "V": "velocity (m/s)",
+                "L": "characteristic length (m)", "mu": "dynamic viscosity (Pa·s)"}
+    missing = [label for key, label in required.items() if key not in values]
+    spec = _ac_core.get("dimensionless-numbers")
+    if spec is None:
+        return None
+    if missing:
+        return {"calculator": _public_spec(spec), "matched": True,
+                "match_name": "Reynolds number", "payload": values,
+                "groups": [], "plots": [], "tables": [], "notes": [], "steps": [],
+                "summary": "", "error": "",
+                "suggestions": ["Please provide the missing values: " + ", ".join(missing) + "."]}
+    if any(values[k] <= 0 for k in required):
+        return {"calculator": _public_spec(spec), "matched": True,
+                "match_name": "Reynolds number", "payload": values,
+                "groups": [], "plots": [], "tables": [], "notes": [], "steps": [],
+                "summary": "", "error": "",
+                "suggestions": ["Density, velocity, characteristic length and dynamic viscosity must all be positive."]}
+
+    payload = {"fluid": "custom", "rho": values["rho"], "mu": values["mu"],
+               "V": values["V"], "L": values["L"], "dp": 0.0, "f": 0.0,
+               "sigma": 0.0, "a": 0.0, "thermal": False}
+    try:
+        inputs = _ac_core.coerce_inputs(spec, payload)
+        result_obj = spec["compute"](inputs)
+        ensure_steps = getattr(_ac_core, "ensure_steps", None)
+        if callable(ensure_steps): ensure_steps(spec, inputs, result_obj)
+        result = result_obj.to_dict()
+        # This is a Reynolds-only request. Keep the supplied fluid properties
+        # and Reynolds result, but hide unrelated groups that would otherwise
+        # display meaningless zero-valued defaults for dp, frequency, etc.
+        filtered_groups = []
+        for group in result.get("groups", []):
+            rows = group.get("rows", [])
+            if group.get("title") == "Kinematic and dynamic groups":
+                rows = [row for row in rows if row.get("label") == "Reynolds number"]
+            if rows:
+                filtered = dict(group)
+                filtered["rows"] = rows
+                filtered_groups.append(filtered)
+        result["groups"] = filtered_groups
+        re_value = values["rho"] * values["V"] * values["L"] / values["mu"]
+        result.setdefault("steps", []).append({
+            "title": "Reynolds number", "formula": "Re = ρVL/μ",
+            "substitution": f"Re = ({values['rho']:.8g} × {values['V']:.8g} × {values['L']:.8g}) / {values['mu']:.8g}",
+            "result": f"Re = {re_value:.8g}",
+            "explanation": "The supplied density, velocity, characteristic length and dynamic viscosity are used directly."})
+        return {"calculator": _public_spec(spec), "matched": True,
+                "match_name": "Reynolds number (direct fluid properties)",
+                "payload": payload, "groups": result.get("groups", []),
+                "plots": result.get("plots", []), "tables": result.get("tables", []),
+                "notes": result.get("notes", []), "steps": result.get("steps", []),
+                "summary": _summarize(result), "error": "", "suggestions": []}
+    except Exception as exc:
+        return {"calculator": _public_spec(spec), "matched": True,
+                "match_name": "Reynolds number", "payload": payload,
+                "groups": [], "plots": [], "tables": [], "notes": [], "steps": [],
+                "summary": "", "error": f"The Reynolds calculation failed: {exc}", "suggestions": []}
+
 def compute(question: str, calc_id: Optional[str] = None) -> Optional[dict]:
     """Try to run a calculation for the question.
 
@@ -855,6 +1007,12 @@ def compute(question: str, calc_id: Optional[str] = None) -> Optional[dict]:
             flush=True,
         )
         return None
+
+    # Direct Reynolds inputs (rho, V, L, mu) are not part of the legacy
+    # atmosphere-based similarity form. Handle labelled values explicitly.
+    direct_re = _compute_direct_reynolds(question)
+    if direct_re is not None:
+        return direct_re
 
     # Route standalone ideal mass-ratio questions separately from the multistage
     # vehicle calculator. Keep explicit staging/mass-budget questions on the original path.
@@ -887,6 +1045,16 @@ def compute(question: str, calc_id: Optional[str] = None) -> Optional[dict]:
 
     _apply_choice(spec, payload, question)
     _apply_toggles(spec, payload, question)
+
+    # When a Mach-at-altitude request also states a velocity, expose the
+    # optional flow inputs so the explicit speed can be mapped to TAS.
+    if spec.get("id") == "standard-atmosphere" and re.search(
+        r"\bmach(?:\s+number)?\b", question, re.I
+    ):
+        if any((token.unit or "").lower() in {
+            "m/s", "km/s", "km/h", "kmph", "ft/s", "kn", "knot", "knots", "kt"
+        } for token in tokens):
+            payload["with_speed"] = True
 
     # Populate selector/toggle defaults BEFORE numeric extraction.  AeroCalc
     # uses these values in ``show_if`` gates, so a question such as
@@ -973,6 +1141,23 @@ def compute(question: str, calc_id: Optional[str] = None) -> Optional[dict]:
         if callable(ensure_steps):
             ensure_steps(spec, inputs, result_obj)
         result = result_obj.to_dict()
+        if spec.get("id") == "lift-force":
+            rho = float(inputs["rho"])
+            velocity = float(inputs["V"])
+            area = float(inputs["S"])
+            cl = float(inputs["CL"])
+            q_dynamic = 0.5 * rho * velocity ** 2
+            lift = q_dynamic * area * cl
+            result["steps"] = [
+                {"title": "Dynamic pressure", "formula": "q = ½ρV²",
+                 "substitution": f"q = 0.5 × {rho:.6g} × ({velocity:.6g})²",
+                 "result": f"q = {q_dynamic:.6g} Pa",
+                 "explanation": "Calculate the freestream dynamic pressure from density and true airspeed."},
+                {"title": "Lift force", "formula": "L = qSC_L = ½ρV²SC_L",
+                 "substitution": f"L = {q_dynamic:.6g} × {area:.6g} × {cl:.6g}",
+                 "result": f"L = {lift:.6g} N",
+                 "explanation": "Multiply dynamic pressure by wing reference area and lift coefficient."},
+            ]
     except _ac_core.CalculationError as exc:
         return {
             "calculator": _public_spec(spec),
@@ -996,6 +1181,63 @@ def compute(question: str, calc_id: Optional[str] = None) -> Optional[dict]:
             "suggestions": [],
         }
 
+    # If TAS was explicitly supplied, complete the Mach calculation using
+    # the local speed of sound produced by the same ISA computation.
+    asks_mach_at_altitude = (
+        spec.get("id") == "standard-atmosphere"
+        and re.search(r"\bmach(?:\s+number)?\b", question, re.I)
+        and re.search(r"\b(?:at|altitude|height)\b", question, re.I)
+    )
+    if asks_mach_at_altitude and inputs.get("with_speed"):
+        import math
+        speed = float(inputs.get("V", 0.0))
+        if str(inputs.get("v_unit", "m/s")).lower() in ("kt", "knot", "knots"):
+            speed *= 0.514444444
+        sound_speed = next(
+            (float(row.get("value")) for group in result.get("groups", [])
+             for row in group.get("rows", [])
+             if str(row.get("label", "")).lower() == "speed of sound"
+             and row.get("unit") == "m/s"),
+            None,
+        )
+        if sound_speed and sound_speed > 0:
+            mach = speed / sound_speed
+            for group in result.get("groups", []):
+                if group.get("title") == "Properties":
+                    group.setdefault("rows", []).append({
+                        "label": "Mach number", "symbol": "M",
+                        "value": mach, "display": f"{mach:.6g}",
+                        "unit": "", "note": "TAS divided by local speed of sound",
+                        "highlight": True,
+                    })
+                    break
+            result.setdefault("steps", []).extend([
+                {"title": "Local speed of sound", "formula": "a = √(γRT)",
+                 "result": f"a = {sound_speed:.6g} m/s",
+                 "explanation": "Calculated from the local ISA temperature."},
+                {"title": "Mach number", "formula": "M = V/a",
+                 "substitution": f"M = {speed:.6g}/{sound_speed:.6g}",
+                 "result": f"M = {mach:.6g}",
+                 "explanation": "True airspeed divided by the local speed of sound."},
+            ])
+
+    # A request for Mach at an altitude supplies an atmospheric state, not
+    # the aircraft velocity. Return useful ISA properties and explicitly ask
+    # for TAS; never substitute the interactive form's example speed.
+    asks_mach_at_altitude = (
+        spec.get("id") == "standard-atmosphere"
+        and re.search(r"\bmach(?:\s+number)?\b", question, re.I)
+        and re.search(r"\b(?:at|altitude|height)\b", question, re.I)
+    )
+    followup_suggestions = []
+    if asks_mach_at_altitude and not re.search(
+        r"\b\d+(?:\.\d+)?\s*(?:m/s|km/s|km/h|kmph|knots?|kt|ft/s)\b",
+        question, re.I
+    ):
+        followup_suggestions = [
+            "What is the aircraft's true airspeed at this altitude? Mach number is TAS divided by the local speed of sound."
+        ]
+
     return {
         "calculator": _public_spec(spec),
         "matched": True,
@@ -1008,7 +1250,7 @@ def compute(question: str, calc_id: Optional[str] = None) -> Optional[dict]:
         "steps": result.get("steps", []),
         "summary": _summarize(result),
         "error": "",
-        "suggestions": [],
+        "suggestions": followup_suggestions,
     }
 
 

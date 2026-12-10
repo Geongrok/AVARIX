@@ -788,6 +788,27 @@ def _cp_critical(M, g):
 # Registry
 # ---------------------------------------------------------------------------
 
+
+def _lift_force(inp):
+    """Compute aerodynamic lift from the standard lift equation."""
+    rho = float(inp["rho"])
+    velocity = float(inp["V"])
+    area = float(inp["S"])
+    cl = float(inp["CL"])
+    q = 0.5 * rho * velocity ** 2
+    lift = q * area * cl
+
+    r = Result()
+    r.group("Lift calculation", "Steady aerodynamic lift using the supplied air properties and wing condition.")
+    r.headline("Lift force", lift, "N", symbol="L")
+    r.out("Dynamic pressure", q, "Pa", symbol="q")
+    r.out("Air density", rho, "kg/m³", symbol="ρ")
+    r.out("True airspeed", velocity, "m/s", symbol="V")
+    r.out("Wing reference area", area, "m²", symbol="S")
+    r.out("Lift coefficient", cl, symbol="C_L")
+    return r
+
+
 CALCULATORS = [
     {
         "id": "standard-atmosphere",
@@ -977,5 +998,19 @@ CALCULATORS = [
                    section="Condition"),
         ],
         "compute": _compressibility,
+    },
+    {
+        "id": "lift-force",
+        "name": "Aircraft wing lift force",
+        "category": CATEGORY,
+        "summary": "Calculate aerodynamic lift from density, true airspeed, wing area and lift coefficient.",
+        "tags": ["lift force", "lift equation", "aerodynamic lift", "wing lift", "dynamic pressure"],
+        "inputs": [
+            num("rho", "Air density", 1.225, "kg/m³", minimum=1e-9, section="Air properties"),
+            num("V", "True airspeed", 70.0, "m/s", minimum=0.0, section="Flight condition"),
+            num("S", "Wing reference area", 16.2, "m²", minimum=1e-9, section="Wing"),
+            num("CL", "Lift coefficient", 0.8, minimum=0.0, maximum=10.0, section="Wing"),
+        ],
+        "compute": _lift_force,
     },
 ]

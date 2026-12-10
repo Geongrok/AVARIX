@@ -1,3 +1,9 @@
-"""AeroCalc — an aerospace engineering calculator suite."""
+"""Top-level AeroCalc package.
 
-__version__ = "1.0.0"
+Expose the calculation core. Calculator modules are registered by
+``aerocalc.modules.load_all`` when the AVARIX bridge initializes.
+"""
+
+from . import core
+
+__all__ = ["core"]
