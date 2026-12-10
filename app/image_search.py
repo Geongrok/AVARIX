@@ -160,6 +160,18 @@ class ImageSearch:
         "diagram",
         "image",
         "images",
+        "aerospace",
+        "engineering",
+        "works",
+        "working",
+        "principle",
+        "show",
+        "give",
+        "find",
+        "picture",
+        "pictures",
+        "photo",
+        "photos",
     }
 
     def __init__(
@@ -621,6 +633,47 @@ class ImageSearch:
 
         return False
 
+    @staticmethod
+    def _extract_aircraft_designators(query: str) -> List[str]:
+        """
+        Extract model designators that must match exactly in image metadata.
+
+        This prevents lexical collisions such as MiG-17 matching a place
+        whose name merely contains the word "mig", or MiG-29 photographs
+        being returned for a MiG-17 request.
+        """
+        text = str(query or "").lower()
+        prefixes = {
+            "mig", "f", "su", "tu", "il", "yak", "an", "la",
+            "jf", "j", "a", "b", "c", "p", "sr", "x", "t",
+        }
+        found = []
+        for match in re.finditer(
+            r"(?<![a-z0-9])([a-z]{1,3})[\s-]*(\d{1,3}[a-z]?)(?![a-z0-9])",
+            text,
+            flags=re.IGNORECASE,
+        ):
+            prefix = match.group(1).lower()
+            if prefix not in prefixes:
+                continue
+            designator = f"{prefix} {match.group(2).lower()}"
+            if designator not in found:
+                found.append(designator)
+        return found
+
+    @staticmethod
+    def _matches_designator(metadata: str, designator: str) -> bool:
+        """Match a model code across common hyphen/space formatting."""
+        prefix, number = designator.split(" ", 1)
+        pattern = (
+            r"(?<![a-z0-9])"
+            + re.escape(prefix)
+            + r"[\s-]*"
+            + re.escape(number)
+            + r"(?![a-z0-9])"
+        )
+        return bool(re.search(pattern, str(metadata or ""), re.IGNORECASE))
+
     @classmethod
     def _visual_relevance_score(
         cls,
@@ -658,6 +711,15 @@ class ImageSearch:
                 source_url,
             )
         )
+
+        # Exact aircraft/vehicle designators are mandatory. Generic word
+        # overlap is not sufficient for variant-specific requests.
+        designators = cls._extract_aircraft_designators(clean_query)
+        if designators and not all(
+            cls._matches_designator(metadata, code)
+            for code in designators
+        ):
+            return 0.0
 
         # --------------------------------------------------------
         # Query terms
@@ -776,10 +838,17 @@ class ImageSearch:
             }
         ) or query
 
+        designators = self._extract_aircraft_designators(query)
+        commons_search_query = commons_query
+        if designators:
+            # Quoted exact model code reduces unrelated lexical matches.
+            exact_codes = " ".join(f'"{code.replace(" ", "-")}"' for code in designators)
+            commons_search_query = f"{exact_codes} {commons_query}"
+
         params = {
             "action": "query",
             "generator": "search",
-            "gsrsearch": commons_query,
+            "gsrsearch": commons_search_query,
             "gsrnamespace": 6,
             "gsrlimit": min(max_results * 3, 50),
             "prop": "imageinfo",

@@ -20,7 +20,7 @@
 
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
   <link rel="stylesheet" href="/static/style.css">
-  <link rel="stylesheet" href="/static/arctic_theme_overrides.css">
+  <link rel="stylesheet" href="/static/arctic_theme_overrides.css">\n  <link rel="stylesheet" href="/static/theme_choices.css">
  
   <link rel="manifest" href="/static/manifest.json">
   <meta name="theme-color" content="#f8fafc">
@@ -77,6 +77,20 @@
                 <small id="profile-email"></small>
               </div>
             </div>
+            <div class="profile-divider"></div>
+            <label class="profile-theme-row" for="avarix-theme-select">
+              <span class="profile-theme-label"><span aria-hidden="true">◐</span> Appearance</span>
+              <select id="avarix-theme-select" class="profile-theme-select" aria-label="Choose appearance theme">
+                <option value="arctic-white">Arctic White</option>
+                <option value="claymorphism">Claymorphism</option>
+                <option value="minimalism">Minimalism</option>
+                <option value="neobrutalism">Neobrutalism</option>
+                <option value="glassmorphism">Glassmorphism</option>
+                <option value="maximalism">Maximalism</option>
+                <option value="constructivism">Constructivism</option>
+                <option value="retro-futurism">Retro-futurism</option>
+              </select>
+            </label>
             <div class="profile-divider"></div>
             <button id="logout-btn" class="profile-logout" type="button"><span aria-hidden="true">↪</span> Log out</button>
           </div>

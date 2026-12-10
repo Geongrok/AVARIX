@@ -659,22 +659,30 @@ class ChatBot:
 
     @staticmethod
     def _is_image_only_request(question: str) -> bool:
-        """Detect requests whose primary output must be images only."""
-        q = re.sub(r"\\s+", " ", (question or "").lower()).strip()
+        """Detect explicit image-only requests, including short noun phrases."""
+        q = re.sub(r"\s+", " ", (question or "").lower()).strip()
         if not q:
             return False
 
         image_action = re.search(
-            r"\\b(?:show|display|give|find|search|fetch|provide|"
-            r"send| bring)\\b",
+            r"\b(?:show|display|give|find|search|fetch|provide|send|bring|get)\b",
             q,
         )
         image_noun = re.search(
-            r"\\b(?:images?|pictures?|photos?|photographs?|"
-            r"visuals?)\\b",
+            r"\b(?:images?|pics?|pictures?|photos?|photographs?|visuals?)\b",
             q,
         )
-        return bool(image_action and image_noun)
+        if image_action and image_noun:
+            return True
+
+        # Short noun-style image requests: "MiG-17 pictures", "F-22 photos".
+        if image_noun and len(q.split()) <= 10 and not re.search(
+            r"\b(?:explain|describe|define|how|why|what|when|where|compare|difference|working|principle)\b",
+            q,
+        ):
+            return True
+
+        return False
 
     @staticmethod
     def _should_search_visuals(

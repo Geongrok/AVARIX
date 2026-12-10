@@ -1557,14 +1557,9 @@
                     ${escapeHtml(initialsFromName(currentUser?.name))}
                 </div>
 
-                <details class="question-details" open>
-                    <summary class="message-bubble question-summary">
-                        ${formatText(text)}
-                    </summary>
-                    <div class="question-details-body">
-                        ${formatText(text)}
-                    </div>
-                </details>
+                <div class="message-bubble question-summary">
+                    ${formatText(text)}
+                </div>
             </div>
         `;
 
@@ -2405,5 +2400,46 @@
             .typesetPromise()
             .catch(() => {});
     }
+})();
 
+// ================================================================
+// AVARIX appearance preference (device-local)
+// ================================================================
+(() => {
+  const STORAGE_KEY = "avarix-appearance-theme";
+  const allowed = new Set([
+    "arctic-white", "claymorphism", "minimalism", "neobrutalism",
+    "glassmorphism", "maximalism", "constructivism", "retro-futurism"
+  ]);
+
+  const applyTheme = (theme) => {
+    const selected = allowed.has(theme) ? theme : "arctic-white";
+    document.documentElement.dataset.avarixTheme = selected;
+    const selector = document.getElementById("avarix-theme-select");
+    if (selector && selector.value !== selected) selector.value = selected;
+  };
+
+  const initThemeSelector = () => {
+    let saved = "arctic-white";
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored && allowed.has(stored)) saved = stored;
+    } catch (_) {}
+    applyTheme(saved);
+
+    const selector = document.getElementById("avarix-theme-select");
+    if (selector) {
+      selector.addEventListener("change", () => {
+        const theme = allowed.has(selector.value) ? selector.value : "arctic-white";
+        applyTheme(theme);
+        try { localStorage.setItem(STORAGE_KEY, theme); } catch (_) {}
+      });
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initThemeSelector, { once: true });
+  } else {
+    initThemeSelector();
+  }
 })();

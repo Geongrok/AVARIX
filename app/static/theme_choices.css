@@ -1,0 +1,68 @@
+/* AVARIX theme palette expansion: full-canvas backgrounds and stronger contrast. */
+:root[data-avarix-theme="arctic-white"] { color-scheme:light; }
+:root[data-avarix-theme="claymorphism"] { color-scheme:light; --av-bg:#d8c9bd; --av-surface:#eee3d9; --av-surface-alt:#e2d3c7; --av-text:#342b26; --av-muted:#6d5c51; --av-accent:#98634b; --av-border:#c5ad9c; --av-shadow:7px 7px 16px rgba(104,78,61,.22),-6px -6px 15px rgba(255,248,239,.72); }
+:root[data-avarix-theme="minimalism"] { color-scheme:light; --av-bg:#dfe5eb; --av-surface:#f0f3f6; --av-surface-alt:#e6ebf0; --av-text:#1d2935; --av-muted:#586777; --av-accent:#315f83; --av-border:#c5d0da; --av-shadow:0 3px 12px rgba(35,55,75,.08); }
+:root[data-avarix-theme="neobrutalism"] { color-scheme:light; --av-bg:#f0c94f; --av-surface:#fff0bd; --av-surface-alt:#f8df91; --av-text:#171512; --av-muted:#494033; --av-accent:#d9432e; --av-border:#171512; --av-shadow:5px 5px 0 #171512; }
+:root[data-avarix-theme="glassmorphism"] { color-scheme:dark; --av-bg:#182b43; --av-surface:rgba(39,62,88,.88); --av-surface-alt:rgba(52,80,109,.9); --av-text:#edf5ff; --av-muted:#b6c9dc; --av-accent:#279bc9; --av-border:rgba(174,213,241,.32); --av-shadow:0 12px 32px rgba(3,12,25,.28); }
+:root[data-avarix-theme="maximalism"] { color-scheme:dark; --av-bg:#38233f; --av-surface:#50304f; --av-surface-alt:#633858; --av-text:#fff0fa; --av-muted:#e0bfd5; --av-accent:#d95b91; --av-border:#875477; --av-shadow:0 7px 22px rgba(15,5,22,.28); }
+:root[data-avarix-theme="constructivism"] { color-scheme:light; --av-bg:#d8d1c2; --av-surface:#eee8db; --av-surface-alt:#e2d8c6; --av-text:#1b1b1a; --av-muted:#514b42; --av-accent:#bd3028; --av-border:#292522; --av-shadow:3px 3px 0 rgba(41,37,34,.18); }
+:root[data-avarix-theme="retro-futurism"] { color-scheme:dark; --av-bg:#090f20; --av-surface:#121d35; --av-surface-alt:#1b2a49; --av-text:#eaf4ff; --av-muted:#a7bdd8; --av-accent:#ffad58; --av-border:#344b70; --av-shadow:0 0 0 1px rgba(71,191,255,.18),0 0 22px rgba(40,170,255,.13); }
+
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) body,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .shell,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .workspace,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .chat,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .conversation {
+  background:var(--av-bg) !important; color:var(--av-text) !important;
+}
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .welcome,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .topbar,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .profile-dropdown,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .answer-card,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .message.assistant,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .composer,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .visual-panel,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .visual-card,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .capability {
+  background:var(--av-surface) !important; color:var(--av-text) !important;
+  border-color:var(--av-border) !important; box-shadow:var(--av-shadow) !important;
+}
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .quick,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .composer-main,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .visual-content,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .profile-summary {
+  background:var(--av-surface-alt) !important; color:var(--av-text) !important; border-color:var(--av-border) !important;
+}
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) h1,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) h2,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) h3,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) p,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .answer-body,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .profile-identity,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .profile-logout,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .welcome-description,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .quick-heading { color:var(--av-text) !important; }
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .send,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .profile-theme-select {
+  background:var(--av-accent) !important; color:#fff !important; border-color:var(--av-border) !important;
+}
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) input,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) textarea,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) select {
+  background:var(--av-surface-alt) !important; color:var(--av-text) !important; border-color:var(--av-border) !important;
+}
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) input::placeholder,
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) textarea::placeholder { color:var(--av-muted) !important; opacity:1; }
+:root[data-avarix-theme="glassmorphism"] .answer-card,
+:root[data-avarix-theme="glassmorphism"] .profile-dropdown,
+:root[data-avarix-theme="glassmorphism"] .visual-card { backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+:root[data-avarix-theme="neobrutalism"] .answer-card,
+:root[data-avarix-theme="neobrutalism"] .visual-card,
+:root[data-avarix-theme="neobrutalism"] .profile-dropdown { border-width:2px !important; border-radius:2px !important; }
+:root[data-avarix-theme="retro-futurism"] .answer-card,
+:root[data-avarix-theme="retro-futurism"] .visual-card { box-shadow:0 0 0 1px #3d628b,0 0 16px rgba(67,205,255,.14) !important; }
+
+.profile-theme-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; color:inherit; font-size:13px; }
+.profile-theme-label { display:flex; align-items:center; gap:9px; white-space:nowrap; }
+.profile-theme-select { width:142px; max-width:55%; min-height:32px; padding:5px 25px 5px 8px; border:1px solid #cbd5df; border-radius:5px; background:#fff; color:#26384a; font:inherit; font-size:12px; cursor:pointer; }
+.profile-theme-select:focus-visible { outline:2px solid #397fae; outline-offset:2px; }
