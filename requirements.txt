@@ -5,6 +5,7 @@ matplotlib>=3.7
 uvicorn[standard]
 fastapi
 rank-bm25
+ddgs
 
 # Production WSGI server. Not needed to run locally with `python app.py`,
 # but required by Render, Railway, Fly.io and similar hosts.
