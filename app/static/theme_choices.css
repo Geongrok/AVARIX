@@ -1,61 +1,39 @@
-/* AVARIX theme palette expansion: full-canvas backgrounds and stronger contrast. */
-:root[data-avarix-theme="arctic-white"] { color-scheme:light; }
-:root[data-avarix-theme="claymorphism"] { color-scheme:light; --av-bg:#d8c9bd; --av-surface:#eee3d9; --av-surface-alt:#e2d3c7; --av-text:#342b26; --av-muted:#6d5c51; --av-accent:#98634b; --av-border:#c5ad9c; --av-shadow:7px 7px 16px rgba(104,78,61,.22),-6px -6px 15px rgba(255,248,239,.72); }
-:root[data-avarix-theme="minimalism"] { color-scheme:light; --av-bg:#dfe5eb; --av-surface:#f0f3f6; --av-surface-alt:#e6ebf0; --av-text:#1d2935; --av-muted:#586777; --av-accent:#315f83; --av-border:#c5d0da; --av-shadow:0 3px 12px rgba(35,55,75,.08); }
-:root[data-avarix-theme="neobrutalism"] { color-scheme:light; --av-bg:#f0c94f; --av-surface:#fff0bd; --av-surface-alt:#f8df91; --av-text:#171512; --av-muted:#494033; --av-accent:#d9432e; --av-border:#171512; --av-shadow:5px 5px 0 #171512; }
-:root[data-avarix-theme="glassmorphism"] { color-scheme:dark; --av-bg:#182b43; --av-surface:rgba(39,62,88,.88); --av-surface-alt:rgba(52,80,109,.9); --av-text:#edf5ff; --av-muted:#b6c9dc; --av-accent:#279bc9; --av-border:rgba(174,213,241,.32); --av-shadow:0 12px 32px rgba(3,12,25,.28); }
-:root[data-avarix-theme="maximalism"] { color-scheme:dark; --av-bg:#38233f; --av-surface:#50304f; --av-surface-alt:#633858; --av-text:#fff0fa; --av-muted:#e0bfd5; --av-accent:#d95b91; --av-border:#875477; --av-shadow:0 7px 22px rgba(15,5,22,.28); }
-:root[data-avarix-theme="constructivism"] { color-scheme:light; --av-bg:#d8d1c2; --av-surface:#eee8db; --av-surface-alt:#e2d8c6; --av-text:#1b1b1a; --av-muted:#514b42; --av-accent:#bd3028; --av-border:#292522; --av-shadow:3px 3px 0 rgba(41,37,34,.18); }
-:root[data-avarix-theme="retro-futurism"] { color-scheme:dark; --av-bg:#090f20; --av-surface:#121d35; --av-surface-alt:#1b2a49; --av-text:#eaf4ff; --av-muted:#a7bdd8; --av-accent:#ffad58; --av-border:#344b70; --av-shadow:0 0 0 1px rgba(71,191,255,.18),0 0 22px rgba(40,170,255,.13); }
+
+/* AVARIX selectable appearance themes.
+   Layout and component geometry remain owned by style.css. */
+:root[data-avarix-theme="arctic-white"] { color-scheme: light; }
+:root[data-avarix-theme="claymorphism"] { --av-bg:#e9e2dc; --av-surface:#f3ece5; --av-text:#403a35; --av-muted:#766d65; --av-accent:#9b715c; --av-border:#d5c8bc; --av-shadow:8px 8px 18px #cfc4b9,-8px -8px 18px #fffaf3; }
+:root[data-avarix-theme="minimalism"] { --av-bg:#f7f8fa; --av-surface:#fff; --av-text:#20242a; --av-muted:#68717d; --av-accent:#315f83; --av-border:#e3e7eb; --av-shadow:none; }
+:root[data-avarix-theme="neobrutalism"] { --av-bg:#fff4d6; --av-surface:#fffdf6; --av-text:#171717; --av-muted:#49433b; --av-accent:#ef5b35; --av-border:#171717; --av-shadow:4px 4px 0 #171717; }
+:root[data-avarix-theme="glassmorphism"] { --av-bg:#dce8f4; --av-surface:rgba(255,255,255,.72); --av-text:#1d3045; --av-muted:#52677d; --av-accent:#397fae; --av-border:rgba(255,255,255,.75); --av-shadow:0 10px 30px rgba(37,75,112,.13); }
+:root[data-avarix-theme="maximalism"] { --av-bg:#f5e9f0; --av-surface:#fff9fd; --av-text:#38213e; --av-muted:#71536f; --av-accent:#bd3c79; --av-border:#d9a8c4; --av-shadow:0 5px 18px rgba(116,42,91,.16); }
+:root[data-avarix-theme="constructivism"] { --av-bg:#f1eee5; --av-surface:#fffdf7; --av-text:#202020; --av-muted:#5b554b; --av-accent:#c43a2f; --av-border:#262626; --av-shadow:none; }
+:root[data-avarix-theme="retro-futurism"] { color-scheme:dark; --av-bg:#101729; --av-surface:#18233a; --av-text:#e9f2ff; --av-muted:#a0b2ca; --av-accent:#ff9c54; --av-border:#354968; --av-shadow:0 0 18px rgba(70,190,255,.12); }
 
 :root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) body,
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .shell,
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .workspace,
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .chat,
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .conversation {
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .shell {
   background:var(--av-bg) !important; color:var(--av-text) !important;
 }
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .welcome,
 :root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .topbar,
 :root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .profile-dropdown,
 :root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .answer-card,
 :root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .message.assistant,
 :root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .composer,
 :root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .visual-panel,
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .visual-card,
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .capability {
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .visual-card {
   background:var(--av-surface) !important; color:var(--av-text) !important;
   border-color:var(--av-border) !important; box-shadow:var(--av-shadow) !important;
-}
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .quick,
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .composer-main,
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .visual-content,
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .profile-summary {
-  background:var(--av-surface-alt) !important; color:var(--av-text) !important; border-color:var(--av-border) !important;
 }
 :root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) h1,
 :root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) h2,
 :root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) h3,
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) p,
 :root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .answer-body,
 :root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .profile-identity,
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .profile-logout,
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .welcome-description,
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .quick-heading { color:var(--av-text) !important; }
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .profile-logout { color:var(--av-text) !important; }
 :root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .send,
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .profile-theme-select {
-  background:var(--av-accent) !important; color:#fff !important; border-color:var(--av-border) !important;
-}
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) input,
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) textarea,
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) select {
-  background:var(--av-surface-alt) !important; color:var(--av-text) !important; border-color:var(--av-border) !important;
-}
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) input::placeholder,
-:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) textarea::placeholder { color:var(--av-muted) !important; opacity:1; }
+:root[data-avarix-theme]:not([data-avarix-theme="arctic-white"]) .profile-theme-select { background:var(--av-accent) !important; color:#fff !important; }
 :root[data-avarix-theme="glassmorphism"] .answer-card,
-:root[data-avarix-theme="glassmorphism"] .profile-dropdown,
-:root[data-avarix-theme="glassmorphism"] .visual-card { backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+:root[data-avarix-theme="glassmorphism"] .profile-dropdown { backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
 :root[data-avarix-theme="neobrutalism"] .answer-card,
 :root[data-avarix-theme="neobrutalism"] .visual-card,
 :root[data-avarix-theme="neobrutalism"] .profile-dropdown { border-width:2px !important; border-radius:2px !important; }
@@ -66,3 +44,373 @@
 .profile-theme-label { display:flex; align-items:center; gap:9px; white-space:nowrap; }
 .profile-theme-select { width:142px; max-width:55%; min-height:32px; padding:5px 25px 5px 8px; border:1px solid #cbd5df; border-radius:5px; background:#fff; color:#26384a; font:inherit; font-size:12px; cursor:pointer; }
 .profile-theme-select:focus-visible { outline:2px solid #397fae; outline-offset:2px; }
+
+
+/* Coordinated hue palette: user changes hue, while each theme's shade ladder stays fixed. */
+:root[data-avarix-theme="arctic-white"] {
+ --av-theme-bg:hsl(var(--av-theme-hue,210) 22% 94%); --av-theme-header:hsl(var(--av-theme-hue,210) 30% 96%);
+ --av-theme-surface:hsl(var(--av-theme-hue,210) 28% 99%); --av-theme-alt:hsl(var(--av-theme-hue,210) 25% 90%); --av-theme-accent:hsl(var(--av-theme-hue,210) 62% 38%);
+}
+:root[data-avarix-theme="claymorphism"] {
+ --av-theme-bg:hsl(var(--av-theme-hue,24) 24% 82%); --av-theme-header:hsl(var(--av-theme-hue,24) 28% 88%);
+ --av-theme-surface:hsl(var(--av-theme-hue,24) 30% 91%); --av-theme-alt:hsl(var(--av-theme-hue,24) 27% 85%); --av-theme-accent:hsl(var(--av-theme-hue,24) 38% 43%);
+}
+:root[data-avarix-theme="minimalism"] {
+ --av-theme-bg:hsl(var(--av-theme-hue,210) 18% 88%); --av-theme-header:hsl(var(--av-theme-hue,210) 22% 92%);
+ --av-theme-surface:hsl(var(--av-theme-hue,210) 22% 95%); --av-theme-alt:hsl(var(--av-theme-hue,210) 20% 91%); --av-theme-accent:hsl(var(--av-theme-hue,210) 45% 37%);
+}
+:root[data-avarix-theme="neobrutalism"] {
+ --av-theme-bg:hsl(var(--av-theme-hue,45) 82% 63%); --av-theme-header:hsl(var(--av-theme-hue,45) 90% 76%);
+ --av-theme-surface:hsl(var(--av-theme-hue,45) 88% 82%); --av-theme-alt:hsl(var(--av-theme-hue,45) 85% 73%); --av-theme-accent:hsl(var(--av-theme-hue,45) 75% 43%);
+}
+:root[data-avarix-theme="glassmorphism"] {
+ --av-theme-bg:hsl(var(--av-theme-hue,207) 48% 17%); --av-theme-header:hsl(var(--av-theme-hue,207) 46% 21% / .94);
+ --av-theme-surface:hsl(var(--av-theme-hue,207) 42% 25% / .90); --av-theme-alt:hsl(var(--av-theme-hue,207) 40% 31% / .92); --av-theme-accent:hsl(var(--av-theme-hue,207) 68% 49%);
+}
+:root[data-avarix-theme="maximalism"] {
+ --av-theme-bg:hsl(var(--av-theme-hue,307) 28% 19%); --av-theme-header:hsl(var(--av-theme-hue,307) 28% 23%);
+ --av-theme-surface:hsl(var(--av-theme-hue,307) 25% 27%); --av-theme-alt:hsl(var(--av-theme-hue,307) 27% 33%); --av-theme-accent:hsl(var(--av-theme-hue,307) 58% 57%);
+}
+:root[data-avarix-theme="constructivism"] {
+ --av-theme-bg:hsl(var(--av-theme-hue,12) 16% 81%); --av-theme-header:hsl(var(--av-theme-hue,12) 18% 87%);
+ --av-theme-surface:hsl(var(--av-theme-hue,12) 22% 91%); --av-theme-alt:hsl(var(--av-theme-hue,12) 20% 85%); --av-theme-accent:hsl(var(--av-theme-hue,12) 65% 42%);
+}
+:root[data-avarix-theme="retro-futurism"] {
+ --av-theme-bg:hsl(var(--av-theme-hue,195) 55% 9%); --av-theme-header:hsl(var(--av-theme-hue,195) 52% 12%);
+ --av-theme-surface:hsl(var(--av-theme-hue,195) 48% 15%); --av-theme-alt:hsl(var(--av-theme-hue,195) 45% 21%); --av-theme-accent:hsl(var(--av-theme-hue,195) 90% 55%);
+}
+:root[data-avarix-theme] body,:root[data-avarix-theme] .shell,:root[data-avarix-theme] .workspace,
+:root[data-avarix-theme] .conversation,:root[data-avarix-theme] .chat { background:var(--av-theme-bg)!important; }
+:root[data-avarix-theme] .topbar { background:var(--av-theme-header)!important; }
+:root[data-avarix-theme] .profile-dropdown,:root[data-avarix-theme] .answer-card,
+:root[data-avarix-theme] .message.assistant,:root[data-avarix-theme] .visual-panel,
+:root[data-avarix-theme] .visual-card,:root[data-avarix-theme] .composer,:root[data-avarix-theme] .welcome {
+ background:var(--av-theme-surface)!important;
+}
+:root[data-avarix-theme] .quick,:root[data-avarix-theme] .composer-main,
+:root[data-avarix-theme] .visual-content,:root[data-avarix-theme] .profile-summary,
+:root[data-avarix-theme] input,:root[data-avarix-theme] textarea,:root[data-avarix-theme] select {
+ background:var(--av-theme-alt)!important;
+}
+:root[data-avarix-theme] .send,:root[data-avarix-theme] .profile-theme-select { background:var(--av-theme-accent)!important; }
+.profile-color-row { display:flex; align-items:center; gap:10px; padding:8px 12px; color:inherit; font-size:12px; }
+.profile-color-label { white-space:nowrap; }
+#avarix-theme-hue { flex:1; min-width:72px; accent-color:var(--av-theme-accent,#286b9b); cursor:pointer; }
+.profile-color-swatch { width:18px; height:18px; flex:0 0 18px; border:1px solid rgba(100,110,120,.55); border-radius:4px; }
+
+
+/* =========================================================
+   AVARIX UI REFINEMENT — full theme coverage, mobile controls,
+   visible profile initials, and composer positioning.
+   ========================================================= */
+
+/* Keep the application in a viewport-height flex column so the
+   composer remains at the bottom while the workspace scrolls. */
+html, body {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+}
+body { min-height: 100dvh; }
+.shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.workspace {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  min-width: 0;
+}
+.composer {
+  position: relative;
+  z-index: 30;
+  flex: 0 0 auto !important;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+
+/* The colour swatch shares the label row; the range control gets
+   the full second row for a longer, easier-to-use slider. */
+.profile-color-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 20px;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 7px;
+  width: 100%;
+  padding: 9px 12px 11px;
+}
+.profile-color-label { grid-column: 1; grid-row: 1; }
+.profile-color-swatch { grid-column: 2; grid-row: 1; }
+#avarix-theme-hue {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 22px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  accent-color: var(--av-theme-accent, #286b9b);
+  cursor: pointer;
+}
+#avarix-theme-hue::-webkit-slider-runnable-track {
+  height: 7px;
+  border: 1px solid color-mix(in srgb, var(--av-theme-accent, #286b9b) 30%, var(--av-theme-surface, #fff));
+  border-radius: 999px;
+  background: linear-gradient(90deg,
+    hsl(0 72% 52%), hsl(60 72% 52%), hsl(120 62% 43%),
+    hsl(180 68% 42%), hsl(240 72% 56%), hsl(300 68% 50%), hsl(360 72% 52%));
+}
+#avarix-theme-hue::-moz-range-track {
+  height: 7px;
+  border: 1px solid color-mix(in srgb, var(--av-theme-accent, #286b9b) 30%, var(--av-theme-surface, #fff));
+  border-radius: 999px;
+  background: linear-gradient(90deg,
+    hsl(0 72% 52%), hsl(60 72% 52%), hsl(120 62% 43%),
+    hsl(180 68% 42%), hsl(240 72% 56%), hsl(300 68% 50%), hsl(360 72% 52%));
+}
+#avarix-theme-hue::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border: 2px solid var(--av-theme-surface, #fff);
+  border-radius: 50%;
+  background: var(--av-theme-accent, #286b9b);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--av-theme-text, #202d3a) 35%, transparent);
+}
+#avarix-theme-hue::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--av-theme-surface, #fff);
+  border-radius: 50%;
+  background: var(--av-theme-accent, #286b9b);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--av-theme-text, #202d3a) 35%, transparent);
+}
+#avarix-theme-hue:focus-visible { outline: 2px solid var(--av-theme-accent, #286b9b); outline-offset: 3px; }
+
+/* Profile initials: do not inherit transparent/low-contrast text from
+   theme-specific button rules. Apply to both header and dropdown avatars. */
+.profile-trigger {
+  overflow: visible;
+  background: var(--av-theme-alt, #e6edf4) !important;
+  border: 1px solid var(--av-theme-accent, #286b9b) !important;
+}
+.profile-initials,
+.profile-initials-small {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  color: var(--av-theme-accent, #245b82) !important;
+  background: var(--av-theme-alt, #e6edf4) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+  font-weight: 800 !important;
+}
+
+/* Apply the palette to real AVARIX structure, including the welcome
+   capabilities, quick prompts, source sections, and nested controls. */
+:root[data-avarix-theme] .shell,
+:root[data-avarix-theme] .workspace,
+:root[data-avarix-theme] .conversation,
+:root[data-avarix-theme] .chat {
+  background: var(--av-theme-bg) !important;
+  color: var(--av-theme-text, var(--av-text, #202d3a)) !important;
+}
+:root[data-avarix-theme] .topbar {
+  background: var(--av-theme-header) !important;
+  color: var(--av-theme-text, var(--av-text, #202d3a)) !important;
+  border-color: var(--av-border, transparent) !important;
+}
+:root[data-avarix-theme] .welcome,
+:root[data-avarix-theme] .answer-card,
+:root[data-avarix-theme] .profile-dropdown,
+:root[data-avarix-theme] .visual-panel,
+:root[data-avarix-theme] .visual-card,
+:root[data-avarix-theme] .capability-card,
+:root[data-avarix-theme] .capabilities > *,
+:root[data-avarix-theme] .quick,
+:root[data-avarix-theme] .quick-question,
+:root[data-avarix-theme] .composer {
+  background: var(--av-theme-surface) !important;
+  color: var(--av-theme-text, var(--av-text, #202d3a)) !important;
+  border-color: var(--av-border, transparent) !important;
+}
+:root[data-avarix-theme] .composer-main,
+:root[data-avarix-theme] .composer textarea,
+:root[data-avarix-theme] .profile-summary,
+:root[data-avarix-theme] .source-item,
+:root[data-avarix-theme] .key-point,
+:root[data-avarix-theme] .quick button,
+:root[data-avarix-theme] .capability-card,
+:root[data-avarix-theme] input:not([type="range"]),
+:root[data-avarix-theme] textarea,
+:root[data-avarix-theme] select {
+  background: var(--av-theme-alt) !important;
+  color: var(--av-theme-text, var(--av-text, #202d3a)) !important;
+  border-color: var(--av-border, transparent) !important;
+}
+:root[data-avarix-theme] .profile-identity strong,
+:root[data-avarix-theme] .profile-identity small,
+:root[data-avarix-theme] .profile-theme-label,
+:root[data-avarix-theme] .profile-color-label,
+:root[data-avarix-theme] .composer-hint,
+:root[data-avarix-theme] .input-counter,
+:root[data-avarix-theme] .answer-body,
+:root[data-avarix-theme] .welcome p,
+:root[data-avarix-theme] .quick,
+:root[data-avarix-theme] .source-card {
+  color: var(--av-theme-text, var(--av-text, #202d3a)) !important;
+}
+:root[data-avarix-theme] .send,
+:root[data-avarix-theme] .profile-theme-select,
+:root[data-avarix-theme] .composer-tool.active {
+  background: var(--av-theme-accent) !important;
+  color: #fff !important;
+  border-color: var(--av-theme-accent) !important;
+}
+:root[data-avarix-theme="glassmorphism"] .welcome,
+:root[data-avarix-theme="glassmorphism"] .capability-card,
+:root[data-avarix-theme="glassmorphism"] .quick,
+:root[data-avarix-theme="glassmorphism"] .answer-card {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Hue-driven foreground is derived from the fixed theme ladder. */
+:root[data-avarix-theme="retro-futurism"],
+:root[data-avarix-theme="maximalism"],
+:root[data-avarix-theme="glassmorphism"] {
+  --av-theme-text: #f1f5fb;
+}
+:root[data-avarix-theme="arctic-white"],
+:root[data-avarix-theme="claymorphism"],
+:root[data-avarix-theme="minimalism"],
+:root[data-avarix-theme="neobrutalism"],
+:root[data-avarix-theme="constructivism"] {
+  --av-theme-text: #202d3a;
+}
+
+/* Mobile: retain a fixed viewport shell; let the conversation scroll
+   above the composer, and keep the profile controls within the screen. */
+@media (max-width: 700px) {
+  html, body { height: 100%; min-height: 0; overflow: hidden; }
+  .shell {
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+  .workspace {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  .conversation { min-height: 0 !important; }
+  .composer {
+    position: relative !important;
+    flex: 0 0 auto !important;
+    padding: 8px 9px max(10px, env(safe-area-inset-bottom)) !important;
+    margin-top: 0 !important;
+  }
+  .profile-dropdown {
+    right: 0;
+    width: min(300px, calc(100vw - 20px));
+    max-height: min(72dvh, 520px);
+    overflow-y: auto;
+  }
+  .profile-color-row { padding-inline: 10px; }
+  #avarix-theme-hue { min-height: 28px; touch-action: pan-x; }
+  .profile-trigger, .profile-initials { flex-shrink: 0; }
+}
+
+/* =========================================================
+   FINAL TARGETED FIX — theme-aware header and visible composer
+   ========================================================= */
+
+/* Header: theme every header control and text element, not just
+   the topbar container. Keep the logo artwork itself untouched. */
+:root[data-avarix-theme] .topbar {
+  background: var(--av-theme-header) !important;
+  color: var(--av-theme-text, var(--av-text, #202d3a)) !important;
+  border-color: var(--av-border, transparent) !important;
+}
+:root[data-avarix-theme] .topbar :is(h1,h2,h3,p,span,small,strong,em,label,i) {
+  color: inherit !important;
+}
+:root[data-avarix-theme] .topbar :is(button,a,[role="button"]) {
+  color: var(--av-theme-text, var(--av-text, #202d3a)) !important;
+  background: var(--av-theme-surface) !important;
+  border-color: var(--av-border, transparent) !important;
+  box-shadow: var(--av-shadow, none);
+}
+:root[data-avarix-theme] .topbar :is(button,a,[role="button"]):hover {
+  background: var(--av-theme-alt) !important;
+}
+:root[data-avarix-theme] .topbar .profile-trigger,
+:root[data-avarix-theme] .topbar .profile-initials {
+  background: var(--av-theme-alt) !important;
+  color: var(--av-theme-accent) !important;
+  border-color: var(--av-theme-accent) !important;
+}
+:root[data-avarix-theme] .topbar img {
+  /* Preserve the actual AVARIX logo image, rather than tinting it. */
+  filter: none !important;
+}
+:root[data-avarix-theme] .profile-dropdown {
+  background: var(--av-theme-surface) !important;
+  color: var(--av-theme-text, var(--av-text, #202d3a)) !important;
+  border-color: var(--av-border, transparent) !important;
+}
+:root[data-avarix-theme] .profile-dropdown :is(button,a,select,label,span,strong,small) {
+  color: inherit;
+}
+:root[data-avarix-theme] .profile-dropdown .profile-theme-select {
+  background: var(--av-theme-accent) !important;
+  color: #fff !important;
+}
+
+/* Composer: anchor it to the visible viewport bottom, independent
+   of the height/content of the conversation above it. */
+.shell { position: relative; }
+.composer {
+  position: fixed !important;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+.workspace {
+  padding-bottom: 112px !important;
+  scroll-padding-bottom: 112px;
+}
+@media (max-width: 700px) {
+  .composer {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100% !important;
+    padding: 8px 9px max(10px, env(safe-area-inset-bottom)) !important;
+  }
+  .workspace {
+    padding-bottom: 124px !important;
+    scroll-padding-bottom: 124px;
+  }
+}

@@ -2403,43 +2403,60 @@
 })();
 
 // ================================================================
-// AVARIX appearance preference (device-local)
+// AVARIX appearance preference and per-theme hue customization
 // ================================================================
 (() => {
-  const STORAGE_KEY = "avarix-appearance-theme";
-  const allowed = new Set([
-    "arctic-white", "claymorphism", "minimalism", "neobrutalism",
-    "glassmorphism", "maximalism", "constructivism", "retro-futurism"
-  ]);
-
-  const applyTheme = (theme) => {
+  const THEME_KEY = "avarix-appearance-theme";
+  const HUE_PREFIX = "avarix-theme-hue:";
+  const defaults = {
+    "arctic-white": 210, "claymorphism": 24, "minimalism": 210,
+    "neobrutalism": 45, "glassmorphism": 207, "maximalism": 307,
+    "constructivism": 12, "retro-futurism": 195
+  };
+  const allowed = new Set(Object.keys(defaults));
+  const root = document.documentElement;
+  const readHue = theme => {
+    try {
+      const value = Number(localStorage.getItem(HUE_PREFIX + theme));
+      return Number.isFinite(value) && value >= 0 && value <= 359 ? value : defaults[theme];
+    } catch (_) { return defaults[theme]; }
+  };
+  const applyHue = (theme, hue) => {
+    const safe = Math.max(0, Math.min(359, Number(hue) || 0));
+    root.style.setProperty("--av-theme-hue", String(safe));
+    const slider = document.getElementById("avarix-theme-hue");
+    const swatch = document.getElementById("avarix-theme-swatch");
+    if (slider) slider.value = String(safe);
+    if (swatch) swatch.style.backgroundColor = `hsl(${safe} 72% 48%)`;
+  };
+  const applyTheme = theme => {
     const selected = allowed.has(theme) ? theme : "arctic-white";
-    document.documentElement.dataset.avarixTheme = selected;
+    root.dataset.avarixTheme = selected;
     const selector = document.getElementById("avarix-theme-select");
     if (selector && selector.value !== selected) selector.value = selected;
+    applyHue(selected, readHue(selected));
   };
-
-  const initThemeSelector = () => {
+  const init = () => {
     let saved = "arctic-white";
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
+      const stored = localStorage.getItem(THEME_KEY);
       if (stored && allowed.has(stored)) saved = stored;
     } catch (_) {}
     applyTheme(saved);
-
     const selector = document.getElementById("avarix-theme-select");
-    if (selector) {
-      selector.addEventListener("change", () => {
-        const theme = allowed.has(selector.value) ? selector.value : "arctic-white";
-        applyTheme(theme);
-        try { localStorage.setItem(STORAGE_KEY, theme); } catch (_) {}
+    if (selector) selector.addEventListener("change", () => {
+      const theme = allowed.has(selector.value) ? selector.value : "arctic-white";
+      applyTheme(theme);
+      try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+    });
+    const slider = document.getElementById("avarix-theme-hue");
+    if (slider) {
+      slider.addEventListener("input", () => applyHue(root.dataset.avarixTheme || "arctic-white", slider.value));
+      slider.addEventListener("change", () => {
+        try { localStorage.setItem(HUE_PREFIX + (root.dataset.avarixTheme || "arctic-white"), slider.value); } catch (_) {}
       });
     }
   };
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initThemeSelector, { once: true });
-  } else {
-    initThemeSelector();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
 })();
