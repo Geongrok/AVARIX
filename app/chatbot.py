@@ -18,8 +18,8 @@ Routing contract:
 - If DB misses and the request is a calculation, use AeroCalc.
 - Otherwise use a reusable web-answer cache, then fresh web search.
 - Fresh web answers may use the LLM for answer synthesis.
-- Up to 100 completed turns are retained in the active in-memory session.
-- No global or persistent conversation history is used.
+- Exactly one previous completed turn is retained per session for follow-ups.
+- No global conversation history is used.
 - DB answerability and enrichment are deterministic/local to keep the DB path
   fast and prevent an LLM from overruling curated evidence.
 """
@@ -78,7 +78,7 @@ DB_CONTEXT_MAX_CHUNKS = 8
 # A sufficiently answerable DB hit is terminal: no web search and no OpenRouter
 # generation. Thin/partial DB hits are expanded locally from nearby same-document
 # chunks; if still insufficient, routing continues to cache/AeroCalc/web.
-# Conversation memory is session-scoped, bounded, and never persisted.
+# Conversation memory is exactly one previous completed turn per session.
 
 
 class ChatBot:
@@ -104,7 +104,7 @@ class ChatBot:
             max_results=int(
                 os.getenv(
                     "AVARIX_IMAGE_RESULTS",
-                    "4",
+                    "12",
                 )
             ),
         )
@@ -121,9 +121,8 @@ class ChatBot:
             os.path.join(self.kb.cache_dir, "web_answers.json")
         )
 
-        # Active-session conversation memory only; never written to disk.
+        # One previous turn per session. Never use a global conversation history.
         self._memory = {}
-        self._memory_last_seen = {}
         # Incomplete engineering calculations are retained separately from completed-turn memory.
         self._pending_calculations = {}
 
@@ -659,140 +658,79 @@ class ChatBot:
     # ============================================================
 
     @staticmethod
+    def _is_image_only_request(question: str) -> bool:
+        """Detect requests whose primary output must be images only."""
+        q = re.sub(r"\\s+", " ", (question or "").lower()).strip()
+        if not q:
+            return False
+
+        image_action = re.search(
+            r"\\b(?:show|display|give|find|search|fetch|provide|"
+            r"send| bring)\\b",
+            q,
+        )
+        image_noun = re.search(
+            r"\\b(?:images?|pictures?|photos?|photographs?|"
+            r"visuals?)\\b",
+            q,
+        )
+        return bool(image_action and image_noun)
+
+    @staticmethod
     def _should_search_visuals(
         question: str,
         is_calculation: bool = False,
     ) -> bool:
-
+        """Retrieve supporting visuals by default for non-calculation questions."""
         if is_calculation:
             return False
 
-        q = re.sub(
-            r"\s+",
-            " ",
-            (question or "").lower(),
-        ).strip()
-
+        q = re.sub(r"\\s+", " ", (question or "").lower()).strip()
         if not q:
             return False
 
-        # Provenance questions do not need visuals.
+        # Explicit image requests are handled by the dedicated image-only route.
+        if ChatBot._is_image_only_request(q):
+            return False
+
+        # These request types are poorly served by static images.
         if re.search(
-            r"\b(?:source|sources|reference|references|"
-            r"citation|cite|where did you get|"
-            r"which page|which document)\b",
+            r"\\b(?:source|sources|reference|references|citation|cite|"
+            r"where did you get|which page|which document|latest|today|"
+            r"current|news|weather|price|stock|recent)\\b",
             q,
         ):
             return False
 
-        # Avoid visuals for time-sensitive questions.
-        if re.search(
-            r"\b(?:latest|today|current|news|weather|"
-            r"price|stock|recent)\b",
-            q,
-        ):
-            return False
+        # Default-on visual enrichment restores the original AVARIX behaviour:
+        # normal conceptual and factual answers can include related images.
+        return True
 
-        conceptual_cues = (
-            "what is",
-            "what are",
-            "explain",
-            "how does",
-            "how do",
-            "how is",
-            "why does",
-            "why is",
-            "where is it used",
-            "where are",
-            "application",
-            "applications",
-            "used for",
-            "used in",
-            "working principle",
-            "principle of",
-            "working of",
-            "components",
-            "component",
-            "types of",
-            "classification",
-            "difference between",
-            "compare",
-            "comparison",
-            "structure of",
-            "diagram",
-            "schematic",
-            "example of",
-        )
-
-        if any(
-            cue in q
-            for cue in conceptual_cues
-        ):
-            return True
-
-        aerospace_terms = (
-            "mach",
-            "airfoil",
-            "wing",
-            "lift",
-            "drag",
-            "boundary layer",
-            "shock wave",
-            "pitot",
-            "reynolds",
-            "compressible flow",
-            "incompressible flow",
-            "nozzle",
-            "rocket",
-            "propulsion",
-            "turbine",
-            "compressor",
-            "aircraft",
-            "uav",
-            "stability",
-            "fem",
-            "finite element",
-            "stress",
-            "strain",
-            "wind tunnel",
-            "flight",
-            "aerodynamics",
-        )
-
-        return any(
-            term in q
-            for term in aerospace_terms
-        )
-    
     @staticmethod
-    def _visual_query(question: str) -> str:
+    def _visual_query(question: str, image_only: bool = False) -> str:
+        q = re.sub(r"\\s+", " ", (question or "").strip())
 
+        # Remove conversational wrappers and explicit image-request language.
         q = re.sub(
-            r"\s+",
-            " ",
-            (question or "").strip(),
-        )
-
-        q = re.sub(
-            r"^(?:what\s+is|what\s+are|explain|"
-            r"describe|tell\s+me\s+about)\s+",
+            r"^(?:please\\s+)?(?:show|display|give|find|search|fetch|provide|send)\\s+"
+            r"(?:me\\s+)?(?:some\\s+)?(?:images?|pictures?|photos?|photographs?|visuals?)"
+            r"(?:\\s+of)?\\s*",
             "",
             q,
             flags=re.I,
         )
-
         q = re.sub(
-            r"\b(?:where\s+is\s+it\s+used|"
-            r"where\s+is\s+it\s+applied|"
-            r"what\s+are\s+its\s+applications)\b",
-            "applications",
+            r"^(?:what\\s+is|what\\s+are|explain|describe|tell\\s+me\\s+about)\\s+",
+            "",
             q,
             flags=re.I,
         )
+        q = re.sub(r"[?!.]+$", "", q).strip()
 
-        return (
-            f"{q} aerospace engineering technical diagram"
-        )[:320]
+        if not image_only:
+            q = f"{q} aerospace engineering technical diagram"
+
+        return q[:320]
 
     # ============================================================
     # DATABASE SEARCH
@@ -810,10 +748,7 @@ class ChatBot:
         ):
             return []
 
-        if not self.images.available:
-            return []
-
-        query = self._visual_query(question)
+        query = self._visual_query(question, image_only=False)
 
         t0 = time.perf_counter()
 
@@ -1175,10 +1110,7 @@ class ChatBot:
     # LOCAL INTENT + STRUCTURED CONVERSATIONAL MEMORY
     # ============================================================
 
-    MAX_MEMORY_TURNS = 100
-    MAX_CONTEXT_TURNS = 30
-    MEMORY_TTL_SECONDS = 2 * 60 * 60
-    MAX_ACTIVE_SESSIONS = 500
+    MAX_MEMORY_TURNS = 5
 
     @staticmethod
     def _is_time_dependent(question: str) -> bool:
@@ -1266,12 +1198,10 @@ class ChatBot:
         return q[:180]
 
     def _save_memory(self, session_id: str, result: Dict) -> None:
-        """Keep completed exchanges in RAM for this active session only."""
+        """Keep a rolling window of at most five completed turns."""
         sid = str(session_id or "default").strip() or "default"
-        now = time.monotonic()
-        self._prune_memory(now)
+
         history = self._memory.setdefault(sid, [])
-        self._memory_last_seen[sid] = now
         history.append({
             "question": result.get("_question", ""),
             "resolved_query": result.get("_resolved_query", result.get("_question", "")),
@@ -1288,35 +1218,15 @@ class ChatBot:
         if len(history) > self.MAX_MEMORY_TURNS:
             del history[:-self.MAX_MEMORY_TURNS]
 
-    def _prune_memory(self, now=None):
-        """Expire abandoned sessions and cap RAM use; this never touches persistent data."""
-        now = time.monotonic() if now is None else now
-        expired = [sid for sid, seen in self._memory_last_seen.items()
-                   if now - seen > self.MEMORY_TTL_SECONDS]
-        for sid in expired:
-            self._memory.pop(sid, None)
-            self._memory_last_seen.pop(sid, None)
-            self._pending_calculations.pop(sid, None)
-        if len(self._memory) > self.MAX_ACTIVE_SESSIONS:
-            oldest = sorted(self._memory_last_seen, key=self._memory_last_seen.get)
-            for sid in oldest[:len(self._memory) - self.MAX_ACTIVE_SESSIONS]:
-                self._memory.pop(sid, None)
-                self._memory_last_seen.pop(sid, None)
-                self._pending_calculations.pop(sid, None)
-
     def _get_memory(self, session_id: str):
         sid = str(session_id or "default").strip() or "default"
-        now = time.monotonic()
-        self._prune_memory(now)
-        if sid in self._memory:
-            self._memory_last_seen[sid] = now
         return self._memory.get(sid, [])
 
     @staticmethod
     def _compact_memory(history):
         """Return only the context needed for query resolution."""
         compact = []
-        for i, turn in enumerate(history[-ChatBot.MAX_CONTEXT_TURNS:], 1):
+        for i, turn in enumerate(history[-ChatBot.MAX_MEMORY_TURNS:], 1):
             compact.append({
                 "turn": i,
                 "question": turn.get("question", ""),
@@ -1352,7 +1262,6 @@ class ChatBot:
             return question, None
 
         previous = history[-1]
-        previous_answer = previous.get("answer", "")
         previous_topic = previous.get("topic") or previous.get("resolved_query") or previous.get("question", "")
         q = re.sub(r"\s+", " ", question).strip()
 
@@ -1560,25 +1469,20 @@ class ChatBot:
         pending_reply = bool(
             pending
             and pending_value
-            and pending.get("kind") in {"mach_tas", "reynolds_velocity"}
+            and pending.get("kind") == "mach_tas"
         )
         if pending_reply:
             value, unit = pending_value.groups()
             unit = unit or pending.get("default_unit", "m/s")
-            if pending.get("kind") == "reynolds_velocity":
-                resolved_question = (
-                    f"{pending['original_question']} velocity {value} {unit}"
-                )
-            else:
-                resolved_question = (
-                    f"{pending['original_question']} "
-                    f"true airspeed {value} {unit}"
-                )
+            resolved_question = (
+                f"{pending['original_question']} "
+                f"true airspeed {value} {unit}"
+            )
             topic = pending.get("topic")
             is_pending_completion = True
             print(
                 f"[MEMORY] pending calculation resumed "
-                f"kind={pending.get('kind')} value={value} {unit}",
+                f"kind=mach_tas value={value} {unit}",
                 flush=True,
             )
         else:
@@ -1603,6 +1507,54 @@ class ChatBot:
 
         is_calculation = self._is_explicit_calculation_request(resolved_question)
         time_dependent = self._is_time_dependent(resolved_question)
+
+        # Explicit image requests are a separate output mode: skip database,
+        # answer-cache, calculator and ordinary web-answer generation entirely.
+        if self._is_image_only_request(question):
+            image_query = self._visual_query(question, image_only=True)
+            t0 = time.perf_counter()
+            visuals = self.images.search(
+                image_query,
+                max_results=self.images.max_results,
+            )
+            self._perf(
+                f"image_only_search ({len(visuals)} results)",
+                time.perf_counter() - t0,
+            )
+            if not visuals:
+                image_message = (
+                    "I couldn't retrieve images for this request right now. "
+                    "Please try a more specific subject or try again shortly."
+                )
+            else:
+                image_message = ""
+            result = {
+                "answer": image_message,
+                "case": 7,
+                "source": "image_search",
+                "db_results": [],
+                "problem_evidence": [],
+                "web_results": [],
+                "aerocalc": None,
+                "structured": None,
+                "visuals": visuals,
+                "image_only": True,
+                "mode": self.llm.mode,
+                "_question": question,
+                "_resolved_query": image_query,
+                "_topic": topic or self._memory_topic({
+                    "question": image_query,
+                }),
+            }
+            self._save_memory(session_id, result)
+            self._perf(
+                "TOTAL",
+                time.perf_counter() - request_started,
+            )
+            return {
+                k: v for k, v in result.items()
+                if not k.startswith("_")
+            }
 
         # ---------------------------------------------------------------
         # 1. KNOWLEDGE-BASE INDEX
@@ -1959,26 +1911,9 @@ class ChatBot:
                     and re.search(r"\bmach(?:\s+number)?\b", resolved_question, re.I)
                     and any("true airspeed" in str(item).lower() for item in (calc.get("suggestions") or []))
                 )
-                is_reynolds_velocity_prompt = (
-                    calc.get("matched")
-                    and calc.get("calculator", {}).get("id") == "dimensionless-numbers"
-                    and re.search(r"\\breynolds\\b", resolved_question, re.I)
-                    and any("velocity" in str(item).lower() for item in (calc.get("suggestions") or []))
-                )
                 if is_mach_tas_prompt:
                     self._pending_calculations[sid] = {
                         "kind": "mach_tas",
-                        "original_question": (
-                            pending.get("original_question")
-                            if is_pending_completion and pending
-                            else question
-                        ),
-                        "topic": topic or self._memory_topic({"question": resolved_question}),
-                        "default_unit": "m/s",
-                    }
-                elif is_reynolds_velocity_prompt:
-                    self._pending_calculations[sid] = {
-                        "kind": "reynolds_velocity",
                         "original_question": (
                             pending.get("original_question")
                             if is_pending_completion and pending

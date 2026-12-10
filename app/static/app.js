@@ -28,12 +28,19 @@
        Session
        -------------------------------------------------------- */
 
-    // A page load is a new conversational-memory session. Authentication
-    // remains in its separate server cookie; this ID is never persisted.
-    const sessionId =
-        (window.crypto && crypto.randomUUID)
-            ? crypto.randomUUID()
-            : `avarix-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    let sessionId = sessionStorage.getItem("intellex_session_id");
+
+    if (!sessionId) {
+        sessionId =
+            (window.crypto && crypto.randomUUID)
+                ? crypto.randomUUID()
+                : `avarix-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+        sessionStorage.setItem(
+            "intellex_session_id",
+            sessionId
+        );
+    }
 
     /* --------------------------------------------------------
        State
@@ -105,6 +112,7 @@
                     headers: { "Content-Type": "application/json" }, body: "{}"
                 });
                 if (!response.ok) throw new Error("Logout failed");
+                sessionStorage.removeItem("intellex_session_id");
                 window.location.replace("/");
             } catch (error) {
                 console.error("AVARIX logout failed:", error);
@@ -963,7 +971,7 @@
                 return null;
             })
             .filter(Boolean)
-            .slice(0, 8);
+            .slice(0, 20);
     }
 
     function renderVisualPanel(result, answerContainer = null) {
@@ -1003,7 +1011,7 @@
         target.innerHTML = `
             <div class="visual-panel-header">
                 <span class="visual-kicker">
-                    Related Visuals
+                    ${result.image_only ? "Images" : "Related Visuals"}
                 </span>
 
                 <span class="visual-count">
@@ -1549,9 +1557,14 @@
                     ${escapeHtml(initialsFromName(currentUser?.name))}
                 </div>
 
-                <div class="message-bubble question-summary">
-                    ${formatText(text)}
-                </div>
+                <details class="question-details" open>
+                    <summary class="message-bubble question-summary">
+                        ${formatText(text)}
+                    </summary>
+                    <div class="question-details-body">
+                        ${formatText(text)}
+                    </div>
+                </details>
             </div>
         `;
 
@@ -1618,7 +1631,7 @@
                     <div class="answer-card">
                       <details class="answer-details" open>
                         <summary class="answer-details-summary">
-                            <span>Answer and supporting material</span>
+                            <span>${result.image_only ? "Image results" : "Answer and supporting material"}</span>
                             <span class="answer-details-hint">Expand / collapse</span>
                         </summary>
 
@@ -1635,9 +1648,11 @@
                             </div>
                         </div>
 
-                        <div class="answer-content">
-                            ${content}
-                        </div>
+                        ${
+                            result.image_only
+                                ? (answer ? `<div class="answer-content">${content}</div>` : "")
+                                : `<div class="answer-content">${content}</div>`
+                        }
 
                         ${
                             aeroCalc
@@ -1646,14 +1661,17 @@
                         }
 
                         ${
-                            sources
+                            !result.image_only && sources
                                 ? sources
                                 : ""
                         }
 
                         <div class="answer-visuals"></div>
 
-                        <div class="answer-actions">
+                        ${
+                            result.image_only
+                                ? ""
+                                : `                        <div class="answer-actions">
                             <button
                                 type="button"
                                 class="answer-action"
@@ -1662,7 +1680,8 @@
                             >
                                 Copy
                             </button>
-                        </div>
+                        </div>`
+                        }
                       </details>
                     </div>
                 </div>

@@ -33,7 +33,7 @@ class ImageSearch:
         "duckduckgo",
     }
 
-    DEFAULT_MAX_RESULTS = 4
+    DEFAULT_MAX_RESULTS = 12
     DEFAULT_TIMEOUT = 6
 
     # Conservative filters for obvious non-technical or unsuitable results.
@@ -172,7 +172,7 @@ class ImageSearch:
             1,
             min(
                 int(max_results),
-                8,
+                20,
             ),
         )
 
@@ -275,6 +275,12 @@ class ImageSearch:
                 self._backend_name = (
                     f"ddgs:{self.backend}"
                 )
+
+            print(
+                "[IMAGE SEARCH] initialized "
+                f"backend={self._backend_name}",
+                flush=True,
+            )
 
         except Exception as exc:
             self._ddgs = None
@@ -775,7 +781,7 @@ class ImageSearch:
             "generator": "search",
             "gsrsearch": commons_query,
             "gsrnamespace": 6,
-            "gsrlimit": min(max_results * 3, 20),
+            "gsrlimit": min(max_results * 3, 50),
             "prop": "imageinfo",
             "iiprop": "url|size|mime",
             "iiurlwidth": 800,
@@ -912,7 +918,7 @@ class ImageSearch:
                 1,
                 min(
                     int(requested),
-                    8,
+                    20,
                 ),
             )
 
@@ -931,10 +937,10 @@ class ImageSearch:
             # an empty visual rail.
             candidate_limit = min(
                 max(
-                    requested * 4,
-                    requested + 4,
+                    requested * 3,
+                    requested + 8,
                 ),
-                16,
+                60,
             )
 
             kwargs = {
