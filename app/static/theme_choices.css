@@ -800,3 +800,135 @@ body { min-height: 100dvh; }
 :root[data-avarix-theme] .composer textarea,
 :root[data-avarix-theme] .quick,
 :root[data-avarix-theme] .visual-content { background: var(--av-theme-alt) !important; }
+
+
+/* ================================================================
+   ACCESSIBILITY + MOBILE POLISH
+   Scoped to theme surfaces, account panel, header and composer.
+   The existing answer-card layout and spacing are intentionally
+   left unchanged; only answer text foreground contrast is corrected.
+   ================================================================ */
+
+/* Stable foreground tokens: dark theme families use light text,
+   light theme families use dark text regardless of selected hue. */
+:root[data-avarix-theme="maximalism"] {
+  --av-theme-text: #fff4f8;
+  --av-theme-muted: #ead3df;
+  --av-theme-line: rgba(255, 235, 245, .38);
+}
+:root[data-avarix-theme="glassmorphism"] {
+  --av-theme-text: #f4f8ff;
+  --av-theme-muted: #d6e4f4;
+  --av-theme-line: rgba(226, 240, 255, .42);
+}
+:root[data-avarix-theme="retro-futurism"] {
+  --av-theme-text: #eff7ff;
+  --av-theme-muted: #c3d8f0;
+  --av-theme-line: rgba(165, 205, 245, .38);
+}
+:root[data-avarix-theme="arctic-white"],
+:root[data-avarix-theme="claymorphism"],
+:root[data-avarix-theme="minimalism"],
+:root[data-avarix-theme="neobrutalism"],
+:root[data-avarix-theme="constructivism"] {
+  --av-theme-text: #202a35;
+  --av-theme-muted: #526170;
+}
+
+/* Apply readable foregrounds to nested answer copy without changing
+   answer-card geometry, typography scale, expansion or content. */
+:root[data-avarix-theme="maximalism"] .answer-body,
+:root[data-avarix-theme="glassmorphism"] .answer-body,
+:root[data-avarix-theme="retro-futurism"] .answer-body {
+  color: var(--av-theme-text) !important;
+}
+:root[data-avarix-theme="maximalism"] .answer-body :is(p, li, ul, ol, strong, b, em, span, h1, h2, h3, h4),
+:root[data-avarix-theme="glassmorphism"] .answer-body :is(p, li, ul, ol, strong, b, em, span, h1, h2, h3, h4),
+:root[data-avarix-theme="retro-futurism"] .answer-body :is(p, li, ul, ol, strong, b, em, span, h1, h2, h3, h4) {
+  color: inherit !important;
+}
+:root[data-avarix-theme="maximalism"] .answer-body a,
+:root[data-avarix-theme="glassmorphism"] .answer-body a,
+:root[data-avarix-theme="retro-futurism"] .answer-body a {
+  color: #9edcff !important;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+/* Account menu is a foreground surface, never a see-through overlay.
+   Keep Glassmorphism visually soft, but make this functional panel
+   opaque so text is not mixed with scrolling conversation content. */
+:root[data-avarix-theme] .profile-dropdown {
+  opacity: 1 !important;
+  background: var(--av-theme-surface) !important;
+  isolation: isolate;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--av-theme-line, var(--av-border, #cbd5df)) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .20) !important;
+}
+:root[data-avarix-theme="glassmorphism"] .profile-dropdown {
+  background: hsl(var(--av-theme-hue, 207) 38% 23%) !important;
+}
+:root[data-avarix-theme] .profile-dropdown :is(.profile-theme-label, .profile-color-label,
+  .profile-identity strong, .profile-identity small, .profile-logout) {
+  color: var(--av-theme-text) !important;
+}
+:root[data-avarix-theme] .profile-divider {
+  border-color: var(--av-theme-line, var(--av-border, #cbd5df)) !important;
+}
+
+/* Header controls retain their shape, but text, icon and border contrast
+   now follow the theme rather than inherited browser/default colours. */
+:root[data-avarix-theme] .topbar .account-link,
+:root[data-avarix-theme] .topbar .topbar-actions button,
+:root[data-avarix-theme] .topbar .profile-trigger {
+  color: var(--av-theme-text) !important;
+  border-color: var(--av-theme-line, var(--av-border, #cbd5df)) !important;
+}
+:root[data-avarix-theme] .topbar .brand-copy :is(h1, p, small) {
+  color: var(--av-theme-text) !important;
+}
+:root[data-avarix-theme] .topbar .brand-copy p,
+:root[data-avarix-theme] .topbar .brand-copy small {
+  color: var(--av-theme-muted, var(--av-theme-text)) !important;
+}
+
+/* Composer: keep the existing fixed mobile position and dimensions.
+   Improve only the text/input contrast and subtle separation line. */
+:root[data-avarix-theme] .composer {
+  border-top: 1px solid var(--av-theme-line, var(--av-border, #cbd5df)) !important;
+}
+:root[data-avarix-theme] .composer textarea,
+:root[data-avarix-theme] .composer-main {
+  color: var(--av-theme-text) !important;
+  caret-color: var(--av-theme-accent) !important;
+}
+:root[data-avarix-theme] .composer textarea::placeholder {
+  color: var(--av-theme-muted, var(--av-theme-text)) !important;
+  opacity: .82;
+}
+:root[data-avarix-theme] .composer-hint,
+:root[data-avarix-theme] .input-counter {
+  color: var(--av-theme-muted, var(--av-theme-text)) !important;
+}
+
+/* Mobile-specific safety: keep the account panel above chat content,
+   inside the viewport, with a solid surface and usable touch controls. */
+@media (max-width: 700px) {
+  :root[data-avarix-theme] .profile-dropdown {
+    max-width: calc(100vw - 18px) !important;
+    background: var(--av-theme-surface) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  :root[data-avarix-theme="glassmorphism"] .profile-dropdown {
+    background: hsl(var(--av-theme-hue, 207) 38% 23%) !important;
+  }
+  :root[data-avarix-theme] .composer textarea {
+    font-size: 16px !important; /* prevents mobile Safari auto-zoom */
+  }
+  :root[data-avarix-theme] .topbar {
+    flex-shrink: 0;
+  }
+}
