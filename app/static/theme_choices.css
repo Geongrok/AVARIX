@@ -774,3 +774,29 @@ body { min-height: 100dvh; }
     color-scheme: light;
   }
 }
+
+
+/* Live hue customisation: force the swatch to display the selected hue. */
+.profile-color-swatch {
+  display: inline-block !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  background-color: hsl(var(--av-theme-hue, 210) 72% 48%) !important;
+  border: 1px solid hsl(var(--av-theme-hue, 210) 45% 35%) !important;
+}
+:root[data-avarix-theme] body,
+:root[data-avarix-theme] .shell,
+:root[data-avarix-theme] .workspace,
+:root[data-avarix-theme] .conversation,
+:root[data-avarix-theme] .chat { background: var(--av-theme-bg) !important; }
+:root[data-avarix-theme] .topbar { background: var(--av-theme-header) !important; }
+:root[data-avarix-theme] .profile-dropdown,
+:root[data-avarix-theme] .answer-card,
+:root[data-avarix-theme] .visual-card,
+:root[data-avarix-theme] .composer,
+:root[data-avarix-theme] .welcome { background: var(--av-theme-surface) !important; }
+:root[data-avarix-theme] .profile-summary,
+:root[data-avarix-theme] .composer-main,
+:root[data-avarix-theme] .composer textarea,
+:root[data-avarix-theme] .quick,
+:root[data-avarix-theme] .visual-content { background: var(--av-theme-alt) !important; }
