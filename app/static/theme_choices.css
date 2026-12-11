@@ -644,3 +644,133 @@ body { min-height: 100dvh; }
   }
 }
 
+
+
+/* ================================================================
+   MOBILE THEME APPLICATION FIX — scoped to phones/tablets only.
+   Desktop styling and geometry are intentionally left untouched.
+   ================================================================ */
+@media screen and (max-width: 700px) {
+  html, body {
+    background: var(--av-theme-bg, #eef2f6) !important;
+    color: var(--av-theme-text, #202d3a) !important;
+    color-scheme: light;
+  }
+  body, .shell, .workspace, .conversation, .chat,
+  .visual-content, .visual-panel {
+    background-color: var(--av-theme-bg, #eef2f6) !important;
+    color: var(--av-theme-text, #202d3a) !important;
+  }
+  .topbar {
+    background: var(--av-theme-header, #f7f9fb) !important;
+    color: var(--av-theme-text, #202d3a) !important;
+    border-color: var(--av-theme-line, #d5dee8) !important;
+  }
+  .topbar button, .topbar a, .topbar [role="button"] {
+    background: var(--av-theme-surface, #fff) !important;
+    color: var(--av-theme-text, #202d3a) !important;
+    border-color: var(--av-theme-line, #d5dee8) !important;
+  }
+  .topbar .profile-trigger, .topbar .profile-initials {
+    background: var(--av-theme-alt, #e6edf4) !important;
+    color: var(--av-theme-accent, #286b9b) !important;
+    border-color: var(--av-theme-accent, #286b9b) !important;
+  }
+  .brand-copy h1, .brand-copy p, .brand-copy small,
+  .status, .welcome h2, .welcome p, .capability,
+  .capability strong, .capability small, .quick-heading,
+  .answer-body, .answer-direct, .answer-brand,
+  .section-heading, .section-content, .source-card,
+  .visual-card, .composer-hint, .input-counter {
+    color: var(--av-theme-text, #202d3a) !important;
+  }
+  .welcome, .capability, .capabilities > *,
+  .quick, .quick-question, .answer-card, .typing-card,
+  .message-assistant .answer-card, .visual-card,
+  .profile-dropdown, .composer, .sources-block {
+    background: var(--av-theme-surface, #fff) !important;
+    color: var(--av-theme-text, #202d3a) !important;
+    border-color: var(--av-theme-line, #d5dee8) !important;
+  }
+  .message-user .message-bubble, .quick button,
+  .composer-main, .composer textarea, .profile-summary,
+  .profile-theme-select, .source-item, .key-point,
+  .answer-action, .visual-close {
+    background: var(--av-theme-alt, #e6edf4) !important;
+    color: var(--av-theme-text, #202d3a) !important;
+    border-color: var(--av-theme-line, #d5dee8) !important;
+  }
+  .send, .profile-theme-select {
+    background: var(--av-theme-accent, #286b9b) !important;
+    color: #fff !important;
+    border-color: var(--av-theme-accent, #286b9b) !important;
+  }
+  .profile-dropdown {
+    position: absolute !important;
+    top: calc(100% + 7px) !important;
+    right: 0 !important;
+    left: auto !important;
+    width: min(300px, calc(100vw - 20px)) !important;
+    max-width: calc(100vw - 20px) !important;
+    max-height: min(68dvh, 480px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    z-index: 300 !important;
+  }
+  .profile-color-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 20px !important;
+    grid-template-rows: auto auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .profile-color-label { grid-column: 1 !important; grid-row: 1 !important; }
+  .profile-color-swatch { grid-column: 2 !important; grid-row: 1 !important; }
+  #avarix-theme-hue {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 34px !important;
+    touch-action: pan-x !important;
+  }
+  .profile-theme-row { min-width: 0 !important; }
+  .profile-theme-select { width: min(150px, 55%) !important; max-width: 55% !important; }
+
+  /* Keep the question composer visible above Android/iOS browser controls. */
+  .composer {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 8px 9px max(10px, env(safe-area-inset-bottom)) !important;
+    box-sizing: border-box !important;
+    z-index: 250 !important;
+  }
+  .workspace {
+    padding-bottom: 132px !important;
+    scroll-padding-bottom: 132px !important;
+  }
+}
+
+/* Keep foreground readable for dark theme families on mobile. */
+@media screen and (max-width: 700px) {
+  :root[data-avarix-theme="glassmorphism"],
+  :root[data-avarix-theme="maximalism"],
+  :root[data-avarix-theme="retro-futurism"] {
+    color-scheme: dark;
+  }
+  :root[data-avarix-theme="arctic-white"],
+  :root[data-avarix-theme="claymorphism"],
+  :root[data-avarix-theme="minimalism"],
+  :root[data-avarix-theme="neobrutalism"],
+  :root[data-avarix-theme="constructivism"] {
+    color-scheme: light;
+  }
+}
