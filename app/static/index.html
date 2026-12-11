@@ -21,10 +21,13 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
   <link rel="stylesheet" href="/static/style.css">
   <link rel="stylesheet" href="/static/arctic_theme_overrides.css">
-  <link rel="stylesheet" href="/static/theme_choices.css?v=20261211-mobile-fix">
+  <link rel="stylesheet" href="/static/theme_choices.css">
+  <link rel="stylesheet" href="/static/minimalism_theme.css">
+  <link rel="stylesheet" href="/static/claymorphism_theme.css">
+  <link rel="stylesheet" href="/static/retro_futuristic_theme.css">
  
   <link rel="manifest" href="/static/manifest.json">
-  <meta name="theme-color" content="#f8fafc">
+  <meta name="theme-color" content="#e1eaee">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -83,22 +86,15 @@
               <span class="profile-theme-label"><span aria-hidden="true">◐</span> Appearance</span>
               <select id="avarix-theme-select" class="profile-theme-select" aria-label="Choose appearance theme">
                 <option value="arctic-white">Arctic White</option>
+                <option value="arctic-dark">Arctic Dark</option>
                 <option value="claymorphism">Claymorphism</option>
                 <option value="minimalism">Minimalism</option>
+                <option value="retro-futuristic">Retro-Futuristic</option>
                 <option value="neobrutalism">Neobrutalism</option>
                 <option value="glassmorphism">Glassmorphism</option>
-                <option value="maximalism">Maximalism</option>
-                <option value="constructivism">Constructivism</option>
-                <option value="retro-futurism">Retro-futurism</option>
               </select>
             </label>
-            <label class="profile-color-row" for="avarix-theme-hue">
-              <span class="profile-color-label">Theme colour</span>
-              <input id="avarix-theme-hue" type="range" min="0" max="359" step="1"
-                     value="210" aria-label="Adjust this theme's colour hue">
-              <span id="avarix-theme-swatch" class="profile-color-swatch" aria-hidden="true"></span>
-            </label>
-            <div class="profile-divider"></div>
+<div class="profile-divider"></div>
             <button id="logout-btn" class="profile-logout" type="button"><span aria-hidden="true">↪</span> Log out</button>
           </div>
         </div>

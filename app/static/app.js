@@ -2403,61 +2403,20 @@
 })();
 
 // ================================================================
-// AVARIX appearance preference and per-theme hue customization
+// AVARIX appearance preference
 // ================================================================
 (() => {
   const THEME_KEY = "avarix-appearance-theme";
-  const HUE_PREFIX = "avarix-theme-hue:";
-  const defaults = {
-    "arctic-white": 210, "claymorphism": 24, "minimalism": 210,
-    "neobrutalism": 45, "glassmorphism": 207, "maximalism": 307,
-    "constructivism": 12, "retro-futurism": 195
-  };
-  const allowed = new Set(Object.keys(defaults));
+  const allowed = new Set([
+    "arctic-white", "arctic-dark", "claymorphism", "minimalism", "retro-futuristic",
+    "neobrutalism", "glassmorphism"
+  ]);
   const root = document.documentElement;
-  const readHue = theme => {
-    try {
-      const value = Number(localStorage.getItem(HUE_PREFIX + theme));
-      return Number.isFinite(value) && value >= 0 && value <= 359 ? value : defaults[theme];
-    } catch (_) { return defaults[theme]; }
-  };
-  const hueProfiles = {
-    "arctic-white": [[22,94],[30,96],[28,99],[25,90],[62,38]],
-    "claymorphism": [[24,82],[28,88],[30,91],[27,85],[38,43]],
-    "minimalism": [[18,88],[22,92],[22,95],[20,91],[45,37]],
-    "neobrutalism": [[82,63],[90,76],[88,82],[85,73],[75,43]],
-    "glassmorphism": [[48,17],[46,21],[42,25],[40,31],[68,49]],
-    "maximalism": [[28,19],[28,23],[25,27],[27,33],[58,57]],
-    "constructivism": [[16,81],[18,87],[22,91],[20,85],[65,42]],
-    "retro-futurism": [[55,9],[52,12],[48,15],[45,21],[90,55]]
-  };
-  const applyHue = (theme, hue) => {
-    const safe = Math.max(0, Math.min(359, Number(hue) || 0));
-    const profile = hueProfiles[theme] || hueProfiles["arctic-white"];
-    const names = ["--av-theme-bg", "--av-theme-header", "--av-theme-surface", "--av-theme-alt", "--av-theme-accent"];
-    root.style.setProperty("--av-theme-hue", String(safe));
-    profile.forEach(([sat, light], i) => {
-      const alpha = theme === "glassmorphism" && i > 0 && i < 4 ? (i === 1 ? " / .94" : " / .90") : "";
-      root.style.setProperty(names[i], `hsl(${safe} ${sat}% ${light}%${alpha})`);
-    });
-    root.style.setProperty("--av-bg", `hsl(${safe} ${profile[0][0]}% ${profile[0][1]}%)`);
-    root.style.setProperty("--av-surface", `hsl(${safe} ${profile[2][0]}% ${profile[2][1]}%)`);
-    root.style.setProperty("--av-accent", `hsl(${safe} ${profile[4][0]}% ${profile[4][1]}%)`);
-    const slider = document.getElementById("avarix-theme-hue");
-    const swatch = document.getElementById("avarix-theme-swatch");
-    if (slider) slider.value = String(safe);
-    if (swatch) {
-      swatch.style.setProperty("background", `hsl(${safe} 72% 48%)`, "important");
-      swatch.style.setProperty("background-color", `hsl(${safe} 72% 48%)`, "important");
-      swatch.style.borderColor = `hsl(${safe} 45% 35%)`;
-    }
-  };
   const applyTheme = theme => {
     const selected = allowed.has(theme) ? theme : "arctic-white";
     root.dataset.avarixTheme = selected;
     const selector = document.getElementById("avarix-theme-select");
     if (selector && selector.value !== selected) selector.value = selected;
-    applyHue(selected, readHue(selected));
   };
   const init = () => {
     let saved = "arctic-white";
@@ -2472,18 +2431,10 @@
       applyTheme(theme);
       try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
     });
-    const slider = document.getElementById("avarix-theme-hue");
-    if (slider) {
-      slider.addEventListener("input", () => {
-        const theme = root.dataset.avarixTheme || "arctic-white";
-        applyHue(theme, slider.value);
-        try { localStorage.setItem(HUE_PREFIX + theme, slider.value); } catch (_) {}
-      });
-      slider.addEventListener("change", () => {
-        try { localStorage.setItem(HUE_PREFIX + (root.dataset.avarixTheme || "arctic-white"), slider.value); } catch (_) {}
-      });
-    }
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
-  else init();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
 })();

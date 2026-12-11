@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+/* AVARIX — Retro-Futuristic CRT terminal */
+:root[data-avarix-theme="retro-futuristic"] {
+  color-scheme: dark;
+  --retro-bg: #0b0f0a;
+  --retro-surface: #111710;
+  --retro-surface-2: #171d14;
+  --retro-ink: #efae7b;
+  --retro-ink-bright: #ffd0a0;
+  --retro-muted: #a8795e;
+  --retro-line: #995c3d;
+  --retro-line-soft: rgba(190,113,72,.34);
+  --retro-accent: #f0a06d;
+  --retro-green: #98b778;
+  --retro-shadow: 0 0 18px rgba(214,111,62,.10), inset 0 0 22px rgba(0,0,0,.28);
+  --av-theme-bg: var(--retro-bg);
+  --av-theme-header: var(--retro-surface);
+  --av-theme-surface: var(--retro-surface);
+  --av-theme-alt: var(--retro-surface-2);
+  --av-theme-accent: var(--retro-accent);
+  --av-theme-text: var(--retro-ink);
+  --av-theme-muted: var(--retro-muted);
+  --av-text: var(--retro-ink);
+  --av-muted: var(--retro-muted);
+  --av-bg: var(--retro-bg);
+  --av-surface: var(--retro-surface);
+  --av-border: var(--retro-line);
+  --av-shadow: var(--retro-shadow);
+}
+
+:root[data-avarix-theme="retro-futuristic"] body,
+:root[data-avarix-theme="retro-futuristic"] .shell,
+:root[data-avarix-theme="retro-futuristic"] .workspace,
+:root[data-avarix-theme="retro-futuristic"] .conversation,
+:root[data-avarix-theme="retro-futuristic"] .chat {
+  background-color: var(--retro-bg) !important;
+  background-image: repeating-linear-gradient(0deg, rgba(255,166,111,.035) 0, rgba(255,166,111,.035) 1px, transparent 1px, transparent 4px) !important;
+  color: var(--retro-ink) !important;
+  font-family: 'VT323', 'Courier New', monospace !important;
+}
+:root[data-avarix-theme="retro-futuristic"] body::before {
+  content: ""; position: fixed; inset: 0; z-index: 80; pointer-events: none;
+  background: linear-gradient(rgba(255,174,119,.025) 50%, rgba(0,0,0,.05) 50%);
+  background-size: 100% 4px; opacity: .7;
+}
+:root[data-avarix-theme="retro-futuristic"] body::after {
+  content: ""; position: fixed; inset: 0; z-index: 79; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,.38) 100%);
+}
+:root[data-avarix-theme="retro-futuristic"] :is(button,textarea,select,a,input) { font-family: 'VT323', 'Courier New', monospace !important; }
+:root[data-avarix-theme="retro-futuristic"] .topbar {
+  min-height: 72px; background: var(--retro-surface) !important; color: var(--retro-ink) !important;
+  border-bottom: 1px solid var(--retro-line) !important; box-shadow: var(--retro-shadow) !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+:root[data-avarix-theme="retro-futuristic"] .brand-copy h1 { color: var(--retro-ink-bright) !important; font-family: 'VT323', monospace !important; font-size: 29px; letter-spacing: .12em; text-shadow: 0 0 8px rgba(240,160,109,.28); }
+:root[data-avarix-theme="retro-futuristic"] .brand-copy p,
+:root[data-avarix-theme="retro-futuristic"] .brand-copy .developer-credit { color: var(--retro-muted) !important; font-family: 'VT323', monospace !important; }
+:root[data-avarix-theme="retro-futuristic"] .topbar :is(.account-link,.rebuild,.status) { background: transparent !important; color: var(--retro-ink) !important; border: 1px solid var(--retro-line) !important; border-radius: 2px !important; box-shadow: none !important; }
+:root[data-avarix-theme="retro-futuristic"] .topbar :is(.account-link,.rebuild):hover { background: rgba(240,160,109,.12) !important; color: var(--retro-ink-bright) !important; }
+:root[data-avarix-theme="retro-futuristic"] .topbar .status { color: var(--retro-green) !important; border-color: #657e4f !important; }
+:root[data-avarix-theme="retro-futuristic"] .topbar .status :is(span,i) { color: inherit !important; }
+:root[data-avarix-theme="retro-futuristic"] .topbar .profile-trigger { background: var(--retro-accent) !important; color: var(--retro-bg) !important; border: 1px solid var(--retro-ink-bright) !important; border-radius: 2px !important; box-shadow: 0 0 11px rgba(240,160,109,.22) !important; }
+
+:root[data-avarix-theme="retro-futuristic"] .profile-dropdown { background: var(--retro-surface) !important; color: var(--retro-ink) !important; border: 1px solid var(--retro-line) !important; border-radius: 2px !important; box-shadow: var(--retro-shadow) !important; }
+:root[data-avarix-theme="retro-futuristic"] .profile-dropdown :is(.profile-summary,.profile-divider) { border-color: var(--retro-line-soft) !important; }
+:root[data-avarix-theme="retro-futuristic"] .profile-dropdown :is(strong,small,label,span,.profile-theme-label,.profile-identity) { color: var(--retro-ink) !important; }
+:root[data-avarix-theme="retro-futuristic"] .profile-dropdown .profile-theme-select { background: var(--retro-bg) !important; color: var(--retro-ink-bright) !important; border: 1px solid var(--retro-line) !important; border-radius: 2px !important; }
+:root[data-avarix-theme="retro-futuristic"] .profile-dropdown .profile-logout { background: var(--retro-accent) !important; color: var(--retro-bg) !important; border: 1px solid var(--retro-ink-bright) !important; border-radius: 2px !important; }
+
+:root[data-avarix-theme="retro-futuristic"] .welcome-emblem { background: var(--retro-surface) !important; border: 1px solid var(--retro-line) !important; border-radius: 2px !important; box-shadow: var(--retro-shadow) !important; }
+:root[data-avarix-theme="retro-futuristic"] .welcome-kicker,
+:root[data-avarix-theme="retro-futuristic"] .quick-heading { color: var(--retro-accent) !important; font-family: 'VT323', monospace !important; letter-spacing: .13em; }
+:root[data-avarix-theme="retro-futuristic"] .welcome h2 { color: var(--retro-ink-bright) !important; font-family: 'VT323', monospace !important; font-size: 38px; font-weight: 400; letter-spacing: .01em; text-shadow: 0 0 8px rgba(240,160,109,.20); }
+:root[data-avarix-theme="retro-futuristic"] .welcome-description { color: var(--retro-muted) !important; font-family: 'VT323', monospace !important; font-size: 18px; }
+:root[data-avarix-theme="retro-futuristic"] .capability { background: var(--retro-surface) !important; border: 1px solid var(--retro-line-soft) !important; border-radius: 2px !important; box-shadow: none !important; }
+:root[data-avarix-theme="retro-futuristic"] .capability:hover { background: var(--retro-surface-2) !important; border-color: var(--retro-accent) !important; transform: none !important; }
+:root[data-avarix-theme="retro-futuristic"] .capability-icon,
+:root[data-avarix-theme="retro-futuristic"] .quick-icon,
+:root[data-avarix-theme="retro-futuristic"] .section-icon { background: transparent !important; border: 1px solid var(--retro-line) !important; border-radius: 1px !important; color: var(--retro-accent) !important; box-shadow: none !important; }
+:root[data-avarix-theme="retro-futuristic"] .capability strong { color: var(--retro-ink-bright) !important; }
+:root[data-avarix-theme="retro-futuristic"] .capability small { color: var(--retro-muted) !important; }
+
+:root[data-avarix-theme="retro-futuristic"] .quick button { background: transparent !important; color: var(--retro-ink) !important; border: 1px solid var(--retro-line-soft) !important; border-radius: 2px !important; box-shadow: none !important; }
+:root[data-avarix-theme="retro-futuristic"] .quick button:hover { background: rgba(240,160,109,.11) !important; border-color: var(--retro-accent) !important; color: var(--retro-ink-bright) !important; transform: none !important; }
+:root[data-avarix-theme="retro-futuristic"] .quick button :is(span) { color: inherit !important; }
+:root[data-avarix-theme="retro-futuristic"] .quick button .quick-icon { background: var(--retro-accent) !important; color: var(--retro-bg) !important; border-color: var(--retro-ink-bright) !important; }
+:root[data-avarix-theme="retro-futuristic"] .quick button .quick-arrow { color: var(--retro-accent) !important; }
+:root[data-avarix-theme="retro-futuristic"] .welcome-footer { color: var(--retro-muted) !important; }
+:root[data-avarix-theme="retro-futuristic"] .footer-line { background: var(--retro-line) !important; }
+
+:root[data-avarix-theme="retro-futuristic"] .message-user .message-bubble { background: var(--retro-surface-2) !important; border: 1px solid var(--retro-accent) !important; border-radius: 2px !important; color: var(--retro-ink-bright) !important; box-shadow: 0 0 12px rgba(240,160,109,.10) !important; }
+:root[data-avarix-theme="retro-futuristic"] .answer-card,
+:root[data-avarix-theme="retro-futuristic"] .message.assistant .answer-card { background: var(--retro-surface) !important; color: var(--retro-ink) !important; border: 1px solid var(--retro-line) !important; border-radius: 2px !important; box-shadow: var(--retro-shadow) !important; }
+:root[data-avarix-theme="retro-futuristic"] :is(.answer-card .answer-body,.answer-card .answer-direct,.answer-card .section-content,.answer-card .section-content p,.answer-card .formula-content,.answer-card .answer-brand,.answer-card .section-heading,.answer-card .answer-title) { color: var(--retro-ink) !important; opacity: 1 !important; }
+:root[data-avarix-theme="retro-futuristic"] .answer-card :is(a,.source-link,.visual-source) { color: var(--retro-ink-bright) !important; }
+:root[data-avarix-theme="retro-futuristic"] .answer-card .key-point,
+:root[data-avarix-theme="retro-futuristic"] .answer-card .section-list-item,
+:root[data-avarix-theme="retro-futuristic"] .answer-card .formula-box,
+:root[data-avarix-theme="retro-futuristic"] .answer-card .aerocalc-formula { background: var(--retro-bg) !important; color: var(--retro-ink) !important; border: 1px solid var(--retro-line-soft) !important; border-radius: 1px !important; box-shadow: inset 0 0 12px rgba(0,0,0,.22) !important; }
+:root[data-avarix-theme="retro-futuristic"] .answer-card :is(.sources-header,.sources-heading) { background: var(--retro-surface-2) !important; color: var(--retro-ink-bright) !important; border-color: var(--retro-line) !important; }
+:root[data-avarix-theme="retro-futuristic"] .answer-card :is(.source-card,.source-item) { background: var(--retro-bg) !important; color: var(--retro-ink) !important; border-color: var(--retro-line-soft) !important; border-radius: 1px !important; }
+:root[data-avarix-theme="retro-futuristic"] .answer-section { border-top-color: var(--retro-line-soft) !important; }
+:root[data-avarix-theme="retro-futuristic"] .section-heading { color: var(--retro-ink-bright) !important; }
+:root[data-avarix-theme="retro-futuristic"] .list-marker { background: var(--retro-accent) !important; box-shadow: 0 0 6px rgba(240,160,109,.35) !important; }
+:root[data-avarix-theme="retro-futuristic"] .application-marker { background: var(--retro-green) !important; box-shadow: 0 0 6px rgba(152,183,120,.25) !important; }
+
+:root[data-avarix-theme="retro-futuristic"] .visual-panel { background: var(--retro-bg) !important; border-left-color: var(--retro-line) !important; }
+:root[data-avarix-theme="retro-futuristic"] .visual-panel-header { background: var(--retro-surface) !important; border-bottom-color: var(--retro-line) !important; }
+:root[data-avarix-theme="retro-futuristic"] .visual-kicker,
+:root[data-avarix-theme="retro-futuristic"] .visual-title { color: var(--retro-ink-bright) !important; }
+:root[data-avarix-theme="retro-futuristic"] .visual-count { background: rgba(240,160,109,.14) !important; color: var(--retro-accent) !important; border: 1px solid var(--retro-line) !important; border-radius: 1px !important; }
+:root[data-avarix-theme="retro-futuristic"] .visual-card { background: var(--retro-surface) !important; border: 1px solid var(--retro-line) !important; border-radius: 2px !important; box-shadow: none !important; }
+:root[data-avarix-theme="retro-futuristic"] .visual-image-wrap { background: var(--retro-bg) !important; border-bottom-color: var(--retro-line) !important; }
+:root[data-avarix-theme="retro-futuristic"] .visual-description { color: var(--retro-muted) !important; }
+
+:root[data-avarix-theme="retro-futuristic"] .composer { background: var(--retro-surface) !important; border-top: 1px solid var(--retro-line) !important; box-shadow: 0 -8px 20px rgba(0,0,0,.24) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+:root[data-avarix-theme="retro-futuristic"] .composer textarea { background: var(--retro-bg) !important; border: 1px solid var(--retro-line) !important; border-radius: 2px !important; color: var(--retro-ink-bright) !important; box-shadow: inset 0 0 14px rgba(0,0,0,.25) !important; font-family: 'VT323', monospace !important; font-size: 19px; }
+:root[data-avarix-theme="retro-futuristic"] .composer textarea::placeholder { color: var(--retro-muted) !important; }
+:root[data-avarix-theme="retro-futuristic"] .composer textarea:focus { border-color: var(--retro-accent) !important; box-shadow: inset 0 0 14px rgba(0,0,0,.25),0 0 0 2px rgba(240,160,109,.15) !important; }
+:root[data-avarix-theme="retro-futuristic"] :is(.composer-hint,.composer-tool,.input-counter) { color: var(--retro-muted) !important; }
+:root[data-avarix-theme="retro-futuristic"] .composer-tool:hover,
+:root[data-avarix-theme="retro-futuristic"] .composer-tool.active { background: rgba(240,160,109,.12) !important; color: var(--retro-accent) !important; border-radius: 2px !important; }
+:root[data-avarix-theme="retro-futuristic"] .tool-divider { background: var(--retro-line-soft) !important; }
+:root[data-avarix-theme="retro-futuristic"] .send { background: var(--retro-accent) !important; border: 1px solid var(--retro-ink-bright) !important; border-radius: 2px !important; color: var(--retro-bg) !important; box-shadow: 0 0 14px rgba(240,160,109,.20) !important; }
+:root[data-avarix-theme="retro-futuristic"] .send:hover { background: var(--retro-ink-bright) !important; color: var(--retro-bg) !important; filter: none !important; transform: none !important; }
+:root[data-avarix-theme="retro-futuristic"] button:focus-visible,
+:root[data-avarix-theme="retro-futuristic"] textarea:focus-visible { outline-color: var(--retro-accent) !important; }

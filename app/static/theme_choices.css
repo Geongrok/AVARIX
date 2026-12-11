@@ -52,8 +52,8 @@
  --av-theme-surface:hsl(var(--av-theme-hue,210) 28% 99%); --av-theme-alt:hsl(var(--av-theme-hue,210) 25% 90%); --av-theme-accent:hsl(var(--av-theme-hue,210) 62% 38%);
 }
 :root[data-avarix-theme="claymorphism"] {
- --av-theme-bg:hsl(var(--av-theme-hue,24) 24% 82%); --av-theme-header:hsl(var(--av-theme-hue,24) 28% 88%);
- --av-theme-surface:hsl(var(--av-theme-hue,24) 30% 91%); --av-theme-alt:hsl(var(--av-theme-hue,24) 27% 85%); --av-theme-accent:hsl(var(--av-theme-hue,24) 38% 43%);
+ --av-theme-bg:hsl(var(--av-theme-hue,250) 42% 88%); --av-theme-header:hsl(var(--av-theme-hue,250) 42% 93%);
+ --av-theme-surface:hsl(var(--av-theme-hue,250) 42% 94%); --av-theme-alt:hsl(var(--av-theme-hue,250) 38% 90%); --av-theme-accent:hsl(var(--av-theme-hue,250) 78% 58%);
 }
 :root[data-avarix-theme="minimalism"] {
  --av-theme-bg:hsl(var(--av-theme-hue,210) 18% 88%); --av-theme-header:hsl(var(--av-theme-hue,210) 22% 92%);
@@ -415,520 +415,683 @@ body { min-height: 100dvh; }
   }
 }
 
-/* ================================================================
-   AVARIX FINAL MOBILE + THEME COVERAGE PATCH
-   Keeps the existing desktop geometry and component behaviour.
-   ================================================================ */
 
-/* Consistent semantic surfaces across the actual DOM classes used
-   by app.js (not placeholder class names from earlier drafts). */
-:root[data-avarix-theme] {
-  --av-theme-line: var(--av-border, #d5dee8);
-  --av-theme-muted: var(--av-muted, #657586);
+/* =========================================================
+   AVARIX ARCTIC DARK — restore the original deep-navy interface.
+   This is deliberately separate from Arctic White.
+   ========================================================= */
+:root[data-avarix-theme="arctic-dark"] {
+  color-scheme: dark;
+  --av-theme-text: #e8f0fa;
+  --av-theme-muted: #9aadc2;
+  --av-theme-bg: hsl(var(--av-theme-hue, 210) 48% 7%);
+  --av-theme-header: hsl(var(--av-theme-hue, 210) 48% 6%);
+  --av-theme-surface: hsl(var(--av-theme-hue, 210) 42% 11%);
+  --av-theme-alt: hsl(var(--av-theme-hue, 210) 38% 15%);
+  --av-theme-accent: hsl(var(--av-theme-hue, 210) 78% 56%);
+  --av-border: hsl(var(--av-theme-hue, 210) 30% 24%);
+  --av-shadow: 0 8px 24px rgba(0,0,0,.22);
 }
-:root[data-avarix-theme] body,
-:root[data-avarix-theme] .shell,
-:root[data-avarix-theme] .workspace,
-:root[data-avarix-theme] .conversation,
-:root[data-avarix-theme] .chat,
-:root[data-avarix-theme] .visual-content {
-  background-color: var(--av-theme-bg) !important;
+:root[data-avarix-theme="arctic-dark"] body,
+:root[data-avarix-theme="arctic-dark"] .shell,
+:root[data-avarix-theme="arctic-dark"] .workspace,
+:root[data-avarix-theme="arctic-dark"] .conversation,
+:root[data-avarix-theme="arctic-dark"] .chat {
+  background: var(--av-theme-bg) !important;
   color: var(--av-theme-text) !important;
 }
-:root[data-avarix-theme] .topbar,
-:root[data-avarix-theme] .composer,
-:root[data-avarix-theme] .profile-dropdown,
-:root[data-avarix-theme] .welcome,
-:root[data-avarix-theme] .answer-card,
-:root[data-avarix-theme] .typing-card,
-:root[data-avarix-theme] .visual-panel-header,
-:root[data-avarix-theme] .visual-card,
-:root[data-avarix-theme] .sources-block {
-  background-color: var(--av-theme-surface) !important;
+:root[data-avarix-theme="arctic-dark"] .topbar {
+  background: var(--av-theme-header) !important;
   color: var(--av-theme-text) !important;
-  border-color: var(--av-theme-line) !important;
+  border-color: var(--av-border) !important;
+  box-shadow: 0 1px 0 rgba(120,160,205,.10) !important;
 }
-:root[data-avarix-theme] .message-user .message-bubble,
-:root[data-avarix-theme] .capability,
-:root[data-avarix-theme] .quick button,
-:root[data-avarix-theme] .section-list-item,
-:root[data-avarix-theme] .source-card,
-:root[data-avarix-theme] .formula-box,
-:root[data-avarix-theme] .aerocalc-input,
-:root[data-avarix-theme] .aerocalc-formula,
-:root[data-avarix-theme] .composer textarea,
-:root[data-avarix-theme] .profile-theme-select,
-:root[data-avarix-theme] .profile-summary,
-:root[data-avarix-theme] .sources-header,
-:root[data-avarix-theme] .answer-action,
-:root[data-avarix-theme] .visual-close {
-  background-color: var(--av-theme-alt) !important;
-  color: var(--av-theme-text) !important;
-  border-color: var(--av-theme-line) !important;
-}
-:root[data-avarix-theme] .brand-copy h1,
-:root[data-avarix-theme] .brand-copy p,
-:root[data-avarix-theme] .brand-copy .developer-credit,
-:root[data-avarix-theme] .status,
-:root[data-avarix-theme] .welcome h2,
-:root[data-avarix-theme] .welcome-description,
-:root[data-avarix-theme] .capability strong,
-:root[data-avarix-theme] .capability small,
-:root[data-avarix-theme] .quick-heading,
-:root[data-avarix-theme] .quick button,
-:root[data-avarix-theme] .answer-brand,
-:root[data-avarix-theme] .answer-body,
-:root[data-avarix-theme] .answer-direct,
-:root[data-avarix-theme] .answer-body strong,
-:root[data-avarix-theme] .section-heading,
-:root[data-avarix-theme] .section-content,
-:root[data-avarix-theme] .source-title,
-:root[data-avarix-theme] .source-provider,
-:root[data-avarix-theme] .source-snippet,
-:root[data-avarix-theme] .source-type,
-:root[data-avarix-theme] .visual-title,
-:root[data-avarix-theme] .visual-description,
-:root[data-avarix-theme] .profile-identity strong,
-:root[data-avarix-theme] .profile-identity small,
-:root[data-avarix-theme] .profile-theme-label,
-:root[data-avarix-theme] .profile-color-label,
-:root[data-avarix-theme] .profile-logout,
-:root[data-avarix-theme] .composer-hint,
-:root[data-avarix-theme] .composer-tool,
-:root[data-avarix-theme] .input-counter,
-:root[data-avarix-theme] .message-time {
+:root[data-avarix-theme="arctic-dark"] .topbar :is(h1,h2,h3,p,span,small,strong,label,a,button) {
   color: var(--av-theme-text) !important;
 }
-:root[data-avarix-theme] .topbar .account-link,
-:root[data-avarix-theme] .topbar .rebuild,
-:root[data-avarix-theme] .topbar .profile-trigger {
-  background: var(--av-theme-alt) !important;
-  color: var(--av-theme-text) !important;
-  border-color: var(--av-theme-line) !important;
-}
-:root[data-avarix-theme] .send,
-:root[data-avarix-theme] .composer-tool.active,
-:root[data-avarix-theme] .list-marker,
-:root[data-avarix-theme] .application-marker {
-  background: var(--av-theme-accent) !important;
-  border-color: var(--av-theme-accent) !important;
-}
-:root[data-avarix-theme] .send,
-:root[data-avarix-theme] .composer-tool.active {
-  color: #fff !important;
-}
-:root[data-avarix-theme] .profile-initials,
-:root[data-avarix-theme] .profile-initials-small {
-  color: var(--av-theme-accent) !important;
-  background: var(--av-theme-alt) !important;
-  border-color: var(--av-theme-accent) !important;
-  -webkit-text-fill-color: var(--av-theme-accent) !important;
-}
-:root[data-avarix-theme] .profile-color-swatch {
-  background: hsl(var(--av-theme-hue, 210) 72% 48%) !important;
-}
-:root[data-avarix-theme] .answer-section,
-:root[data-avarix-theme] .answer-actions,
-:root[data-avarix-theme] .sources-header {
-  border-color: var(--av-theme-line) !important;
-}
-:root[data-avarix-theme] .answer-body code,
-:root[data-avarix-theme] .answer-body pre {
-  background: var(--av-theme-alt) !important;
-  color: var(--av-theme-text) !important;
-  border-color: var(--av-theme-line) !important;
-}
-:root[data-avarix-theme] .source-badge {
-  border-color: var(--av-theme-line) !important;
-}
-:root[data-avarix-theme] .status.ok,
-:root[data-avarix-theme] .status.warn {
-  color: var(--av-theme-text) !important;
-}
-:root[data-avarix-theme] .profile-dropdown {
-  z-index: 200 !important;
-}
-
-/* On narrow screens, keep the page as one scrollable conversation
-   with a fixed composer. Account controls remain inside the viewport. */
-@media (max-width: 700px) {
-  html, body {
-    height: 100%;
-    min-height: 0;
-    overflow: hidden !important;
-  }
-  .shell {
-    height: 100dvh !important;
-    min-height: 0 !important;
-    overflow: hidden !important;
-  }
-  .topbar {
-    flex: 0 0 62px !important;
-    min-height: 62px !important;
-    width: 100%;
-    min-width: 0;
-  }
-  .topbar-actions {
-    min-width: 0;
-    flex: 0 0 auto;
-  }
-  .workspace {
-    display: flex !important;
-    flex: 1 1 0 !important;
-    min-height: 0 !important;
-    height: auto !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-y: contain;
-    padding-bottom: 132px !important;
-    scroll-padding-bottom: 132px;
-  }
-  .conversation {
-    min-height: 0 !important;
-    height: auto !important;
-    flex: 0 0 auto !important;
-    overflow: visible !important;
-  }
-  .chat {
-    min-height: 0 !important;
-    height: auto !important;
-    overflow: visible !important;
-  }
-  .composer {
-    position: fixed !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    z-index: 150 !important;
-    width: 100% !important;
-    max-width: none !important;
-    box-sizing: border-box !important;
-    padding: 8px 9px max(10px, env(safe-area-inset-bottom)) !important;
-    margin: 0 !important;
-  }
-  .composer-main { min-width: 0; }
-  .composer textarea {
-    width: 100%;
-    min-width: 0;
-    max-height: 28dvh;
-    box-sizing: border-box;
-  }
-  .profile-menu { position: relative; }
-  .profile-dropdown {
-    position: absolute !important;
-    top: calc(100% + 7px) !important;
-    right: 0 !important;
-    left: auto !important;
-    width: min(300px, calc(100vw - 18px)) !important;
-    max-width: calc(100vw - 18px) !important;
-    max-height: min(68dvh, 480px) !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    box-sizing: border-box !important;
-  }
-  .profile-theme-row,
-  .profile-color-row {
-    min-width: 0;
-    box-sizing: border-box;
-  }
-  .profile-theme-select {
-    min-width: 0;
-    width: min(150px, 55%);
-  }
-  #avarix-theme-hue {
-    width: 100%;
-    min-width: 0;
-    min-height: 32px;
-    touch-action: pan-x;
-  }
-}
-
-
-
-/* ================================================================
-   MOBILE THEME APPLICATION FIX — scoped to phones/tablets only.
-   Desktop styling and geometry are intentionally left untouched.
-   ================================================================ */
-@media screen and (max-width: 700px) {
-  html, body {
-    background: var(--av-theme-bg, #eef2f6) !important;
-    color: var(--av-theme-text, #202d3a) !important;
-    color-scheme: light;
-  }
-  body, .shell, .workspace, .conversation, .chat,
-  .visual-content, .visual-panel {
-    background-color: var(--av-theme-bg, #eef2f6) !important;
-    color: var(--av-theme-text, #202d3a) !important;
-  }
-  .topbar {
-    background: var(--av-theme-header, #f7f9fb) !important;
-    color: var(--av-theme-text, #202d3a) !important;
-    border-color: var(--av-theme-line, #d5dee8) !important;
-  }
-  .topbar button, .topbar a, .topbar [role="button"] {
-    background: var(--av-theme-surface, #fff) !important;
-    color: var(--av-theme-text, #202d3a) !important;
-    border-color: var(--av-theme-line, #d5dee8) !important;
-  }
-  .topbar .profile-trigger, .topbar .profile-initials {
-    background: var(--av-theme-alt, #e6edf4) !important;
-    color: var(--av-theme-accent, #286b9b) !important;
-    border-color: var(--av-theme-accent, #286b9b) !important;
-  }
-  .brand-copy h1, .brand-copy p, .brand-copy small,
-  .status, .welcome h2, .welcome p, .capability,
-  .capability strong, .capability small, .quick-heading,
-  .answer-body, .answer-direct, .answer-brand,
-  .section-heading, .section-content, .source-card,
-  .visual-card, .composer-hint, .input-counter {
-    color: var(--av-theme-text, #202d3a) !important;
-  }
-  .welcome, .capability, .capabilities > *,
-  .quick, .quick-question, .answer-card, .typing-card,
-  .message-assistant .answer-card, .visual-card,
-  .profile-dropdown, .composer, .sources-block {
-    background: var(--av-theme-surface, #fff) !important;
-    color: var(--av-theme-text, #202d3a) !important;
-    border-color: var(--av-theme-line, #d5dee8) !important;
-  }
-  .message-user .message-bubble, .quick button,
-  .composer-main, .composer textarea, .profile-summary,
-  .profile-theme-select, .source-item, .key-point,
-  .answer-action, .visual-close {
-    background: var(--av-theme-alt, #e6edf4) !important;
-    color: var(--av-theme-text, #202d3a) !important;
-    border-color: var(--av-theme-line, #d5dee8) !important;
-  }
-  .send, .profile-theme-select {
-    background: var(--av-theme-accent, #286b9b) !important;
-    color: #fff !important;
-    border-color: var(--av-theme-accent, #286b9b) !important;
-  }
-  .profile-dropdown {
-    position: absolute !important;
-    top: calc(100% + 7px) !important;
-    right: 0 !important;
-    left: auto !important;
-    width: min(300px, calc(100vw - 20px)) !important;
-    max-width: calc(100vw - 20px) !important;
-    max-height: min(68dvh, 480px) !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    box-sizing: border-box !important;
-    z-index: 300 !important;
-  }
-  .profile-color-row {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) 20px !important;
-    grid-template-rows: auto auto !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-  }
-  .profile-color-label { grid-column: 1 !important; grid-row: 1 !important; }
-  .profile-color-swatch { grid-column: 2 !important; grid-row: 1 !important; }
-  #avarix-theme-hue {
-    grid-column: 1 / -1 !important;
-    grid-row: 2 !important;
-    display: block !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    min-height: 34px !important;
-    touch-action: pan-x !important;
-  }
-  .profile-theme-row { min-width: 0 !important; }
-  .profile-theme-select { width: min(150px, 55%) !important; max-width: 55% !important; }
-
-  /* Keep the question composer visible above Android/iOS browser controls. */
-  .composer {
-    position: fixed !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 8px 9px max(10px, env(safe-area-inset-bottom)) !important;
-    box-sizing: border-box !important;
-    z-index: 250 !important;
-  }
-  .workspace {
-    padding-bottom: 132px !important;
-    scroll-padding-bottom: 132px !important;
-  }
-}
-
-/* Keep foreground readable for dark theme families on mobile. */
-@media screen and (max-width: 700px) {
-  :root[data-avarix-theme="glassmorphism"],
-  :root[data-avarix-theme="maximalism"],
-  :root[data-avarix-theme="retro-futurism"] {
-    color-scheme: dark;
-  }
-  :root[data-avarix-theme="arctic-white"],
-  :root[data-avarix-theme="claymorphism"],
-  :root[data-avarix-theme="minimalism"],
-  :root[data-avarix-theme="neobrutalism"],
-  :root[data-avarix-theme="constructivism"] {
-    color-scheme: light;
-  }
-}
-
-
-/* Live hue customisation: force the swatch to display the selected hue. */
-.profile-color-swatch {
-  display: inline-block !important;
-  min-width: 18px !important;
-  min-height: 18px !important;
-  background-color: hsl(var(--av-theme-hue, 210) 72% 48%) !important;
-  border: 1px solid hsl(var(--av-theme-hue, 210) 45% 35%) !important;
-}
-:root[data-avarix-theme] body,
-:root[data-avarix-theme] .shell,
-:root[data-avarix-theme] .workspace,
-:root[data-avarix-theme] .conversation,
-:root[data-avarix-theme] .chat { background: var(--av-theme-bg) !important; }
-:root[data-avarix-theme] .topbar { background: var(--av-theme-header) !important; }
-:root[data-avarix-theme] .profile-dropdown,
-:root[data-avarix-theme] .answer-card,
-:root[data-avarix-theme] .visual-card,
-:root[data-avarix-theme] .composer,
-:root[data-avarix-theme] .welcome { background: var(--av-theme-surface) !important; }
-:root[data-avarix-theme] .profile-summary,
-:root[data-avarix-theme] .composer-main,
-:root[data-avarix-theme] .composer textarea,
-:root[data-avarix-theme] .quick,
-:root[data-avarix-theme] .visual-content { background: var(--av-theme-alt) !important; }
-
-
-/* ================================================================
-   ACCESSIBILITY + MOBILE POLISH
-   Scoped to theme surfaces, account panel, header and composer.
-   The existing answer-card layout and spacing are intentionally
-   left unchanged; only answer text foreground contrast is corrected.
-   ================================================================ */
-
-/* Stable foreground tokens: dark theme families use light text,
-   light theme families use dark text regardless of selected hue. */
-:root[data-avarix-theme="maximalism"] {
-  --av-theme-text: #fff4f8;
-  --av-theme-muted: #ead3df;
-  --av-theme-line: rgba(255, 235, 245, .38);
-}
-:root[data-avarix-theme="glassmorphism"] {
-  --av-theme-text: #f4f8ff;
-  --av-theme-muted: #d6e4f4;
-  --av-theme-line: rgba(226, 240, 255, .42);
-}
-:root[data-avarix-theme="retro-futurism"] {
-  --av-theme-text: #eff7ff;
-  --av-theme-muted: #c3d8f0;
-  --av-theme-line: rgba(165, 205, 245, .38);
-}
-:root[data-avarix-theme="arctic-white"],
-:root[data-avarix-theme="claymorphism"],
-:root[data-avarix-theme="minimalism"],
-:root[data-avarix-theme="neobrutalism"],
-:root[data-avarix-theme="constructivism"] {
-  --av-theme-text: #202a35;
-  --av-theme-muted: #526170;
-}
-
-/* Apply readable foregrounds to nested answer copy without changing
-   answer-card geometry, typography scale, expansion or content. */
-:root[data-avarix-theme="maximalism"] .answer-body,
-:root[data-avarix-theme="glassmorphism"] .answer-body,
-:root[data-avarix-theme="retro-futurism"] .answer-body {
-  color: var(--av-theme-text) !important;
-}
-:root[data-avarix-theme="maximalism"] .answer-body :is(p, li, ul, ol, strong, b, em, span, h1, h2, h3, h4),
-:root[data-avarix-theme="glassmorphism"] .answer-body :is(p, li, ul, ol, strong, b, em, span, h1, h2, h3, h4),
-:root[data-avarix-theme="retro-futurism"] .answer-body :is(p, li, ul, ol, strong, b, em, span, h1, h2, h3, h4) {
-  color: inherit !important;
-}
-:root[data-avarix-theme="maximalism"] .answer-body a,
-:root[data-avarix-theme="glassmorphism"] .answer-body a,
-:root[data-avarix-theme="retro-futurism"] .answer-body a {
-  color: #9edcff !important;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-}
-
-/* Account menu is a foreground surface, never a see-through overlay.
-   Keep Glassmorphism visually soft, but make this functional panel
-   opaque so text is not mixed with scrolling conversation content. */
-:root[data-avarix-theme] .profile-dropdown {
-  opacity: 1 !important;
+:root[data-avarix-theme="arctic-dark"] .topbar :is(button,a,[role="button"]) {
   background: var(--av-theme-surface) !important;
-  isolation: isolate;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: 1px solid var(--av-theme-line, var(--av-border, #cbd5df)) !important;
-  box-shadow: 0 12px 34px rgba(0, 0, 0, .20) !important;
+  border: 1px solid var(--av-border) !important;
 }
-:root[data-avarix-theme="glassmorphism"] .profile-dropdown {
-  background: hsl(var(--av-theme-hue, 207) 38% 23%) !important;
-}
-:root[data-avarix-theme] .profile-dropdown :is(.profile-theme-label, .profile-color-label,
-  .profile-identity strong, .profile-identity small, .profile-logout) {
+:root[data-avarix-theme="arctic-dark"] :is(.welcome,.answer-card,.profile-dropdown,
+.visual-panel,.visual-card,.capability,.capabilities > *, .quick button,
+.composer,.typing-card,.aerocalc-card,.sources-block) {
+  background: var(--av-theme-surface) !important;
   color: var(--av-theme-text) !important;
+  border-color: var(--av-border) !important;
+  box-shadow: var(--av-shadow) !important;
 }
-:root[data-avarix-theme] .profile-divider {
-  border-color: var(--av-theme-line, var(--av-border, #cbd5df)) !important;
+:root[data-avarix-theme="arctic-dark"] :is(.composer-main,.composer textarea,
+.source-card,.source-item,.section-list-item,.formula-box,.aerocalc-formula,
+.profile-summary,.quick,.capability-icon,.quick-icon,.section-icon) {
+  background: var(--av-theme-alt) !important;
+  color: var(--av-theme-text) !important;
+  border-color: var(--av-border) !important;
+}
+:root[data-avarix-theme="arctic-dark"] :is(.welcome h2,.welcome-description,
+.welcome-kicker,.capability strong,.capability small,.quick-heading,.quick button,
+.answer-body,.answer-direct,.answer-brand,.section-heading,.section-content,
+.source-title,.source-type,.source-provider,.source-snippet,.visual-kicker,
+.visual-title,.visual-description,.composer-hint,.input-counter,.profile-identity,
+.profile-identity strong,.profile-identity small,.profile-logout,.sources-heading,
+.sources-header,.aerocalc-title,.aerocalc-result-label,.message-time) {
+  color: var(--av-theme-text) !important;
+  opacity: 1 !important;
+}
+:root[data-avarix-theme="arctic-dark"] :is(.answer-body a,.source-link,.visual-source) {
+  color: hsl(var(--av-theme-hue, 210) 90% 72%) !important;
+}
+:root[data-avarix-theme="arctic-dark"] .message-user .message-bubble {
+  background: hsl(var(--av-theme-hue, 210) 48% 19%) !important;
+  color: #edf5ff !important;
+  border: 1px solid hsl(var(--av-theme-hue, 210) 42% 31%) !important;
+}
+:root[data-avarix-theme="arctic-dark"] .sources-header {
+  background: var(--av-theme-alt) !important;
+  color: var(--av-theme-text) !important;
+  border-color: var(--av-border) !important;
+}
+:root[data-avarix-theme="arctic-dark"] .send,
+:root[data-avarix-theme="arctic-dark"] .profile-theme-select {
+  background: var(--av-theme-accent) !important;
+  color: #fff !important;
+  border-color: var(--av-theme-accent) !important;
+}
+:root[data-avarix-theme="arctic-dark"] input::placeholder,
+:root[data-avarix-theme="arctic-dark"] textarea::placeholder {
+  color: #9aadc2 !important;
+  opacity: 1 !important;
 }
 
-/* Header controls retain their shape, but text, icon and border contrast
-   now follow the theme rather than inherited browser/default colours. */
-:root[data-avarix-theme] .topbar .account-link,
-:root[data-avarix-theme] .topbar .topbar-actions button,
-:root[data-avarix-theme] .topbar .profile-trigger {
-  color: var(--av-theme-text) !important;
-  border-color: var(--av-theme-line, var(--av-border, #cbd5df)) !important;
+
+/* =========================================================
+   AVARIX FINAL PALETTES — fixed palettes, no user hue control.
+   Arctic Dark follows the original AVARIX navy interface.
+   Claymorphism uses the pale lavender/purple reference palette.
+   ========================================================= */
+
+/* Remove any legacy hue-control UI if stale markup is present. */
+.profile-color-row,
+#avarix-theme-hue,
+.profile-color-swatch { display: none !important; }
+
+/* Arctic Dark: near-black navy canvas, subtly lighter navy panels,
+   fine blue-grey borders, and high-contrast readable typography. */
+:root[data-avarix-theme="arctic-dark"] {
+  color-scheme: dark;
+  --av-theme-text: #e8f0fa;
+  --av-theme-muted: #9aadc2;
+  --av-theme-bg: #07111d;
+  --av-theme-header: #08121e;
+  --av-theme-surface: #0e1b2b;
+  --av-theme-alt: #122338;
+  --av-theme-accent: #347edb;
+  --av-text: #e8f0fa;
+  --av-muted: #9aadc2;
+  --av-bg: #07111d;
+  --av-surface: #0e1b2b;
+  --av-border: #263b52;
+  --av-shadow: 0 8px 24px rgba(0,0,0,.22);
 }
-:root[data-avarix-theme] .topbar .brand-copy :is(h1, p, small) {
-  color: var(--av-theme-text) !important;
+:root[data-avarix-theme="arctic-dark"] body,
+:root[data-avarix-theme="arctic-dark"] .shell,
+:root[data-avarix-theme="arctic-dark"] .workspace,
+:root[data-avarix-theme="arctic-dark"] .conversation,
+:root[data-avarix-theme="arctic-dark"] .chat {
+  background: #07111d !important;
+  color: #e8f0fa !important;
 }
-:root[data-avarix-theme] .topbar .brand-copy p,
-:root[data-avarix-theme] .topbar .brand-copy small {
-  color: var(--av-theme-muted, var(--av-theme-text)) !important;
+:root[data-avarix-theme="arctic-dark"] .topbar {
+  background: #08121e !important;
+  color: #e8f0fa !important;
+  border-color: #263b52 !important;
+}
+:root[data-avarix-theme="arctic-dark"] .topbar :is(h1,h2,h3,p,span,small,strong,label,a,button) {
+  color: #e8f0fa !important;
+}
+:root[data-avarix-theme="arctic-dark"] .topbar :is(button,a,[role="button"]) {
+  background: #0e1b2b !important;
+  border: 1px solid #263b52 !important;
+}
+:root[data-avarix-theme="arctic-dark"] :is(
+  .welcome,.answer-card,.profile-dropdown,.visual-panel,.visual-card,
+  .capability,.capabilities > *,.quick button,.composer,.typing-card,
+  .aerocalc-card,.sources-block
+) {
+  background: #0e1b2b !important;
+  color: #e8f0fa !important;
+  border-color: #263b52 !important;
+}
+:root[data-avarix-theme="arctic-dark"] :is(
+  .composer-main,.composer textarea,.source-card,.source-item,
+  .section-list-item,.formula-box,.aerocalc-formula,.profile-summary,
+  .quick,.capability-icon,.quick-icon,.section-icon
+) {
+  background: #122338 !important;
+  color: #e8f0fa !important;
+  border-color: #2a425c !important;
+}
+:root[data-avarix-theme="arctic-dark"] :is(
+  .welcome h2,.welcome-description,.welcome-kicker,.capability strong,
+  .capability small,.quick-heading,.quick button,.answer-body,.answer-direct,
+  .answer-brand,.section-heading,.section-content,.source-title,.source-type,
+  .source-provider,.source-snippet,.visual-kicker,.visual-title,
+  .visual-description,.composer-hint,.input-counter,.profile-identity,
+  .profile-identity strong,.profile-identity small,.profile-logout,
+  .sources-heading,.sources-header,.aerocalc-title,.aerocalc-result-label,
+  .message-time
+) { color: #e8f0fa !important; opacity: 1 !important; }
+:root[data-avarix-theme="arctic-dark"] .message-user .message-bubble {
+  background: #172b45 !important;
+  color: #edf5ff !important;
+  border: 1px solid #345273 !important;
+}
+:root[data-avarix-theme="arctic-dark"] .send {
+  background: #347edb !important;
+  color: #fff !important;
+  border-color: #347edb !important;
+}
+:root[data-avarix-theme="arctic-dark"] input::placeholder,
+:root[data-avarix-theme="arctic-dark"] textarea::placeholder {
+  color: #9aadc2 !important;
+  opacity: 1 !important;
 }
 
-/* Composer: keep the existing fixed mobile position and dimensions.
-   Improve only the text/input contrast and subtle separation line. */
-:root[data-avarix-theme] .composer {
-  border-top: 1px solid var(--av-theme-line, var(--av-border, #cbd5df)) !important;
+/* Claymorphism: pale lavender body and surfaces with raised purple
+   controls, following the supplied soft-purple reference. */
+:root[data-avarix-theme="claymorphism"] {
+  color-scheme: light;
+  --av-theme-text: #302b45;
+  --av-theme-muted: #77718c;
+  --av-theme-bg: #d9d4ee;
+  --av-theme-header: #eeeafa;
+  --av-theme-surface: #f3f0fb;
+  --av-theme-alt: #e6e1f4;
+  --av-theme-accent: #7650e8;
+  --av-bg: #d9d4ee;
+  --av-surface: #f3f0fb;
+  --av-text: #302b45;
+  --av-muted: #77718c;
+  --av-border: #d4cdef;
+  --av-shadow: 8px 8px 18px #c1bbd8, -8px -8px 18px #f1edff;
 }
-:root[data-avarix-theme] .composer textarea,
-:root[data-avarix-theme] .composer-main {
-  color: var(--av-theme-text) !important;
-  caret-color: var(--av-theme-accent) !important;
+:root[data-avarix-theme="claymorphism"] body,
+:root[data-avarix-theme="claymorphism"] .shell,
+:root[data-avarix-theme="claymorphism"] .workspace,
+:root[data-avarix-theme="claymorphism"] .conversation,
+:root[data-avarix-theme="claymorphism"] .chat {
+  background: #d9d4ee !important;
+  color: #302b45 !important;
 }
-:root[data-avarix-theme] .composer textarea::placeholder {
-  color: var(--av-theme-muted, var(--av-theme-text)) !important;
-  opacity: .82;
+:root[data-avarix-theme="claymorphism"] .topbar,
+:root[data-avarix-theme="claymorphism"] .welcome,
+:root[data-avarix-theme="claymorphism"] .answer-card,
+:root[data-avarix-theme="claymorphism"] .profile-dropdown,
+:root[data-avarix-theme="claymorphism"] .visual-panel,
+:root[data-avarix-theme="claymorphism"] .visual-card,
+:root[data-avarix-theme="claymorphism"] .composer {
+  background: #f3f0fb !important;
+  color: #302b45 !important;
+  border-color: #d4cdef !important;
+  box-shadow: 8px 8px 18px #c1bbd8, -8px -8px 18px #f1edff !important;
 }
-:root[data-avarix-theme] .composer-hint,
-:root[data-avarix-theme] .input-counter {
-  color: var(--av-theme-muted, var(--av-theme-text)) !important;
+:root[data-avarix-theme="claymorphism"] :is(
+  .quick,.composer-main,.composer textarea,input,textarea,select,
+  .profile-summary,.capability,.quick button
+) {
+  background: #e6e1f4 !important;
+  color: #302b45 !important;
+  border-color: #d4cdef !important;
+}
+:root[data-avarix-theme="claymorphism"] .send,
+:root[data-avarix-theme="claymorphism"] .profile-theme-select {
+  background: #7650e8 !important;
+  color: #fff !important;
+  border-color: #7650e8 !important;
+  box-shadow: 4px 5px 12px rgba(91,62,185,.28) !important;
+}
+:root[data-avarix-theme="claymorphism"] :is(
+  h1,h2,h3,.answer-body,.welcome-description,.profile-identity,
+  .profile-logout,.quick button,.capability strong,.capability small
+) { color: #302b45 !important; }
+
+
+/* =========================================================
+   AVARIX MINIMALISM — targeted navy / pale-blue refinement.
+   Deliberately scoped to Minimalism; Arctic Dark, Arctic White,
+   Claymorphism and the other retained themes are not overridden.
+   ========================================================= */
+:root[data-avarix-theme="minimalism"] {
+  color-scheme: light;
+  --av-theme-bg: #e7edf4;
+  --av-theme-header: #12345a;
+  --av-theme-surface: #edf4fb;
+  --av-theme-alt: #e1eef9;
+  --av-theme-accent: #286ba5;
+  --av-theme-text: #263b52;
+  --av-theme-muted: #60758b;
+  --av-text: #263b52;
+  --av-muted: #60758b;
+  --av-bg: #e7edf4;
+  --av-surface: #edf4fb;
+  --av-border: #c6d7e8;
+  --av-shadow: 0 8px 22px rgba(25, 55, 86, .09);
+}
+:root[data-avarix-theme="minimalism"] body,
+:root[data-avarix-theme="minimalism"] .shell,
+:root[data-avarix-theme="minimalism"] .workspace,
+:root[data-avarix-theme="minimalism"] .conversation,
+:root[data-avarix-theme="minimalism"] .chat {
+  background: #e7edf4 !important;
+  color: #263b52 !important;
 }
 
-/* Mobile-specific safety: keep the account panel above chat content,
-   inside the viewport, with a solid surface and usable touch controls. */
-@media (max-width: 700px) {
-  :root[data-avarix-theme] .profile-dropdown {
-    max-width: calc(100vw - 18px) !important;
-    background: var(--av-theme-surface) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-  :root[data-avarix-theme="glassmorphism"] .profile-dropdown {
-    background: hsl(var(--av-theme-hue, 207) 38% 23%) !important;
-  }
-  :root[data-avarix-theme] .composer textarea {
-    font-size: 16px !important; /* prevents mobile Safari auto-zoom */
-  }
-  :root[data-avarix-theme] .topbar {
-    flex-shrink: 0;
-  }
+/* Deep navy header with readable brand and controls. */
+:root[data-avarix-theme="minimalism"] .topbar {
+  background: #12345a !important;
+  color: #f5f9ff !important;
+  border-bottom: 1px solid #244d77 !important;
+  box-shadow: 0 4px 16px rgba(12, 35, 61, .18) !important;
+}
+:root[data-avarix-theme="minimalism"] .topbar :is(h1,p,small,span,strong,a,label) {
+  color: #f5f9ff !important;
+  opacity: 1 !important;
+}
+:root[data-avarix-theme="minimalism"] .topbar :is(.account-link,.rebuild,.status) {
+  background: #1b456f !important;
+  color: #f5f9ff !important;
+  border: 1px solid #41698f !important;
+}
+:root[data-avarix-theme="minimalism"] .topbar .status {
+  background: #eaf3fc !important;
+  color: #263b52 !important;
+  border-color: #c5d9eb !important;
+}
+:root[data-avarix-theme="minimalism"] .topbar .status :is(span,i) { color: inherit !important; }
+:root[data-avarix-theme="minimalism"] .topbar .profile-trigger {
+  background: #e1eef9 !important;
+  color: #17436d !important;
+  border: 1px solid #8db3d5 !important;
+}
+
+/* Account menu: dark navy shell, blue controls, legible identity. */
+:root[data-avarix-theme="minimalism"] .profile-dropdown {
+  background: #153b63 !important;
+  color: #f5f9ff !important;
+  border: 1px solid #41698f !important;
+  box-shadow: 0 14px 34px rgba(10, 31, 54, .28) !important;
+}
+:root[data-avarix-theme="minimalism"] .profile-dropdown :is(.profile-summary,.profile-divider) {
+  border-color: #41698f !important;
+}
+:root[data-avarix-theme="minimalism"] .profile-dropdown :is(strong,small,label,span,.profile-theme-label,.profile-identity) {
+  color: #f0f6fd !important;
+  opacity: 1 !important;
+}
+:root[data-avarix-theme="minimalism"] .profile-dropdown .profile-theme-select {
+  background: #e1eef9 !important;
+  color: #173b60 !important;
+  border: 1px solid #8db3d5 !important;
+}
+:root[data-avarix-theme="minimalism"] .profile-dropdown .profile-logout {
+  background: #1b456f !important;
+  color: #ffffff !important;
+  border: 1px solid #41698f !important;
+}
+
+/* Quick prompts: light blue buttons and deep-blue readable labels. */
+:root[data-avarix-theme="minimalism"] .quick button {
+  background: #e1effb !important;
+  color: #263f59 !important;
+  border: 1px solid #c2d7ea !important;
+  box-shadow: 0 3px 10px rgba(31, 75, 116, .07) !important;
+}
+:root[data-avarix-theme="minimalism"] .quick button :is(span) { color: inherit !important; }
+:root[data-avarix-theme="minimalism"] .quick button .quick-icon {
+  background: #cfe3f6 !important;
+  color: #1c5b91 !important;
+  border-color: #b3cfe8 !important;
+}
+:root[data-avarix-theme="minimalism"] .quick button .quick-arrow { color: #286ba5 !important; }
+:root[data-avarix-theme="minimalism"] .quick button:hover {
+  background: #d2e6f8 !important;
+  border-color: #8fb8dc !important;
+}
+
+/* Answer panel and nested supporting material. */
+:root[data-avarix-theme="minimalism"] .answer-card,
+:root[data-avarix-theme="minimalism"] .message.assistant .answer-card {
+  background: #edf4fb !important;
+  color: #263b52 !important;
+  border: 1px solid #c6d7e8 !important;
+  box-shadow: 0 8px 22px rgba(25, 55, 86, .08) !important;
+}
+:root[data-avarix-theme="minimalism"] :is(
+  .answer-card .answer-body,.answer-card .answer-direct,
+  .answer-card .section-content,.answer-card .section-content p,
+  .answer-card .formula-content,.answer-card .answer-brand,
+  .answer-card .section-heading,.answer-card .answer-title
+) { color: #263b52 !important; opacity: 1 !important; }
+:root[data-avarix-theme="minimalism"] .answer-card :is(a,.source-link,.visual-source) {
+  color: #17639e !important;
+}
+:root[data-avarix-theme="minimalism"] .answer-card .key-point,
+:root[data-avarix-theme="minimalism"] .answer-card .section-list-item,
+:root[data-avarix-theme="minimalism"] .answer-card .formula-box,
+:root[data-avarix-theme="minimalism"] .answer-card .aerocalc-formula {
+  background: #dcebf9 !important;
+  color: #263b52 !important;
+  border: 1px solid #bfd4e8 !important;
+}
+:root[data-avarix-theme="minimalism"] .answer-card :is(.sources-header,.sources-heading) {
+  background: #e2eef9 !important;
+  color: #214c75 !important;
+  border-color: #c6d7e8 !important;
+}
+:root[data-avarix-theme="minimalism"] .answer-card :is(.source-card,.source-item) {
+  background: #f5f9fd !important;
+  color: #263b52 !important;
+  border-color: #d2e0ed !important;
+}
+
+
+/* ============================================================
+   AVARIX GLASSMORPHISM — isolated visual treatment
+   Scoped exclusively to the glassmorphism theme. Other themes
+   (including Arctic White, Arctic Dark and Claymorphism) are
+   intentionally untouched.
+   ============================================================ */
+:root[data-avarix-theme="glassmorphism"] {
+  --glass-ink: #f2eee9;
+  --glass-muted: #c7c0b8;
+  --glass-line: rgba(220, 224, 230, .24);
+  --glass-white: rgba(232, 239, 247, .13);
+  --glass-orange: rgba(166, 91, 48, .31);
+  --glass-steel: rgba(48, 79, 111, .25);
+}
+
+/* Header: translucent smoked-white glass with subtle blue/orange undertones. */
+:root[data-avarix-theme="glassmorphism"] .topbar {
+  background:
+    linear-gradient(105deg, rgba(222, 229, 237, .19), rgba(32, 49, 67, .38) 58%, rgba(137, 82, 52, .18)),
+    rgba(225, 232, 240, .10) !important;
+  color: var(--glass-ink) !important;
+  border-bottom: 1px solid rgba(235, 239, 244, .30) !important;
+  box-shadow: 0 10px 30px rgba(5, 10, 16, .22), inset 0 1px 0 rgba(255,255,255,.20) !important;
+  backdrop-filter: blur(22px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
+}
+:root[data-avarix-theme="glassmorphism"] .topbar :is(.brand-title,.brand-subtitle,.topbar *:not(button)) {
+  color: #f3f0ec !important;
+  -webkit-text-fill-color: #f3f0ec !important;
+}
+:root[data-avarix-theme="glassmorphism"] .topbar :is(button,.account-button,.rebuild-button) {
+  color: #f6f1eb !important;
+  -webkit-text-fill-color: #f6f1eb !important;
+  background: linear-gradient(135deg, rgba(44,70,96,.72), rgba(119,75,52,.58)) !important;
+  border: 1px solid rgba(236,231,223,.30) !important;
+}
+
+/* Profile menu and other chrome: translucent white glass. */
+:root[data-avarix-theme="glassmorphism"] :is(.profile-dropdown,.welcome,.capability-card,.visual-card,.sources-header,.sources-heading) {
+  background: linear-gradient(135deg, rgba(238,242,247,.20), rgba(181,193,205,.10) 55%, rgba(164,112,79,.13)) !important;
+  color: var(--glass-ink) !important;
+  border: 1px solid rgba(240,242,245,.27) !important;
+  box-shadow: 0 12px 30px rgba(4,10,17,.18), inset 0 1px 0 rgba(255,255,255,.19) !important;
+  backdrop-filter: blur(18px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(130%) !important;
+}
+:root[data-avarix-theme="glassmorphism"] .profile-dropdown * {
+  color: #f1eee9 !important;
+  -webkit-text-fill-color: #f1eee9 !important;
+}
+:root[data-avarix-theme="glassmorphism"] .profile-theme-select,
+:root[data-avarix-theme="glassmorphism"] .profile-theme-select option {
+  color: #242a31 !important;
+  -webkit-text-fill-color: #242a31 !important;
+  background: #e8edf2 !important;
+}
+
+/* Quick question cards: tarnished graphite-grey glass. */
+:root[data-avarix-theme="glassmorphism"] .quick button,
+:root[data-avarix-theme="glassmorphism"] .message-user .message-bubble {
+  color: #eeeae5 !important;
+  background:
+    linear-gradient(120deg, rgba(188,194,199,.20), rgba(48,55,63,.46) 54%, rgba(95,105,113,.25)),
+    rgba(73,79,84,.24) !important;
+  border: 1px solid rgba(211,214,215,.28) !important;
+  box-shadow: 0 8px 22px rgba(3,8,13,.18), inset 0 1px 0 rgba(255,255,255,.15) !important;
+  backdrop-filter: blur(16px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(120%) !important;
+}
+:root[data-avarix-theme="glassmorphism"] .quick button :is(span,strong),
+:root[data-avarix-theme="glassmorphism"] .message-user .message-bubble * {
+  color: #f0ece6 !important;
+  -webkit-text-fill-color: #f0ece6 !important;
+}
+:root[data-avarix-theme="glassmorphism"] .quick button:hover {
+  background: linear-gradient(120deg, rgba(197,204,210,.27), rgba(61,72,82,.56), rgba(124,83,57,.30)) !important;
+  border-color: rgba(230,210,190,.42) !important;
+}
+
+/* Assistant answer: translucent tarnished orange / bronze glass. */
+:root[data-avarix-theme="glassmorphism"] .message-assistant .answer-card,
+:root[data-avarix-theme="glassmorphism"] .answer-card {
+  color: #f5eee7 !important;
+  background:
+    linear-gradient(125deg, rgba(179,103,59,.34), rgba(62,52,49,.43) 46%, rgba(45,70,94,.36)),
+    rgba(91,61,47,.31) !important;
+  border: 1px solid rgba(225,190,159,.32) !important;
+  box-shadow: 0 16px 38px rgba(4,8,12,.24), inset 0 1px 0 rgba(255,238,218,.18) !important;
+  backdrop-filter: blur(20px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(125%) !important;
+}
+:root[data-avarix-theme="glassmorphism"] .answer-card :is(
+  .answer-body,.answer-direct,.section-content,.section-content p,
+  .formula-content,.answer-brand,.section-heading,.answer-title,
+  .answer-card-header,.answer-card-header *,
+  .answer-body p,.answer-body li,.answer-direct p
+) {
+  color: #f5eee7 !important;
+  -webkit-text-fill-color: #f5eee7 !important;
+}
+:root[data-avarix-theme="glassmorphism"] .answer-card :is(a,.source-link,.visual-source) {
+  color: #b9d9f4 !important;
+  -webkit-text-fill-color: #b9d9f4 !important;
+}
+
+/* Internal answer blocks: muted blue-black / tarnished bronze glass. */
+:root[data-avarix-theme="glassmorphism"] .answer-card :is(
+  .key-point,.section-list-item,.formula-box,.aerocalc-formula,
+  .source-card,.source-item,.visual-card,.expandable-section,
+  .section-content,.answer-section
+) {
+  color: #f1ece6 !important;
+  background: linear-gradient(120deg, rgba(47,77,105,.38), rgba(112,76,55,.27)) !important;
+  border: 1px solid rgba(213,205,194,.25) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+:root[data-avarix-theme="glassmorphism"] .answer-card :is(
+  .key-point,.section-list-item,.formula-box,.aerocalc-formula,
+  .source-card,.source-item,.visual-card,.expandable-section,
+  .section-content,.answer-section
+) * {
+  color: #f1ece6 !important;
+  -webkit-text-fill-color: #f1ece6 !important;
+}
+
+/* Composer: translucent white glass; preserve existing layout and controls. */
+:root[data-avarix-theme="glassmorphism"] .composer {
+  background: linear-gradient(105deg, rgba(236,241,246,.20), rgba(174,190,205,.12), rgba(177,119,82,.12)) !important;
+  border-top: 1px solid rgba(238,241,244,.30) !important;
+  box-shadow: 0 -10px 30px rgba(3,8,14,.20), inset 0 1px 0 rgba(255,255,255,.18) !important;
+  backdrop-filter: blur(22px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(130%) !important;
+}
+:root[data-avarix-theme="glassmorphism"] .composer textarea {
+  color: #f2eee9 !important;
+  background: rgba(34,47,60,.43) !important;
+  border: 1px solid rgba(229,232,234,.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+:root[data-avarix-theme="glassmorphism"] .composer textarea::placeholder,
+:root[data-avarix-theme="glassmorphism"] .composer :is(.composer-hint,.composer-meta,.composer-tool) {
+  color: #d0cbc4 !important;
+}
+
+/* Consistent legibility for small labels and controls within this theme only. */
+:root[data-avarix-theme="glassmorphism"] :is(.quick-heading,.answer-card .section-heading,.answer-card .sources-heading) {
+  color: #e9d9ca !important;
+}
+
+
+/* ============================================================
+   GLASSMORPHISM BACKDROP + REAL APP SELECTORS
+   All rules below apply only while Glassmorphism is selected.
+   ============================================================ */
+:root[data-avarix-theme="glassmorphism"] body {
+  background:
+    radial-gradient(ellipse at 14% 18%, rgba(35, 127, 153, .34), transparent 36%),
+    radial-gradient(ellipse at 84% 16%, rgba(194, 111, 60, .27), transparent 32%),
+    radial-gradient(ellipse at 72% 83%, rgba(31, 88, 118, .32), transparent 38%),
+    linear-gradient(135deg, #07131f 0%, #101b28 54%, #171a20 100%) !important;
+  background-attachment: fixed !important;
+}
+:root[data-avarix-theme="glassmorphism"] .shell,
+:root[data-avarix-theme="glassmorphism"] .workspace,
+:root[data-avarix-theme="glassmorphism"] .conversation,
+:root[data-avarix-theme="glassmorphism"] .chat {
+  background: transparent !important;
+}
+
+/* Glass surfaces need visible transparency; the earlier generic theme
+   rules intentionally remain unchanged for every other appearance. */
+:root[data-avarix-theme="glassmorphism"] .topbar {
+  background:
+    linear-gradient(105deg, rgba(229, 235, 241, .16), rgba(35, 52, 69, .30) 58%, rgba(148, 87, 53, .16)),
+    rgba(19, 31, 44, .42) !important;
+  backdrop-filter: blur(24px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(140%) !important;
+}
+:root[data-avarix-theme="glassmorphism"] .welcome,
+:root[data-avarix-theme="glassmorphism"] .profile-dropdown,
+:root[data-avarix-theme="glassmorphism"] .visual-panel,
+:root[data-avarix-theme="glassmorphism"] .visual-card,
+:root[data-avarix-theme="glassmorphism"] .capability,
+:root[data-avarix-theme="glassmorphism"] .capabilities > *,
+:root[data-avarix-theme="glassmorphism"] .answer-card {
+  background:
+    linear-gradient(135deg, rgba(231, 237, 243, .16), rgba(40, 56, 72, .22) 58%, rgba(156, 94, 58, .14)),
+    rgba(24, 38, 52, .42) !important;
+  border: 1px solid rgba(235, 239, 244, .27) !important;
+  box-shadow: 0 14px 34px rgba(2, 8, 14, .24), inset 0 1px 0 rgba(255, 255, 255, .16) !important;
+  backdrop-filter: blur(20px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(135%) !important;
+}
+:root[data-avarix-theme="glassmorphism"] .quick {
+  background: transparent !important;
+}
+:root[data-avarix-theme="glassmorphism"] .composer {
+  background:
+    linear-gradient(105deg, rgba(231, 237, 243, .15), rgba(46, 62, 78, .24), rgba(163, 99, 59, .14)),
+    rgba(16, 27, 39, .48) !important;
+}
+:root[data-avarix-theme="glassmorphism"] .composer-main,
+:root[data-avarix-theme="glassmorphism"] .profile-summary {
+  background: rgba(220, 231, 241, .08) !important;
+}
+:root[data-avarix-theme="glassmorphism"] .composer textarea,
+:root[data-avarix-theme="glassmorphism"] input:not([type="range"]),
+:root[data-avarix-theme="glassmorphism"] select {
+  background: rgba(23, 38, 52, .48) !important;
+  border: 1px solid rgba(227, 234, 241, .24) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+:root[data-avarix-theme="glassmorphism"] .profile-theme-select,
+:root[data-avarix-theme="glassmorphism"] .profile-theme-select option {
+  background: #e8edf2 !important;
+  color: #242a31 !important;
+  -webkit-text-fill-color: #242a31 !important;
+}
+
+/* The markup uses .account-link, .rebuild, and .capability (not the
+   legacy class names), so give those live elements the same treatment. */
+:root[data-avarix-theme="glassmorphism"] .topbar :is(.account-link, .rebuild, .profile-trigger) {
+  color: #f6f1eb !important;
+  -webkit-text-fill-color: #f6f1eb !important;
+  background: linear-gradient(135deg, rgba(62, 83, 103, .68), rgba(116, 76, 53, .48)) !important;
+  border: 1px solid rgba(236, 231, 223, .30) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+:root[data-avarix-theme="glassmorphism"] .capability,
+:root[data-avarix-theme="glassmorphism"] .capability :is(strong, small),
+:root[data-avarix-theme="glassmorphism"] .welcome :is(h2, p, .welcome-kicker, .quick-heading, .welcome-footer),
+:root[data-avarix-theme="glassmorphism"] .topbar :is(h1, p, small, .status, .status span) {
+  color: #f2eee9 !important;
+  -webkit-text-fill-color: #f2eee9 !important;
+}
+:root[data-avarix-theme="glassmorphism"] .topbar .status {
+  background: rgba(229, 235, 241, .12) !important;
+  border: 1px solid rgba(235, 239, 244, .20) !important;
+}
+:root[data-avarix-theme="glassmorphism"] .quick button,
+:root[data-avarix-theme="glassmorphism"] .message-user .message-bubble {
+  border-radius: 12px !important;
+}
+:root[data-avarix-theme="glassmorphism"] .answer-card,
+:root[data-avarix-theme="glassmorphism"] .visual-card,
+:root[data-avarix-theme="glassmorphism"] .capability,
+:root[data-avarix-theme="glassmorphism"] .welcome {
+  border-radius: 16px !important;
+}
+
+
+/* Glassmorphism contrast fix: dark ink on the light frosted header.
+   Action buttons remain light-on-dark; every other theme is untouched. */
+:root[data-avarix-theme="glassmorphism"] .topbar .brand-copy :is(h1, p, small),
+:root[data-avarix-theme="glassmorphism"] .topbar #status,
+:root[data-avarix-theme="glassmorphism"] .topbar #status-text {
+  color: #172b3e !important;
+  -webkit-text-fill-color: #172b3e !important;
+  text-shadow: none !important;
+}
+
+
+/* Glassmorphism contrast fix: the account popover is a light frosted surface,
+   so use dark ink for its identity and appearance labels. */
+:root[data-avarix-theme="glassmorphism"] .profile-dropdown :is(
+  .profile-identity, .profile-identity strong, .profile-identity small,
+  .profile-theme-row, .profile-theme-label, .profile-theme-label span
+) {
+  color: #172b3e !important;
+  -webkit-text-fill-color: #172b3e !important;
+  text-shadow: none !important;
+}
+:root[data-avarix-theme="glassmorphism"] .profile-dropdown .profile-theme-select {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: #2f78ae !important;
+  border: 1px solid rgba(20, 48, 72, .38) !important;
+}
+:root[data-avarix-theme="glassmorphism"] .profile-dropdown .profile-theme-select option {
+  color: #172b3e !important;
+  -webkit-text-fill-color: #172b3e !important;
+  background: #eef3f7 !important;
+}
+:root[data-avarix-theme="glassmorphism"] .profile-dropdown .profile-initials-small {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+:root[data-avarix-theme="glassmorphism"] .profile-dropdown .profile-logout {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: linear-gradient(135deg, rgba(49, 77, 101, .88), rgba(116, 76, 53, .78)) !important;
+  border: 1px solid rgba(44, 68, 88, .40) !important;
+}
+:root[data-avarix-theme="glassmorphism"] .profile-dropdown .profile-divider {
+  border-color: rgba(33, 55, 75, .18) !important;
 }

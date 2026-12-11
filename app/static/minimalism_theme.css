@@ -1,0 +1,120 @@
+/* AVARIX — Soft Neumorphic Minimalism
+   Reference direction: pale blue-gray canvas, raised white modules,
+   rounded geometry, quiet typography, and a blue-violet action accent. */
+:root[data-avarix-theme="minimalism"] {
+  color-scheme: light;
+  --neo-bg: #e1eaee;
+  --neo-bg-deep: #d9e3e8;
+  --neo-surface: #f7f9fa;
+  --neo-surface-soft: #edf2f4;
+  --neo-ink: #48525a;
+  --neo-ink-strong: #303a42;
+  --neo-muted: #8b969c;
+  --neo-line: rgba(255,255,255,.72);
+  --neo-accent: #3152e8;
+  --neo-accent-2: #4c26e9;
+  --neo-accent-soft: #e9edff;
+  --neo-shadow: 12px 12px 26px rgba(164,181,190,.48), -10px -10px 24px rgba(255,255,255,.88);
+  --neo-shadow-small: 6px 7px 14px rgba(164,181,190,.38), -5px -5px 12px rgba(255,255,255,.84);
+  --neo-inset: inset 3px 3px 8px rgba(180,194,201,.32), inset -3px -3px 8px rgba(255,255,255,.68);
+  --av-theme-bg: var(--neo-bg);
+  --av-theme-header: var(--neo-surface);
+  --av-theme-surface: var(--neo-surface);
+  --av-theme-alt: var(--neo-surface-soft);
+  --av-theme-accent: var(--neo-accent);
+  --av-theme-text: var(--neo-ink);
+  --av-theme-muted: var(--neo-muted);
+  --av-text: var(--neo-ink);
+  --av-muted: var(--neo-muted);
+  --av-bg: var(--neo-bg);
+  --av-surface: var(--neo-surface);
+  --av-border: transparent;
+  --av-shadow: var(--neo-shadow);
+}
+
+:root[data-avarix-theme="minimalism"] body,
+:root[data-avarix-theme="minimalism"] .shell,
+:root[data-avarix-theme="minimalism"] .workspace,
+:root[data-avarix-theme="minimalism"] .conversation,
+:root[data-avarix-theme="minimalism"] .chat { background: var(--neo-bg) !important; color: var(--neo-ink) !important; }
+:root[data-avarix-theme="minimalism"] .topbar {
+  min-height: 76px; background: var(--neo-bg) !important; color: var(--neo-ink) !important;
+  border-bottom: 0 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+:root[data-avarix-theme="minimalism"] .brand-copy h1 { color: var(--neo-ink-strong) !important; letter-spacing: .12em; }
+:root[data-avarix-theme="minimalism"] .brand-copy p,
+:root[data-avarix-theme="minimalism"] .brand-copy .developer-credit { color: var(--neo-muted) !important; }
+:root[data-avarix-theme="minimalism"] .topbar :is(.account-link,.rebuild,.status) {
+  background: var(--neo-surface) !important; color: var(--neo-ink) !important; border: 0 !important; border-radius: 999px !important;
+  box-shadow: var(--neo-shadow-small) !important;
+}
+:root[data-avarix-theme="minimalism"] .topbar :is(.account-link,.rebuild):hover { color: var(--neo-accent) !important; transform: translateY(-1px); }
+:root[data-avarix-theme="minimalism"] .topbar .status { background: var(--neo-surface-soft) !important; color: #66806f !important; box-shadow: var(--neo-inset) !important; }
+:root[data-avarix-theme="minimalism"] .topbar .status :is(span,i) { color: inherit !important; }
+:root[data-avarix-theme="minimalism"] .topbar .profile-trigger { background: linear-gradient(145deg,var(--neo-accent),var(--neo-accent-2)) !important; color: #fff !important; border: 0 !important; box-shadow: 5px 6px 12px rgba(49,82,232,.28) !important; }
+
+:root[data-avarix-theme="minimalism"] .profile-dropdown { background: var(--neo-surface) !important; color: var(--neo-ink) !important; border: 0 !important; border-radius: 20px !important; box-shadow: var(--neo-shadow) !important; }
+:root[data-avarix-theme="minimalism"] .profile-dropdown :is(.profile-summary,.profile-divider) { border-color: rgba(160,177,185,.24) !important; }
+:root[data-avarix-theme="minimalism"] .profile-dropdown :is(strong,small,label,span,.profile-theme-label,.profile-identity) { color: var(--neo-ink) !important; }
+:root[data-avarix-theme="minimalism"] .profile-dropdown .profile-theme-select { background: var(--neo-surface-soft) !important; color: var(--neo-ink) !important; border: 0 !important; border-radius: 999px !important; box-shadow: var(--neo-inset) !important; }
+:root[data-avarix-theme="minimalism"] .profile-dropdown .profile-logout { background: var(--neo-accent) !important; color: #fff !important; border: 0 !important; border-radius: 999px !important; }
+
+:root[data-avarix-theme="minimalism"] .welcome { max-width: 860px; }
+:root[data-avarix-theme="minimalism"] .welcome-emblem { background: var(--neo-surface) !important; border: 0 !important; border-radius: 28px !important; box-shadow: var(--neo-shadow) !important; }
+:root[data-avarix-theme="minimalism"] .welcome-kicker,
+:root[data-avarix-theme="minimalism"] .quick-heading { color: var(--neo-accent) !important; letter-spacing: .14em; }
+:root[data-avarix-theme="minimalism"] .welcome h2 { color: var(--neo-ink-strong) !important; font-weight: 500; letter-spacing: -.035em; }
+:root[data-avarix-theme="minimalism"] .welcome-description { color: var(--neo-ink) !important; opacity: .8; }
+:root[data-avarix-theme="minimalism"] .capability { background: var(--neo-surface) !important; border: 0 !important; border-radius: 18px !important; box-shadow: var(--neo-shadow-small) !important; }
+:root[data-avarix-theme="minimalism"] .capability:hover { background: var(--neo-surface) !important; border: 0 !important; box-shadow: var(--neo-shadow) !important; transform: translateY(-2px) !important; }
+:root[data-avarix-theme="minimalism"] .capability-icon,
+:root[data-avarix-theme="minimalism"] .quick-icon,
+:root[data-avarix-theme="minimalism"] .section-icon { background: var(--neo-accent-soft) !important; border: 0 !important; border-radius: 10px !important; color: var(--neo-accent) !important; box-shadow: var(--neo-inset) !important; }
+:root[data-avarix-theme="minimalism"] .capability strong { color: var(--neo-ink-strong) !important; }
+:root[data-avarix-theme="minimalism"] .capability small { color: var(--neo-muted) !important; }
+
+:root[data-avarix-theme="minimalism"] .quick button { background: var(--neo-surface) !important; color: var(--neo-ink) !important; border: 0 !important; border-radius: 15px !important; box-shadow: var(--neo-shadow-small) !important; }
+:root[data-avarix-theme="minimalism"] .quick button:hover { background: var(--neo-surface) !important; color: var(--neo-accent) !important; border: 0 !important; box-shadow: var(--neo-shadow) !important; transform: translateY(-2px); }
+:root[data-avarix-theme="minimalism"] .quick button :is(span) { color: inherit !important; }
+:root[data-avarix-theme="minimalism"] .quick button .quick-icon { background: linear-gradient(145deg,var(--neo-accent),var(--neo-accent-2)) !important; color: #fff !important; box-shadow: none !important; }
+:root[data-avarix-theme="minimalism"] .quick button .quick-arrow { color: var(--neo-accent) !important; }
+:root[data-avarix-theme="minimalism"] .welcome-footer { color: var(--neo-muted) !important; }
+:root[data-avarix-theme="minimalism"] .footer-line { background: rgba(139,150,156,.35) !important; }
+
+:root[data-avarix-theme="minimalism"] .message-user .message-bubble { background: linear-gradient(145deg,var(--neo-accent),var(--neo-accent-2)) !important; border: 0 !important; border-radius: 18px 18px 5px 18px !important; color: #fff !important; box-shadow: 6px 7px 14px rgba(49,82,232,.22) !important; }
+:root[data-avarix-theme="minimalism"] .answer-card,
+:root[data-avarix-theme="minimalism"] .message.assistant .answer-card { background: var(--neo-surface) !important; color: var(--neo-ink) !important; border: 0 !important; border-radius: 22px !important; box-shadow: var(--neo-shadow) !important; }
+:root[data-avarix-theme="minimalism"] :is(.answer-card .answer-body,.answer-card .answer-direct,.answer-card .section-content,.answer-card .section-content p,.answer-card .formula-content,.answer-card .answer-brand,.answer-card .section-heading,.answer-card .answer-title) { color: var(--neo-ink) !important; opacity: 1 !important; }
+:root[data-avarix-theme="minimalism"] .answer-card :is(a,.source-link,.visual-source) { color: var(--neo-accent) !important; }
+:root[data-avarix-theme="minimalism"] .answer-card .key-point,
+:root[data-avarix-theme="minimalism"] .answer-card .section-list-item,
+:root[data-avarix-theme="minimalism"] .answer-card .formula-box,
+:root[data-avarix-theme="minimalism"] .answer-card .aerocalc-formula { background: var(--neo-surface-soft) !important; color: var(--neo-ink) !important; border: 0 !important; border-radius: 14px !important; box-shadow: var(--neo-inset) !important; }
+:root[data-avarix-theme="minimalism"] .answer-card :is(.sources-header,.sources-heading) { background: var(--neo-surface-soft) !important; color: var(--neo-ink) !important; border-color: transparent !important; }
+:root[data-avarix-theme="minimalism"] .answer-card :is(.source-card,.source-item) { background: var(--neo-surface) !important; color: var(--neo-ink) !important; border-color: transparent !important; border-radius: 14px !important; box-shadow: var(--neo-shadow-small) !important; }
+:root[data-avarix-theme="minimalism"] .answer-section { border-top-color: rgba(139,150,156,.22) !important; }
+:root[data-avarix-theme="minimalism"] .section-heading { color: var(--neo-ink-strong) !important; }
+:root[data-avarix-theme="minimalism"] .list-marker { background: var(--neo-accent) !important; box-shadow: none !important; }
+:root[data-avarix-theme="minimalism"] .application-marker { background: #6c8a72 !important; box-shadow: none !important; }
+
+:root[data-avarix-theme="minimalism"] .visual-panel { background: var(--neo-bg-deep) !important; border-left-color: transparent !important; }
+:root[data-avarix-theme="minimalism"] .visual-panel-header { background: var(--neo-bg-deep) !important; border-bottom-color: rgba(139,150,156,.24) !important; }
+:root[data-avarix-theme="minimalism"] .visual-kicker,
+:root[data-avarix-theme="minimalism"] .visual-title { color: var(--neo-ink-strong) !important; }
+:root[data-avarix-theme="minimalism"] .visual-count { background: var(--neo-accent-soft) !important; color: var(--neo-accent) !important; border-radius: 999px !important; }
+:root[data-avarix-theme="minimalism"] .visual-card { background: var(--neo-surface) !important; border: 0 !important; border-radius: 20px !important; box-shadow: var(--neo-shadow-small) !important; }
+:root[data-avarix-theme="minimalism"] .visual-image-wrap { background: var(--neo-surface-soft) !important; border-bottom-color: transparent !important; }
+:root[data-avarix-theme="minimalism"] .visual-description { color: var(--neo-muted) !important; }
+
+:root[data-avarix-theme="minimalism"] .composer { background: var(--neo-bg) !important; border-top: 0 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+:root[data-avarix-theme="minimalism"] .composer textarea { background: var(--neo-surface-soft) !important; border: 0 !important; border-radius: 20px !important; color: var(--neo-ink) !important; box-shadow: var(--neo-inset) !important; }
+:root[data-avarix-theme="minimalism"] .composer textarea::placeholder { color: var(--neo-muted) !important; }
+:root[data-avarix-theme="minimalism"] .composer textarea:focus { border: 0 !important; box-shadow: var(--neo-inset), 0 0 0 3px rgba(49,82,232,.15) !important; }
+:root[data-avarix-theme="minimalism"] :is(.composer-hint,.composer-tool,.input-counter) { color: var(--neo-muted) !important; }
+:root[data-avarix-theme="minimalism"] .composer-tool:hover,
+:root[data-avarix-theme="minimalism"] .composer-tool.active { background: var(--neo-accent-soft) !important; color: var(--neo-accent) !important; border-radius: 999px !important; }
+:root[data-avarix-theme="minimalism"] .tool-divider { background: rgba(139,150,156,.25) !important; }
+:root[data-avarix-theme="minimalism"] .send { background: linear-gradient(145deg,var(--neo-accent),var(--neo-accent-2)) !important; border: 0 !important; border-radius: 18px !important; color: #fff !important; box-shadow: 7px 8px 16px rgba(49,82,232,.26) !important; }
+:root[data-avarix-theme="minimalism"] .send:hover { background: linear-gradient(145deg,var(--neo-accent-2),var(--neo-accent)) !important; filter: none !important; transform: translateY(-2px) !important; }
+:root[data-avarix-theme="minimalism"] button:focus-visible,
+:root[data-avarix-theme="minimalism"] textarea:focus-visible { outline-color: var(--neo-accent) !important; }
